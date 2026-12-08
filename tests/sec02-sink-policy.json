@@ -1578,12 +1578,12 @@
       }
     },
     {
-      "siteId": "sink-6fd9a8bf3d5836ef6190694d",
+      "siteId": "sink-0a2783f74ae7f8418efecd2a",
       "sourcePath": "src/bootstrap-database.ts",
-      "normalizedNodeSha256": "e1a651e2e0140f02ad7b54b9a1df574e7b1ee65f8fb8fdc8106d9e8b3f499101",
+      "normalizedNodeSha256": "aa1e07056f35de2a8a4c3b558873775ef02bee1c2e2b8a1bb44576afc19cbc86",
       "container": "SqlitePathGuard.assertCurrent",
       "family": "node-fs",
-      "api": "existsSync",
+      "api": "lstatSync",
       "pathOperands": [
         "argument:0"
       ],
@@ -1591,7 +1591,63 @@
       "packageExpectation": "compiled-to-asar",
       "binding": {
         "kind": "bootstrap-adapter",
-        "anchor": "src/bootstrap-database.ts#SqlitePathGuard.assertCurrent:node-fs.existsSync",
+        "anchor": "src/bootstrap-database.ts#SqlitePathGuard.assertCurrent:node-fs.lstatSync",
+        "evidenceIds": [
+          "database-lifetime",
+          "packaged-asar"
+        ],
+        "operands": [
+          {
+            "selector": "argument:0",
+            "classification": "bootstrap-database-path",
+            "anchor": "src/bootstrap-database.ts#SqlitePathGuard.assertCurrent:argument:0"
+          }
+        ]
+      }
+    },
+    {
+      "siteId": "sink-8b5c2d61d805f467176f0c88",
+      "sourcePath": "src/bootstrap-database.ts",
+      "normalizedNodeSha256": "213f90b1fd370adc9c444a7ae83dee4d5a29d5371ef658b494fa50188becce11",
+      "container": "SqlitePathGuard.assertCurrent",
+      "family": "node-fs",
+      "api": "lstatSync",
+      "pathOperands": [
+        "argument:0"
+      ],
+      "executionClass": "product-runtime",
+      "packageExpectation": "compiled-to-asar",
+      "binding": {
+        "kind": "bootstrap-adapter",
+        "anchor": "src/bootstrap-database.ts#SqlitePathGuard.assertCurrent:node-fs.lstatSync",
+        "evidenceIds": [
+          "database-lifetime",
+          "packaged-asar"
+        ],
+        "operands": [
+          {
+            "selector": "argument:0",
+            "classification": "bootstrap-database-path",
+            "anchor": "src/bootstrap-database.ts#SqlitePathGuard.assertCurrent:argument:0"
+          }
+        ]
+      }
+    },
+    {
+      "siteId": "sink-80a799073a6ebdb79bd0070c",
+      "sourcePath": "src/bootstrap-database.ts",
+      "normalizedNodeSha256": "53e8821f4f441ce4c8486a01c83db29bb6ad95b073f9ea0febb918838359fa81",
+      "container": "SqlitePathGuard.assertCurrent",
+      "family": "node-fs",
+      "api": "lstatSync",
+      "pathOperands": [
+        "argument:0"
+      ],
+      "executionClass": "product-runtime",
+      "packageExpectation": "compiled-to-asar",
+      "binding": {
+        "kind": "bootstrap-adapter",
+        "anchor": "src/bootstrap-database.ts#SqlitePathGuard.assertCurrent:node-fs.lstatSync",
         "evidenceIds": [
           "database-lifetime",
           "packaged-asar"
@@ -5428,5 +5484,5 @@
       }
     }
   ],
-  "canonicalPayloadSha256": "e6308d550558277b90b2e323e867f86607d02173a378fa0ed69869bc0d75d3ea"
+  "canonicalPayloadSha256": "352fdf02df18e551be2853b3bc998669160ea4d674c85e3c4aed34f3f9340dde"
 }

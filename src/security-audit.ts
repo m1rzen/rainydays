@@ -291,18 +291,17 @@ function sameBaseCorrelation(left: SecurityAuditCorrelation, right: SecurityAudi
     && left.contextId === right.contextId;
 }
 
-function requestEvents(events: readonly SecurityAuditEvent[], requestId: string): SecurityAuditEvent[] {
-  return events.filter(event => event.correlation.requestId === requestId);
-}
+type RequestHistory = (requestId: string) => readonly SecurityAuditEvent[];
 
-function validateTransition(events: readonly SecurityAuditEvent[], input: AppendSecurityAuditEventInput): void {
-  const related = requestEvents(events, input.correlation.requestId);
+function validateTransition(history: RequestHistory, input: AppendSecurityAuditEventInput): void {
+  const related = history(input.correlation.requestId);
   const expectedPhase = (["request", "authorization", "execution", "result"] as const)[related.length];
   if (input.phase !== expectedPhase) throw new Error(`Security audit phase order is invalid: expected ${expectedPhase ?? "no further phase"}`);
+  const parentId = input.correlation.parentRequestId;
+  const parent = parentId === null ? undefined : history(parentId)[0];
   if (related.length === 0) {
     if (input.correlation.executionId !== null) throw new Error("Request phase cannot bind an execution identity");
-    if (input.correlation.parentRequestId !== null) {
-      const parent = events.find(event => event.phase === "request" && event.correlation.requestId === input.correlation.parentRequestId);
+    if (parentId !== null) {
       // A detached subagent runs under its own run id but still belongs to the parent request's Session.
       const sameRun = parent?.correlation.runId === input.correlation.runId || input.correlation.runId.startsWith("subagent:");
       if (!parent || parent.correlation.sessionId !== input.correlation.sessionId || !sameRun) {
@@ -320,8 +319,8 @@ function validateTransition(events: readonly SecurityAuditEvent[], input: Append
     throw new Error("Security audit request identity changed across phases");
   }
   if (input.phase === "authorization" && input.correlation.executionId !== null) throw new Error("Authorization phase cannot bind an execution identity");
-  const authorization = related.find(event => event.phase === "authorization");
-  const execution = related.find(event => event.phase === "execution");
+  const authorization = related[1];
+  const execution = related[2];
   if (input.phase === "execution") {
     const authorizationPayload = authorization?.safePayload as AuthorizationAuditPayload | undefined;
     const executionPayload = input.safePayload as ExecutionAuditPayload;
@@ -342,8 +341,16 @@ export function appendSecurityAuditEvent(
   input: AppendSecurityAuditEventInput,
   masterKey: Uint8Array
 ): Readonly<SecurityAuditEvent> {
-  if (!Array.isArray(events)) throw new TypeError("Security audit history is invalid");
-  verifySecurityAuditChain(events, masterKey);
+  const { requests, summary } = verifyAndIndexSecurityAuditChain(events, masterKey);
+  return appendVerifiedSecurityAuditEvent(summary, id => requests.get(id) ?? [], input, masterKey);
+}
+
+export function appendVerifiedSecurityAuditEvent(
+  head: Readonly<{ eventCount: number; headHash: string }>,
+  history: RequestHistory,
+  input: AppendSecurityAuditEventInput,
+  masterKey: Uint8Array
+): Readonly<SecurityAuditEvent> {
   exactObject(input, ["eventId", "recordedAt", "phase", "correlation", "principal", "operationKind", "operationName", "outcome", "code", "requestCommitment", "safePayload"].filter(key => Object.hasOwn(input, key)), "Security audit append input");
   if (!(["request", "authorization", "execution", "result"] as const).includes(input.phase)) throw new TypeError("Security audit phase is invalid");
   const correlation = validateCorrelation(input.correlation);
@@ -355,15 +362,14 @@ export function appendSecurityAuditEvent(
   assertDigest(input.requestCommitment, "Security audit requestCommitment");
   const safePayload = validatePayload(input.phase, input.safePayload);
   const normalized = Object.freeze({ ...input, correlation, safePayload });
-  validateTransition(events, normalized);
+  validateTransition(history, normalized);
   const eventId = input.eventId ?? randomUUID();
   assertIdentity(eventId, "Security audit eventId");
   const recordedAt = validateTimestamp(input.recordedAt ?? new Date().toISOString());
-  const previousEventHash = events.at(-1)?.eventHash ?? GENESIS_HASH;
   const withoutHash: Omit<SecurityAuditEvent, "eventHash"> = {
     schemaVersion: 1,
     eventId,
-    sequence: events.length + 1,
+    sequence: head.eventCount + 1,
     recordedAt,
     phase: input.phase,
     correlation,
@@ -374,15 +380,26 @@ export function appendSecurityAuditEvent(
     code: input.code,
     requestCommitment: input.requestCommitment,
     safePayload,
-    previousEventHash,
+    previousEventHash: head.headHash,
   };
   return Object.freeze({ ...withoutHash, eventHash: computeEventHash(masterKey, withoutHash) });
 }
 
 export function verifySecurityAuditChain(events: readonly SecurityAuditEvent[], masterKey: Uint8Array): Readonly<{ eventCount: number; headHash: string }> {
+  return verifyAndIndexSecurityAuditChain(events, masterKey).summary;
+}
+
+export function verifySecurityAuditEventHash(event: SecurityAuditEvent, masterKey: Uint8Array): void {
+  assertDigest(event.eventHash, "Security audit eventHash");
+  const { eventHash, ...withoutHash } = event;
+  if (computeEventHash(masterKey, withoutHash) !== eventHash) throw new Error("Security audit event hash differs");
+}
+
+export function verifyAndIndexSecurityAuditChain(events: readonly SecurityAuditEvent[], masterKey: Uint8Array) {
   if (!Array.isArray(events)) throw new TypeError("Security audit history is invalid");
   let previousHash = GENESIS_HASH;
-  const accepted: SecurityAuditEvent[] = [];
+  const requests = new Map<string, SecurityAuditEvent[]>();
+  const history: RequestHistory = id => requests.get(id) ?? [];
   const eventIds = new Set<string>();
   for (let index = 0; index < events.length; index += 1) {
     const event = events[index];
@@ -393,13 +410,13 @@ export function verifySecurityAuditChain(events: readonly SecurityAuditEvent[], 
     eventIds.add(event.eventId);
     validateTimestamp(event.recordedAt);
     if (event.previousEventHash !== previousHash) throw new Error("Security audit previous hash differs");
-    assertDigest(event.eventHash, "Security audit eventHash");
-    const { eventHash, ...withoutHash } = event;
-    if (computeEventHash(masterKey, withoutHash) !== eventHash) throw new Error("Security audit event hash differs");
+    verifySecurityAuditEventHash(event, masterKey);
     const payload = validatePayload(event.phase, event.safePayload);
-    validateTransition(accepted, { ...event, safePayload: payload });
-    accepted.push(event);
-    previousHash = eventHash;
+    validateTransition(history, { ...event, safePayload: payload });
+    const related = requests.get(event.correlation.requestId);
+    if (related) related.push(event);
+    else requests.set(event.correlation.requestId, [event]);
+    previousHash = event.eventHash;
   }
-  return Object.freeze({ eventCount: events.length, headHash: previousHash });
+  return { requests, summary: Object.freeze({ eventCount: events.length, headHash: previousHash }) };
 }

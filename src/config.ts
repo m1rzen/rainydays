@@ -11,7 +11,7 @@ import { pathPolicy } from "./path-runtime.js";
 import type { PathAuditIdentity } from "./path-policy.js";
 import { CONFIG_PATH, DEFAULT_WORKSPACE_DIR, USER_DATA_DIR } from "./runtime-paths.js";
 import { cloneSettingsDomains, defaultSettingsDomains, parseSettingsDomains, publicSettingsDomains, settingsDomainManifest, type SettingsDomainId, type SettingsDomains } from "./settings-schema.js";
-import { resolveRequestBudget, type RequestBudget } from "./request-budget.js";
+import { GCABLE_OUTPUT_RESERVE_TOKENS, NEW_PROFILE_CONTEXT_TOKENS, resolveRequestBudget, type RequestBudget } from "./request-budget.js";
 import { prepareMcpSettings, mcpEnvironmentValues } from "./mcp/settings.js";
 import { gcableModelCatalog, isGcableEndpoint } from "./gcable-models.js";
 
@@ -113,7 +113,7 @@ function normalizeConfig(value: Partial<Config>): Config {
     const apiKey = process.env.DEEPSEEK_API_KEY || process.env.LLM_API_KEY || "";
     const baseURL = process.env.DEEPSEEK_BASE_URL || process.env.LLM_BASE_URL || "https://api.deepseek.com";
     const model = process.env.LLM_MODEL || "deepseek-chat";
-    profiles.default = normalizeProfile({ model, apiKey, baseURL });
+    profiles.default = normalizeProfile({ model, apiKey, baseURL, contextWindowTokens: NEW_PROFILE_CONTEXT_TOKENS });
   }
 
   const requestedDefault = typeof value.defaultProfile === "string" ? value.defaultProfile : "";
@@ -477,7 +477,7 @@ export async function upsertProfile(
   validatePersonaProfileBindings(personaProfileBindings);
 
   cfg.profiles[name] = {
-    ...resolveRequestBudget({ contextWindowTokens: input.contextWindowTokens !== undefined ? input.contextWindowTokens : existing?.contextWindowTokens, outputReserveTokens: input.outputReserveTokens !== undefined ? input.outputReserveTokens : existing?.outputReserveTokens }),
+    ...resolveRequestBudget({ contextWindowTokens: input.contextWindowTokens !== undefined ? input.contextWindowTokens : existing ? existing.contextWindowTokens : NEW_PROFILE_CONTEXT_TOKENS, outputReserveTokens: input.outputReserveTokens !== undefined ? input.outputReserveTokens : existing?.outputReserveTokens }),
     model,
     baseURL: baseURL.replace(/\/$/, ""),
     apiKey: typeof input.apiKey === "string" && input.apiKey.length > 0
@@ -510,7 +510,7 @@ export async function addGcableProfiles(sourceName: string, deferCredentialClean
       if (!existing.apiKey) { existing.apiKey = source.apiKey; existing.credentialRef = undefined; changed = true; }
       continue;
     }
-    cfg.profiles[entry.model] = { ...source, model: entry.model, credentialRef: undefined, providerType: "openai-compatible-vision", personaProfileBindings: {} };
+    cfg.profiles[entry.model] = { ...source, contextWindowTokens: NEW_PROFILE_CONTEXT_TOKENS, outputReserveTokens: GCABLE_OUTPUT_RESERVE_TOKENS, model: entry.model, credentialRef: undefined, providerType: "openai-compatible-vision", personaProfileBindings: {} };
     changed = true;
   }
   if (changed) await saveConfig(cfg);

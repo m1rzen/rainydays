@@ -13,7 +13,7 @@
     },
     {
       "exactCasePath": "dist/index.js",
-      "sha256": "1e7ee6fbe24c1384634361158ddbb92ebfc347a249f20fa8ebd03e402c6ee184",
+      "sha256": "b7b7855d93236d42896ce111669c7876088327c90e6dc4eecc185a4dab845d1e",
       "owner": "RT-08"
     },
     {
@@ -63,7 +63,7 @@
     },
     {
       "exactCasePath": "public/index.html",
-      "sha256": "3f9491b0cbb12b351f9edf76f224c08550eb3048a93e6a643e598368bfffba4a",
+      "sha256": "5be90ae70cefb3e24009aa91264ce00b6c6bee141403de9b028c645888b50f39",
       "owner": "RT-08"
     },
     {
@@ -73,7 +73,7 @@
     },
     {
       "exactCasePath": "public/renderer.js",
-      "sha256": "bf5331bd9c25e92888228867d1fda9573d3780e1f05474761446ca16695c4b83",
+      "sha256": "ef281d43e0f7971717d19da8f26bcb2c49f44eee4ad3539b72a1237dec186f2c",
       "owner": "RT-08"
     },
     {
@@ -83,7 +83,7 @@
     },
     {
       "exactCasePath": "src/index.ts",
-      "sha256": "44a0193bde436620d86d0e080a5af6f9cadfb605f99504f0e680b86de8d3b5ea",
+      "sha256": "ac963b2eb44b3e47b346554ea0005e3c11f69a3ea4f7101f8bd25664683b349a",
       "owner": "RT-08"
     },
     {
@@ -167,7 +167,7 @@
     },
     {
       "exactCasePath": "tests/integration/rt04-runtime-cancellation.test.mjs",
-      "sha256": "3468d5e086ae809c526920bcdc2a6d6d2d766ba320e9d098d4d33c9f2cdaeeae",
+      "sha256": "fe525e847df5761a887fb7c0a4803bea96fbf58fbc44f6307d203c462f585c7b",
       "kind": "test",
       "layer": "integration",
       "owner": "RT-08"
@@ -180,5 +180,5 @@
       "owner": "RT-08"
     }
   ],
-  "canonicalPayloadSha256": "562f13ec4446e391458439c62f48425fdbbf3eaec7953b1c98120d4c1fbb53eb"
+  "canonicalPayloadSha256": "33dda00c53ba903e0863556b626311cc2e5f85ad192d296274d18a25b1fd5b28"
 }

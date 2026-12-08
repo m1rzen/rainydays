@@ -82,6 +82,12 @@ function seedOldHistory(desktop, id) {
   } finally { db.close(); }
 }
 
+/** First use starts on the welcome page; its "连接模型" button is the way into model setup. */
+async function openFirstModelSetup(client) {
+  await waitFor(() => client.evaluate("desktopNavigationReady && document.body.dataset.modelConfigured==='false' && Boolean(document.querySelector('.welcome-setup button')?.getClientRects().length)"), { timeoutMs: 15000, label: "first-use welcome page" });
+  await client.evaluate("document.querySelector('.welcome-setup button').click()");
+}
+
 test("D01 old definition exposes a recovery action instead of an unexplained file-root 400", { timeout: 120_000 }, async () => {
   const desktop = await fixtureDesktop();
   try {
@@ -168,6 +174,7 @@ test("D05 real Electron saves local scope, keeps company source optional and rec
   const desktop = await fixtureDesktop();
   try {
     let client = await desktop.start();
+    await openFirstModelSetup(client);
     await waitFor(() => client.evaluate("activeSettingsDomain==='profiles' && document.getElementById('settings-modal').classList.contains('visible') && document.getElementById('provider-model').value==='fixture-model'"), { timeoutMs: 8000, label: "D05 first-use settings ready" });
     await client.evaluate(`(() => { const original=fetch; window.__d05SettingsReplies=[]; window.fetch=async(...args)=>{const response=await original(...args); if(String(args[0]).endsWith('/api/settings/general')) {const body=await response.clone().json(); window.__d05SettingsReplies.push({status:response.status,error:body.error});} return response;}; return true; })()`);
     await client.evaluate("openSettings().then(()=>true)");
@@ -209,6 +216,7 @@ test("D05 real Electron saves local scope, keeps company source optional and rec
     await desktop.stop();
     await rename(nextOutput, `${nextOutput}-moved`);
     client = await desktop.start();
+    await openFirstModelSetup(client);
     await waitFor(() => client.evaluate("activeSettingsDomain==='profiles' && document.getElementById('settings-modal').classList.contains('visible') && document.getElementById('provider-model').value==='fixture-model'"), { timeoutMs: 8000, label: "D05 restarted settings ready" });
     await client.evaluate("openSettings().then(()=>true)");
     await waitFor(() => client.evaluate("Boolean(settingsState?.revision)"), { timeoutMs: 8000, label: "D05 settings after restart" });
@@ -425,10 +433,12 @@ test("D03 real Electron saves per-model request limits and restores them after r
   const desktop = await fixtureDesktop();
   try {
     let client = await desktop.start();
+    await openFirstModelSetup(client);
     await waitFor(() => client.evaluate("activeSettingsDomain==='profiles' && document.getElementById('provider-context-window').value==='32768'"), { timeoutMs: 8000, label: "D03 budget form" });
     await client.evaluate("(() => { document.getElementById('provider-context-window').value='2048'; document.getElementById('provider-output-reserve').value='256'; document.getElementById('provider-output-reserve').dispatchEvent(new Event('input',{bubbles:true})); return saveProvider(); })()");
     assert.equal(await client.evaluate("settingsState.profiles.find(profile=>profile.name==='default').contextWindowTokens"), 2048);
     await desktop.stop(); client = await desktop.start();
+    await openFirstModelSetup(client);
     await waitFor(() => client.evaluate("activeSettingsDomain==='profiles' && document.getElementById('provider-context-window').value==='2048'"), { timeoutMs: 8000, label: "D03 restored budget form" });
     assert.equal(await client.evaluate("document.getElementById('provider-output-reserve').value"), "256");
   } finally { await desktop.close(); }

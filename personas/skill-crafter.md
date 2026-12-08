@@ -1,6 +1,6 @@
 ---
 name: skill-crafter
-display_name: Skill 工匠
+display_name: 技能制作者
 description: 从工作方法中提炼可复用的 Skill 内容
 permission_level: guarded
 network_policy: deny

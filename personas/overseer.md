@@ -1,6 +1,6 @@
 ---
 name: overseer
-display_name: Overseer
+display_name: 任务协调员
 description: 跨 Session 观察、协调与任务分派
 permission_level: guarded
 network_policy: unrestricted

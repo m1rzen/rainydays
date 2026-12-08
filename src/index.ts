@@ -3100,7 +3100,7 @@ app.post("/api/chat", async (req, res) => {
   const clientRequestId = typeof body.clientRequestId === "string" && body.clientRequestId.length >= 8 && body.clientRequestId.length <= 128
     ? body.clientRequestId
     : null;
-  if (!getCurrentProfile().apiKey) { res.status(400).json({ error: "当前 Provider 尚未配置 API Key，请先打开 Settings 完成配置" }); return; }
+  if (!getCurrentProfile().apiKey) { res.status(400).json({ error: "还没有连接模型。请打开设置里的“模型配置”，填写密钥并保存。", code: "MODEL_NOT_CONFIGURED" }); return; }
   if (runtimeMutationReservations > 0) { res.status(409).json({ error: "Session runtime 正在变更" }); return; }
 
   const registry = requireRuntimeRegistry();

@@ -62,7 +62,7 @@
     },
     {
       "exactCasePath": "personas/default.md",
-      "sha256": "29232cb39c8df1eebf7477e85a0b3d478eab196dc70f862849dbf0bc5bacdb85",
+      "sha256": "ba3615ea533e8569d71b245b15ddbc55e3c156dd3806db91c030bd4b094af8b4",
       "owner": "ECO-08"
     },
     {
@@ -94,5 +94,5 @@
       "owner": "ECO-08"
     }
   ],
-  "canonicalPayloadSha256": "834adc9eb85cc1b666cfc28d2c5082eedfa1c94605efb5b137856c496b33dff0"
+  "canonicalPayloadSha256": "9c9d238b0bd0da85639505b3862577b6cad99074f5482042827d265cc1931a95"
 }

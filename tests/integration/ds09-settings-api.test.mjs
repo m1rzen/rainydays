@@ -94,7 +94,10 @@ test("Gcable presets add once using only the same pool credential, persist alias
       assert.equal(saved.model, model);
       assert.equal(saved.hasApiKey, true);
       assert.equal(saved.providerType, "openai-compatible-vision");
+      assert.deepEqual([saved.contextWindowTokens, saved.outputReserveTokens], [128000, 16384]);
     }
+    const created = settings.profiles.find(p => p.name === "company");
+    assert.deepEqual([created.contextWindowTokens, created.outputReserveTokens], [128000, 4096]);
     const changed = await api(product, token, "/settings/providers/Gcable-Plus", { method: "PUT", body: JSON.stringify({ expectedRevision: settings.revision, model: "Gcable-Plus-XHigh" }) });
     assert.equal(changed.status, 200);
     settings = changed.body.settings;

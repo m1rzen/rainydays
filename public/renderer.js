@@ -48,6 +48,7 @@
     }
 
     let currentSessionId = null;
+    let modelConfigured = null; // unknown until the first /api/status answer
     const unavailableSessionIds = new Set();
     let sessionSelectionGeneration = 0;
     let sessionSelectionQueue = Promise.resolve();
@@ -507,6 +508,11 @@
     async function regenerateResponse() {
       if (!currentSessionId) return;
       if (isSessionRunning(currentSessionId)) { addSystemMessage("⚠️ 当前会话正在运行，稍后再试"); return; }
+      // The rollback deletes the old answer, so check first that a new one can be produced.
+      const sessionId = currentSessionId;
+      await updateStatus();
+      if (currentSessionId !== sessionId || isSessionRunning(sessionId)) return;
+      if (modelConfigured !== true) { await openModelSettings("连接模型后才能重新生成，原来的回答还在。"); return; }
       const res = await fetch(`/api/sessions/${currentSessionId}/rollback`, { method: "POST" });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) { addSystemMessage("⚠️ " + (data.error || "回退失败")); return; }
@@ -567,7 +573,8 @@
       const icon = document.createElement("div");
       icon.appendChild(createUiIcon(workbenchTabIcon(tab)));
       const title = document.createElement("strong");
-      title.textContent = tab.title;
+      title.textContent = workbenchTabTitle(tab);
+      if (tab.kind === "session") title.dataset.placeholderSessionId = tab.sessionId;
       const detail = document.createElement("div");
       detail.textContent = reason;
       host.append(icon, title, detail);
@@ -628,7 +635,7 @@
         icon.appendChild(createUiIcon(workbenchTabIcon(tab)));
         const title = document.createElement("span");
         title.className = "workbench-tab-title";
-        title.textContent = tab.title;
+        title.textContent = workbenchTabTitle(tab);
         button.append(icon, title);
         tablist.appendChild(button);
       }
@@ -640,7 +647,7 @@
       closeActive.className = "workbench-pane-tool workbench-tab-close";
       closeActive.dataset.action = "close-workbench-tab";
       closeActive.dataset.tabId = node.activeTabId;
-      closeActive.setAttribute("aria-label", `关闭 ${activeWorkbenchTab(node).title}`);
+      closeActive.setAttribute("aria-label", `关闭 ${workbenchTabTitle(activeWorkbenchTab(node))}`);
       closeActive.appendChild(createUiIcon("close"));
       tools.appendChild(closeActive);
       for (const [direction, label] of [["horizontal", "左右分屏"], ["vertical", "上下分屏"]]) {
@@ -724,10 +731,23 @@
         })).catch(error => showFileRootError(error));
       }
     }
+    /* The saved layout keeps the title from when the tab was opened; the session list has the current one. */
+    function workbenchTabTitle(tab) {
+      return (tab.kind === "session" && knownSessions.find(session => session.id === tab.sessionId)?.title) || tab.title;
+    }
     function refreshWorkbenchTabStatus() {
+      document.querySelectorAll("[data-placeholder-session-id]").forEach(title => {
+        const session = knownSessions.find(candidate => candidate.id === title.dataset.placeholderSessionId);
+        if (session) title.textContent = session.title;
+      });
       document.querySelectorAll(".workbench-tab[data-session-id]").forEach(button => {
         const sessionState = desktopSessionState(button.dataset.sessionId);
         const running = isSessionRunning(button.dataset.sessionId);
+        const session = knownSessions.find(candidate => candidate.id === button.dataset.sessionId);
+        if (session) {
+          button.querySelector(".workbench-tab-title").textContent = session.title;
+          if (button.getAttribute("aria-selected") === "true") button.closest(".workbench-tabs")?.querySelector(".workbench-tab-close")?.setAttribute("aria-label", `关闭 ${session.title}`);
+        }
         button.classList.toggle("running", running);
         button.classList.toggle("unread", sessionState.unread > 0);
         button.title = sessionState.unread > 0 ? `${sessionState.unread} 条未读` : "";
@@ -1984,13 +2004,15 @@
       showSettingsMessage("正在加载设置...");
       try {
         const state = await loadSettingsRuntimeState();
-        if (!state) return;
+        if (!state) return false;
         renderSettingsPreservingDirty();
         void window.SkillSettings?.refresh({ headers: () => sessionHeaders(currentSessionId) });
         document.querySelector(".settings-domain-tab.active")?.focus();
         showSettingsMessage("");
+        return true;
       } catch (err) {
         showSettingsMessage(err.message, "error");
+        return false;
       }
     }
 
@@ -1998,8 +2020,28 @@
       hideAccessibleDialog(document.getElementById("settings-modal"));
     }
 
+    async function openModelSettings(message = "") {
+      showSettingsPanel("profiles");
+      if (!await openSettings()) return;
+      if (modelConfigured === false) {
+        // The missing key belongs to the profile in use, which may not be the one edited last.
+        const current = settingsState.currentProfile;
+        if (editingProviderName !== current && settingsDirtyDomains.has("profiles")) {
+          showSettingsMessage(`正在使用的配置“${current}”还没有密钥。先保存现在的修改，再选择“${current}”填写。`);
+          return;
+        }
+        if (editingProviderName !== current) selectProviderEditor(current);
+        document.getElementById("provider-api-key").focus();
+      }
+      if (message) showSettingsMessage(message);
+    }
+
     function switchSettingsDomain(domainId) {
       if (!visibleSettingsDomains().some(domain => domain.id === domainId)) return;
+      showSettingsPanel(domainId);
+    }
+
+    function showSettingsPanel(domainId) {
       activeSettingsDomain = domainId;
       document.querySelectorAll("[data-settings-domain]").forEach(panel => { panel.hidden = panel.dataset.settingsDomain !== domainId; });
       document.querySelectorAll(".settings-domain-tab").forEach(button => {
@@ -2132,7 +2174,7 @@
       defaultProfile.value = settingsState.defaultProfile;
 
       const defaultPersona = document.getElementById("setting-default-persona");
-      defaultPersona.innerHTML = Array.from(personaSelect.options).map(o => `<option value="${escapeHtml(o.value)}">${escapeHtml(o.textContent)}</option>`).join("");
+      defaultPersona.innerHTML = personaSelect.innerHTML;
       defaultPersona.value = settingsState.settings.defaultPersona;
       document.getElementById("setting-workspace-root").value = settingsState.settings.workspaceRoot || "";
       document.getElementById("setting-department-root").value = settingsState.settings.departmentDataRoot || "";
@@ -2165,9 +2207,10 @@
       document.getElementById("provider-knowledge-max").value = profile.knowledgeMaxCount ?? 20;
       document.getElementById("provider-persona-bindings").value = JSON.stringify(profile.personaProfileBindings || {}, null, 2);
       document.getElementById("provider-api-key").value = "";
+      document.getElementById("provider-api-key").placeholder = profile.hasApiKey ? "留空则保留现有密钥" : "粘贴密钥";
       document.getElementById("provider-key-hint").textContent = profile.hasApiKey
         ? "已配置密钥；值不会回显，留空将保留。"
-        : "尚未配置 API Key。";
+        : "还没有填写密钥。向模型服务的提供方或给你安装包的同事索取。";
       document.getElementById("provider-delete-btn").disabled = (settingsState.profiles || []).length <= 1 || profile.isDefault || profile.isCurrent;
       document.getElementById("provider-switch-btn").disabled = profile.isCurrent;
       renderProviderSelection();
@@ -2185,6 +2228,9 @@
       if (profile) fillProviderEditor(profile);
     }
 
+    /* New profiles only; same value as the first-run profile in src/request-budget.ts. Saved profiles keep theirs. */
+    const NEW_PROFILE_CONTEXT_TOKENS = 128000;
+    const GCABLE_OUTPUT_RESERVE_TOKENS = 16384;
     function newProviderEditor(clearMessage = true) {
       providerTestGeneration += 1;
       document.getElementById("provider-test-btn").disabled = true;
@@ -2194,7 +2240,7 @@
       document.getElementById("provider-name").value = "";
       document.getElementById("provider-model").value = "";
       renderModelPresetControls();
-      document.getElementById("provider-context-window").value = 32768;
+      document.getElementById("provider-context-window").value = NEW_PROFILE_CONTEXT_TOKENS;
       document.getElementById("provider-output-reserve").value = 4096;
       document.getElementById("provider-base-url").value = "";
       document.getElementById("provider-type").value = "openai-compatible";
@@ -2204,7 +2250,8 @@
       document.getElementById("provider-knowledge-max").value = "20";
       document.getElementById("provider-persona-bindings").value = "{}";
       document.getElementById("provider-api-key").value = "";
-      document.getElementById("provider-key-hint").textContent = "新 Provider 需要填写 API Key 才能对话。";
+      document.getElementById("provider-key-hint").textContent = "填写密钥后才能开始对话。";
+      document.getElementById("provider-api-key").placeholder = "粘贴密钥";
       document.getElementById("provider-delete-btn").disabled = true;
       document.getElementById("provider-switch-btn").disabled = true;
       renderProviderSelection();
@@ -2242,6 +2289,12 @@
         document.getElementById("provider-model").value = preset.model;
         document.getElementById("provider-base-url").value = preset.baseURL;
         document.getElementById("provider-type").value = "openai-compatible-vision";
+        // Only a new profile, or the untouched first-run one, takes the preset's budget.
+        const saved = settingsState.profiles.find(p => p.name === editingProviderName);
+        if (!saved || (!saved.hasApiKey && saved.contextWindowTokens === NEW_PROFILE_CONTEXT_TOKENS && saved.outputReserveTokens === 4096)) {
+          document.getElementById("provider-context-window").value = NEW_PROFILE_CONTEXT_TOKENS;
+          document.getElementById("provider-output-reserve").value = GCABLE_OUTPUT_RESERVE_TOKENS;
+        }
       } else document.getElementById("provider-model").value = "";
       renderModelPresetControls();
     }
@@ -2649,16 +2702,17 @@
       }
       desktopNavigationReady = true;
       for (const target of pendingDesktopNavigationTargets.splice(0)) queueDesktopNavigation(target);
-      const initialStatus = await updateStatus();
-      if (initialStatus && !initialStatus.configured) {
-        addSystemMessage("添加模型配置后，就可以交给助手处理资料和生成文档。");
-        setTimeout(async () => { await openSettings(); switchSettingsDomain("profiles"); }, 200);
-      }
+      await updateStatus();
       setInterval(updateStatus, 5000);
     }
+    /* Built-in specialists. Personas the user adds stay in the everyday group. */
+    const SPECIALIST_PERSONAS = new Set(["default", "architect", "debugger", "explorer", "overseer", "planner", "playbook", "prompt-designer", "quick-fix", "reviewer", "routine", "sentinel", "skill-crafter"]);
     async function loadPersonas() {
       const res = await fetch("/api/personas"); const data = await res.json();
-      personaSelect.innerHTML = data.personas.map(p => `<option value="${p.name}">${p.displayName}</option>`).join("");
+      const option = p => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.displayName)}</option>`;
+      const everyday = data.personas.filter(p => !SPECIALIST_PERSONAS.has(p.name)).sort((a, b) => Number(b.name === "general") - Number(a.name === "general"));
+      const specialist = data.personas.filter(p => SPECIALIST_PERSONAS.has(p.name));
+      personaSelect.innerHTML = `<optgroup label="常用">${everyday.map(option).join("")}</optgroup>${specialist.length ? `<optgroup label="专门用途">${specialist.map(option).join("")}</optgroup>` : ""}`;
       if (data.current) { personaSelect.value = data.current; showPersonaInfo(data.personas.find(p => p.name === data.current)); }
     }
     function showPersonaInfo(p) {
@@ -2869,8 +2923,13 @@
       submitBtn.title = localRun ? "追加到当前任务，下一步生效" : "";
       syncMission();
       statusDot.className = running ? "status-dot busy" : "status-dot";
-      statusText.textContent = localRun?.cancelling ? "正在停止..." : running ? "思考中..." : unavailableSessionIds.has(currentSessionId) ? "旧对话只读" : desktopSessionState(currentSessionId).status === "error" ? "本次未完成" : "就绪";
+      statusDot.classList.toggle("danger", !running && modelConfigured === false);
+      refreshStatusText();
       refreshWorkbenchTabStatus();
+    }
+    function refreshStatusText() {
+      const next = activeRunsBySession.get(currentSessionId)?.cancelling ? "正在停止..." : isSessionRunning() ? "思考中..." : unavailableSessionIds.has(currentSessionId) ? "旧对话只读" : modelConfigured === false ? "未连接模型" : desktopSessionState(currentSessionId).status === "error" ? "本次未完成" : "就绪";
+      if (statusText.textContent !== next) statusText.textContent = next;
     }
     function beginSessionRun(sessionId) {
       // 幂等键：同一消息的双击或网络重放由服务端按 clientRequestId 去重（见 /api/chat）。
@@ -3191,6 +3250,14 @@
       if (unavailableSessionIds.has(currentSessionId)) { addSystemMessage("请点击“使用新版助手继续”，在保留资料的副本中开始任务。"); return; }
       if (attachmentDrafts.some(attachment => attachment.state === "uploading")) { addSystemMessage("⚠️ 请等待附件上传完成或取消上传"); return; }
       if (text.startsWith("/") && readyAttachments.length === 0) { const handled = handleSlashCommand(text); if (handled) { inputEl.value = ""; inputEl.rows = 1; closeSlashMenu(); return; } }
+      // Keep the text in the composer and go straight to setup instead of sending a request that cannot run.
+      if (modelConfigured !== true) {
+        const composerSessionId = currentSessionId;
+        await updateStatus();
+        // The user switched conversation or edited the text while we waited; both drafts stay as they are.
+        if (currentSessionId !== composerSessionId || inputEl.value.trim() !== text) return;
+        if (modelConfigured === false) { await openModelSettings("先填写密钥并保存，你刚才输入的内容还在。"); return; }
+      }
       if (!currentSessionId) await newChat();
       const chatSessionId = currentSessionId;
       if (!chatSessionId || isSessionRunning(chatSessionId)) return;
@@ -3244,7 +3311,13 @@
           }),
           signal: runToken.controller.signal,
         });
-        if (!response.ok) { const err = await response.json(); bubbleEl.innerHTML = ""; bubbleEl.textContent = err.error || "请求失败"; completeAccessibleResponse(bubbleEl.textContent); return; }
+        if (!response.ok) { const err = await response.json();
+          if (err.code === "MODEL_NOT_CONFIGURED") {
+            if (currentSessionId !== chatSessionId) saveDraft(chatSessionId, text);
+            else if (!inputEl.value.trim()) { inputEl.value = text; saveDraft(chatSessionId, text); }
+            void updateStatus();
+          }
+          bubbleEl.innerHTML = ""; bubbleEl.textContent = err.error || "请求失败"; completeAccessibleResponse(bubbleEl.textContent); return; }
         const reader = response.body.getReader(); const decoder = new TextDecoder(); let buffer = "";
         while (true) {
           const { done, value } = await reader.read(); if (done) break;
@@ -3340,7 +3413,7 @@
       }
       finally { completeAccessibleResponse(bubbleEl.textContent); finishSessionRun(chatSessionId, runToken); if (currentSessionId === chatSessionId) inputEl.focus(); }
       void refreshDocumentOutputs(chatSessionId);
-      await loadSessions(); await loadPins(); await loadPersonas(); if (currentSessionId === chatSessionId) { await loadAttachmentDrafts(chatSessionId); await loadSessionSubagents(chatSessionId); }
+      await loadSessions(); refreshWorkbenchTabStatus(); await loadPins(); await loadPersonas(); if (currentSessionId === chatSessionId) { await loadAttachmentDrafts(chatSessionId); await loadSessionSubagents(chatSessionId); }
       if (currentSessionId) { const sres = await fetch(`/api/sessions/${currentSessionId}/messages`, { headers: sessionHeaders(currentSessionId) }); const sdata = await sres.json(); if (sdata.session) currentTitleEl.textContent = sdata.session.title; }
       messagesEl.scrollTop = messagesEl.scrollHeight; updateStatus();
     });
@@ -3685,7 +3758,7 @@
         window.MissionPanel?.updateContext(data);
         statusModel.textContent = `${data.profile || "--"} · ${data.model}`;
         const composerModel = document.getElementById("composer-model");
-        composerModel.textContent = data.configured && data.model ? data.model : "配置模型";
+        composerModel.textContent = data.configured && data.model ? data.model : "连接模型";
         composerModel.title = `${data.profile || "默认配置"} · ${data.model || "尚未配置模型"}\n点击打开模型配置`;
         statusPersona.textContent = data.persona || "未选择";
         const scope = document.getElementById("composer-scope");
@@ -3704,7 +3777,10 @@
           const electron = window.electronAPI;
           versionMismatch = Boolean(electron?.isElectron && (electron.appVersion !== version.appVersion || electron.buildId !== version.buildId));
         }
-        statusDot.classList.toggle("danger", versionMismatch || !data.configured);
+        modelConfigured = Boolean(data.configured);
+        document.body.dataset.modelConfigured = String(modelConfigured);
+        refreshStatusText();
+        statusDot.classList.toggle("danger", versionMismatch || modelConfigured === false);
         if (versionMismatch) statusText.textContent = "版本不一致";
         return data;
       } catch { return null; }
@@ -3867,6 +3943,7 @@
       const taskOptions = ["本次任务允许运行命令", "本次任务允许新建文档", "本次任务允许此服务器"];
       const isApproval = question.options.some(option => option === "确认执行" || option === autoLabel || taskOptions.includes(option));
       modal.toggleAttribute("data-approval", isApproval);
+      document.getElementById("ask-title-text").textContent = isApproval ? "需要你批准" : "RainyDays 需要你的回答";
       custom.open = !isApproval;
       const renderedOptions = isApproval && !question.options.includes(autoLabel)
         ? [...question.options, autoLabel]
@@ -3893,6 +3970,7 @@
             ? "本会话后续的例行操作自动批准。删除、推送和对外发送仍需确认。"
             : "有效期至当前任务结束，仅适用于此项所列操作。";
           btn.setAttribute("aria-describedby", scope.id);
+          if (!sessionScope) btn.classList.add("ask-option-task");
           broader.append(btn, scope);
         } else {
           if (option === "确认执行" || option === "仅这一次") {
@@ -3908,7 +3986,7 @@
       if (isApproval) {
         const label = document.createElement("div");
         label.className = "ask-scope-heading";
-        label.textContent = "扩大授权范围";
+        label.textContent = "允许更多操作";
         broader.prepend(label);
         optsEl.append(immediate, broader);
       }
@@ -3972,7 +4050,7 @@
         inputEl.dispatchEvent(new Event("input")); inputEl.focus();
       },
       "cancel-run": () => cancelSessionRun(),
-      "open-model-settings": async () => { await openSettings(); switchSettingsDomain("profiles"); },
+      "open-model-settings": () => openModelSettings(),
       "select-model-preset": selectModelPreset,
       "change-model-thinking": changeModelThinking,
       "add-gcable-models": addGcableModels,

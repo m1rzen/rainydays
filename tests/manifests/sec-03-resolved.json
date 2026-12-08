@@ -81,7 +81,7 @@
     },
     {
       "exactCasePath": "src/agent.ts",
-      "sha256": "499a71f5cf5b6202235e9f337f4e41d722aac3bf7e9c9355de421cb69844210c",
+      "sha256": "2919076bba3bddcd0c5a027e175808956b3b4fc60d9a4cdc032d44d8de8ab28a",
       "kind": "runtime",
       "layer": null,
       "owner": "SEC-03",
@@ -170,7 +170,7 @@
     },
     {
       "exactCasePath": "src/index.ts",
-      "sha256": "44a0193bde436620d86d0e080a5af6f9cadfb605f99504f0e680b86de8d3b5ea",
+      "sha256": "ac963b2eb44b3e47b346554ea0005e3c11f69a3ea4f7101f8bd25664683b349a",
       "kind": "runtime",
       "layer": null,
       "owner": "SEC-03",
@@ -235,7 +235,7 @@
     },
     {
       "exactCasePath": "dist/agent.js",
-      "sha256": "4750f0e8d00ca9c6790266cdf907a03adb1afc50ed47f366ef4c6e888464ffef",
+      "sha256": "c2018dffd4b997b6f5824ea78feb357cce1d6b737ed814d87361f4da8db269b5",
       "kind": "runtime",
       "layer": null,
       "owner": "SEC-03",
@@ -320,7 +320,7 @@
     },
     {
       "exactCasePath": "dist/index.js",
-      "sha256": "1e7ee6fbe24c1384634361158ddbb92ebfc347a249f20fa8ebd03e402c6ee184",
+      "sha256": "b7b7855d93236d42896ce111669c7876088327c90e6dc4eecc185a4dab845d1e",
       "kind": "runtime",
       "layer": null,
       "owner": "SEC-03",
@@ -466,7 +466,7 @@
     },
     {
       "exactCasePath": "tests/sec02-sink-inventory.json",
-      "sha256": "5ee2a430ae675c764c128169f54d444bd452a52c8d4020946b2c194b834d335f",
+      "sha256": "b66944b04deade5791dbb0fe7a34fa13db8b99ef3fc93a6404447f588ce28d20",
       "kind": "governance",
       "layer": null,
       "owner": "SEC-03",
@@ -497,7 +497,7 @@
     },
     {
       "exactCasePath": "tests/sec03-execution-policy.json",
-      "sha256": "dfefaf4003cf27afa9643515d109dceacf03b19e870e4d1806b14b00cf29d0ee",
+      "sha256": "59d1dee9d8cbf24b672ee6c1210a9f487d097ddfd36b091e7bf6e9362c17df7a",
       "kind": "governance",
       "layer": null,
       "owner": "SEC-03",
@@ -506,7 +506,7 @@
     },
     {
       "exactCasePath": "tests/sec03-execution-inventory.json",
-      "sha256": "b9d9968234815be9dba04ba177d74990fc3ce9a480f272193eeabc270d880640",
+      "sha256": "57fd6662fb56cdf8f3b22d689ca67cbc165ffc91e0dcd74d07df10e1c201efe2",
       "kind": "governance",
       "layer": null,
       "owner": "SEC-03",
@@ -1124,7 +1124,7 @@
     },
     {
       "exactCasePath": "tests/electron/desktop-smoke.test.mjs",
-      "sha256": "b954bbb8d8fb478fb52adf8e339f011fd8e8d5e005af99460cf6d7467a439b68",
+      "sha256": "6f7c1c4ca9b905e4e9ab75a0b9716f457376e47cd9561feffa0dd2352fc22b7f",
       "kind": "test",
       "layer": "electron",
       "owner": "SEC-03",
@@ -1269,7 +1269,7 @@
     },
     {
       "exactCasePath": "tests/electron/desktop-smoke.test.mjs",
-      "sha256": "b954bbb8d8fb478fb52adf8e339f011fd8e8d5e005af99460cf6d7467a439b68",
+      "sha256": "6f7c1c4ca9b905e4e9ab75a0b9716f457376e47cd9561feffa0dd2352fc22b7f",
       "kind": "test",
       "layer": "electron",
       "owner": "SEC-03",
@@ -1541,7 +1541,7 @@
     },
     {
       "exactCasePath": "src/agent.ts",
-      "sha256": "499a71f5cf5b6202235e9f337f4e41d722aac3bf7e9c9355de421cb69844210c",
+      "sha256": "2919076bba3bddcd0c5a027e175808956b3b4fc60d9a4cdc032d44d8de8ab28a",
       "kind": "runtime",
       "layer": null,
       "owner": "SEC-03",
@@ -1567,7 +1567,7 @@
     },
     {
       "exactCasePath": "src/index.ts",
-      "sha256": "44a0193bde436620d86d0e080a5af6f9cadfb605f99504f0e680b86de8d3b5ea",
+      "sha256": "ac963b2eb44b3e47b346554ea0005e3c11f69a3ea4f7101f8bd25664683b349a",
       "kind": "runtime",
       "layer": null,
       "owner": "SEC-03",
@@ -1781,7 +1781,7 @@
     },
     {
       "exactCasePath": "personas/sentinel.md",
-      "sha256": "2337f09a3d8772d602203cd0736375c6e23c49b653704c85ca4edcb6b9121c68",
+      "sha256": "d0253f2c92e4289f1d9d1d4aa82cf96c31052fee7f44781795ee67bacdbbd73d",
       "kind": "runtime",
       "layer": null,
       "owner": "SEC-02",
@@ -1834,7 +1834,7 @@
     },
     {
       "exactCasePath": "dist/bootstrap-database.js",
-      "sha256": "5dab3c45c637c8f372af74ed463d889e7a52639ce9015cbb5128de67ce8e3cce",
+      "sha256": "980779c25436c7abd1941f2b36247670bc890bfe9aa8ecdd7289c1afefcd31d8",
       "kind": "runtime",
       "layer": null,
       "owner": "SEC-02",
@@ -1852,7 +1852,7 @@
     },
     {
       "exactCasePath": "dist/config.js",
-      "sha256": "2e429d5e82caba05a3134f4fdfb14a0cadb60e7771e7c50e0d4a2b8649bc59b9",
+      "sha256": "e1b75aedb7d2abecb32ee78782dad3d1fdb39d03eda02ce91ab18a0eb3dc3477",
       "kind": "runtime",
       "layer": null,
       "owner": "SEC-02",
@@ -1870,7 +1870,7 @@
     },
     {
       "exactCasePath": "dist/db.js",
-      "sha256": "fa97d05ecc9dc07beab2197416a20275f9bddeb63a135d49c7bffbfb40150428",
+      "sha256": "a33875424365667629105c927244333e52df91119c283fd4f67c4869e24acd0d",
       "kind": "runtime",
       "layer": null,
       "owner": "SEC-02",
@@ -1897,7 +1897,7 @@
     },
     {
       "exactCasePath": "dist/index.js",
-      "sha256": "1e7ee6fbe24c1384634361158ddbb92ebfc347a249f20fa8ebd03e402c6ee184",
+      "sha256": "b7b7855d93236d42896ce111669c7876088327c90e6dc4eecc185a4dab845d1e",
       "kind": "runtime",
       "layer": null,
       "owner": "SEC-03",
@@ -1995,7 +1995,7 @@
     },
     {
       "exactCasePath": "src/bootstrap-database.ts",
-      "sha256": "3243eea9d3b47e23722a03209bec68a672efcf12a76edad415adc5ebfa7e18a9",
+      "sha256": "06d212dddbb5f0effe71e48d79ee2a64ea2a48866d0b01be6c96ba932b062bb8",
       "kind": "runtime",
       "layer": null,
       "owner": "SEC-02",
@@ -2013,7 +2013,7 @@
     },
     {
       "exactCasePath": "src/config.ts",
-      "sha256": "ac8778bfa033a11ddaca7dc2e4154a8695f29e1abb6694092ff0543435efa165",
+      "sha256": "805859bd3b3d3fc1840bfe8b04bab08f23cee36f4d081737bd847c6c0be73251",
       "kind": "runtime",
       "layer": null,
       "owner": "SEC-02",
@@ -2031,7 +2031,7 @@
     },
     {
       "exactCasePath": "src/db.ts",
-      "sha256": "1e2e7d79f024f8890a07d53a3e3023da6560345b7c72cd836d9f9d90d19a8259",
+      "sha256": "cee7ed53e9cdca49e232d75fdab9a8984739149a144aa531dd25e53fc8176845",
       "kind": "runtime",
       "layer": null,
       "owner": "SEC-02",
@@ -2305,7 +2305,7 @@
     },
     {
       "exactCasePath": "dist/agent.js",
-      "sha256": "4750f0e8d00ca9c6790266cdf907a03adb1afc50ed47f366ef4c6e888464ffef",
+      "sha256": "c2018dffd4b997b6f5824ea78feb357cce1d6b737ed814d87361f4da8db269b5",
       "kind": "runtime",
       "layer": null,
       "owner": "SEC-03",
@@ -2471,7 +2471,7 @@
     },
     {
       "exactCasePath": "tests/sec02-sink-inventory.json",
-      "sha256": "5ee2a430ae675c764c128169f54d444bd452a52c8d4020946b2c194b834d335f",
+      "sha256": "b66944b04deade5791dbb0fe7a34fa13db8b99ef3fc93a6404447f588ce28d20",
       "kind": "governance",
       "layer": null,
       "owner": "SEC-03",
@@ -2502,7 +2502,7 @@
     },
     {
       "exactCasePath": "tests/sec03-execution-policy.json",
-      "sha256": "dfefaf4003cf27afa9643515d109dceacf03b19e870e4d1806b14b00cf29d0ee",
+      "sha256": "59d1dee9d8cbf24b672ee6c1210a9f487d097ddfd36b091e7bf6e9362c17df7a",
       "kind": "governance",
       "layer": null,
       "owner": "SEC-03",
@@ -2511,7 +2511,7 @@
     },
     {
       "exactCasePath": "tests/sec03-execution-inventory.json",
-      "sha256": "b9d9968234815be9dba04ba177d74990fc3ce9a480f272193eeabc270d880640",
+      "sha256": "57fd6662fb56cdf8f3b22d689ca67cbc165ffc91e0dcd74d07df10e1c201efe2",
       "kind": "governance",
       "layer": null,
       "owner": "SEC-03",
@@ -3841,5 +3841,5 @@
       "evidenceOwners": []
     }
   ],
-  "canonicalPayloadSha256": "d2f8a7a709213dd4c966c2679526a5123d954401b165eedf454caa0ecd751651"
+  "canonicalPayloadSha256": "ff47feef0e93db7aaf856ce49cc1099786236a488ea728ef9d22d056264450da"
 }

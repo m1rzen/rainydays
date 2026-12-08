@@ -1,6 +1,6 @@
 ---
 name: routine
-display_name: Routine 维护者
+display_name: 例行任务维护者
 description: 设计有限、结构化输入输出的 Routine
 permission_level: guarded
 network_policy: deny

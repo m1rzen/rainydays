@@ -1835,7 +1835,20 @@ test("R5 real Electron first setup tests saved connection without sending histor
     instance = await startElectron(userData, httpPort, cdpPort, context.signal, modelURL, { unconfigured: true });
     client = await connectCdp(cdpPort);
     console.log("[R5] connected desktop");
+    await waitFor(() => client.evaluate("desktopNavigationReady && document.body.dataset.modelConfigured === 'false' && Boolean(document.querySelector('.welcome-setup button')?.getClientRects().length)"), { timeoutMs: 20_000, label: "R5 welcome page offers model setup" });
+    assert.equal(await client.evaluate("document.getElementById('settings-modal').classList.contains('visible')"), false);
+    assert.equal(await client.evaluate("document.getElementById('status-text').textContent"), "未连接模型");
+    // Sending before setup keeps the text and opens model settings instead of creating a failed turn.
+    await client.evaluate("inputEl.value='整理周报';document.getElementById('input-form').requestSubmit();true");
     await waitFor(() => client.evaluate("document.getElementById('settings-modal').classList.contains('visible') && activeSettingsDomain === 'profiles'"), { timeoutMs: 20_000, label: "R5 first model setup" });
+    assert.deepEqual(await client.evaluate("[inputEl.value,document.querySelectorAll('#messages .msg').length]"), ["整理周报", 0]);
+    // The key field must belong to the profile in use, not to the one edited last.
+    await client.evaluate("fillProviderEditor({...settingsState.profiles[0],name:'other'});closeSettings();document.getElementById('input-form').requestSubmit();true");
+    await waitFor(() => client.evaluate("document.getElementById('settings-modal').classList.contains('visible') && document.activeElement.id === 'provider-api-key' && editingProviderName === settingsState.currentProfile && document.getElementById('provider-name').value === settingsState.currentProfile"), { timeoutMs: 20_000, label: "R5 key field targets the current profile" });
+    // Regenerating deletes the old answer first, so it must not start without a model.
+    assert.equal(await client.evaluate("(async()=>{closeSettings();if(!currentSessionId)await newChat();const original=window.fetch;let rollbacks=0;window.fetch=(url,...rest)=>{if(String(url).endsWith('/rollback'))rollbacks++;return original(url,...rest)};try{await regenerateResponse()}finally{window.fetch=original}return rollbacks})()"), 0);
+    assert.equal(await client.evaluate("document.getElementById('settings-modal').classList.contains('visible')"), true);
+    await client.evaluate("inputEl.value='';true");
     console.log("[R5] first setup visible");
     assert.deepEqual(await client.evaluate("[...document.querySelectorAll('.settings-domain-tab')].map(b=>b.dataset.domainId)"), ["common", "profiles", "mcp", "tts", "asr"]);
     assert.equal(await client.evaluate("document.getElementById('provider-model').getClientRects().length > 0 && !document.querySelector('[data-settings-domain=profiles] details').open && !document.getElementById('provider-proxy').getClientRects().length"), true);

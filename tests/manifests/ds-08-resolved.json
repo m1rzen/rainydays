@@ -33,7 +33,7 @@
     },
     {
       "exactCasePath": "public/renderer.js",
-      "sha256": "bf5331bd9c25e92888228867d1fda9573d3780e1f05474761446ca16695c4b83",
+      "sha256": "ef281d43e0f7971717d19da8f26bcb2c49f44eee4ad3539b72a1237dec186f2c",
       "owner": "DS-08"
     },
     {
@@ -58,17 +58,17 @@
     },
     {
       "exactCasePath": "scripts/test-version-model.mjs",
-      "sha256": "ada3bd93b119b196a928fbf5bac9d751515daf0c7cc2b9c890e8e2133f5df0eb",
+      "sha256": "026c7171ae01c5a462f61a5a62f533e15213b502d2d87c8b106ddcbaa3891946",
       "owner": "DS-08"
     },
     {
       "exactCasePath": "src/db.ts",
-      "sha256": "1e2e7d79f024f8890a07d53a3e3023da6560345b7c72cd836d9f9d90d19a8259",
+      "sha256": "cee7ed53e9cdca49e232d75fdab9a8984739149a144aa531dd25e53fc8176845",
       "owner": "DS-08"
     },
     {
       "exactCasePath": "src/index.ts",
-      "sha256": "44a0193bde436620d86d0e080a5af6f9cadfb605f99504f0e680b86de8d3b5ea",
+      "sha256": "ac963b2eb44b3e47b346554ea0005e3c11f69a3ea4f7101f8bd25664683b349a",
       "owner": "DS-08"
     },
     {
@@ -123,14 +123,14 @@
     },
     {
       "exactCasePath": "tests/integration/ds08-notifications.test.mjs",
-      "sha256": "1d04b4f1dea3b827fbd9b9fc523dd3d2c80b5856bc40fa885b3a0efd78fb824e",
+      "sha256": "efb880dff688219020267448c718b5a1dfeddc4a9e7a2794db39b218f0ae3f62",
       "kind": "test",
       "layer": "integration",
       "owner": "DS-08"
     },
     {
       "exactCasePath": "tests/integration/bootstrap-database-lifetime.test.mjs",
-      "sha256": "cb6638806da64f816268ccce37e88d1ff568e7674b0bef357fc6bb6844068bd3",
+      "sha256": "d33e0b1ef683e4a03bd23e8ba4925674982dc8046a1288144e8646f932275d58",
       "kind": "test",
       "layer": "integration",
       "owner": "DS-08"
@@ -144,14 +144,14 @@
     },
     {
       "exactCasePath": "tests/integration/ds03-workbench-layout.test.mjs",
-      "sha256": "107e0cf6bfab36c3c34db214c028dc0d02545ddda13e0f38dd9c50784ea06b01",
+      "sha256": "95fd27c7da88034b3bc753c052488833bd49cbdfd040c96c31ec80b848041b10",
       "kind": "test",
       "layer": "integration",
       "owner": "DS-08"
     },
     {
       "exactCasePath": "tests/integration/rt07-task-dag.test.mjs",
-      "sha256": "c535424d72d42e57af0e0ce67cb92b67ae955f51c287da35fc24a602d8c2da7e",
+      "sha256": "bd7aa09a6fc50c040b7f873bb58fea8d9845e8f8cf8c2bddc37df85b3400899a",
       "kind": "test",
       "layer": "integration",
       "owner": "DS-08"
@@ -165,11 +165,11 @@
     },
     {
       "exactCasePath": "tests/electron/desktop-smoke.test.mjs",
-      "sha256": "b954bbb8d8fb478fb52adf8e339f011fd8e8d5e005af99460cf6d7467a439b68",
+      "sha256": "6f7c1c4ca9b905e4e9ab75a0b9716f457376e47cd9561feffa0dd2352fc22b7f",
       "kind": "test",
       "layer": "electron",
       "owner": "DS-08"
     }
   ],
-  "canonicalPayloadSha256": "b6404ea662384a5858daecd509ad5ecd46f2585e31830b727485f2d96552d1ed"
+  "canonicalPayloadSha256": "6f1c81b06b2a49a9e59ff856ed432e04991b7c791b4c74e8826c8236b04f7000"
 }

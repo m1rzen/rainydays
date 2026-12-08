@@ -12,6 +12,10 @@ export interface RequestBudgetReport extends RequestBudget {
   readonly estimationErrorTokens?: number;
 }
 
+/** Budget for newly created profiles. Saved profiles without a limit keep the 32768 fallback below. */
+export const NEW_PROFILE_CONTEXT_TOKENS = 128_000;
+export const GCABLE_OUTPUT_RESERVE_TOKENS = 16_384;
+
 export function resolveRequestBudget(value: Readonly<{ contextWindowTokens?: unknown; outputReserveTokens?: unknown }> = {}): RequestBudget {
   const contextWindowTokens = value.contextWindowTokens === undefined ? 32768 : value.contextWindowTokens;
   const outputReserveTokens = value.outputReserveTokens === undefined ? 4096 : value.outputReserveTokens;

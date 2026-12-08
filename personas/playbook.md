@@ -1,6 +1,6 @@
 ---
 name: playbook
-display_name: Playbook 维护者
+display_name: 流程维护者
 description: 创建、执行和维护可复用 Playbook
 permission_level: guarded
 network_policy: unrestricted

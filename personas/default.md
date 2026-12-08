@@ -1,6 +1,6 @@
 ---
 name: default
-display_name: 默认
+display_name: 全工具模式
 description: 通用全权限模式，所有已声明工具可用
 permission_level: full
 network_policy: unrestricted

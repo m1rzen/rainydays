@@ -1,6 +1,6 @@
 ---
 name: explorer
-display_name: 探索者
+display_name: 只读查看员
 description: 只读探索模式，了解代码和文件结构
 permission_level: read_only
 tools:

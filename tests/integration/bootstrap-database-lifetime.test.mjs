@@ -3,14 +3,14 @@ import path from "node:path";
 import test from "node:test";
 import { makeTempDir, projectRoot, removeFixture, runProcess } from "../helpers.mjs";
 
-async function runScenario(scenario) {
+async function runScenario(scenario, nestedPath = "") {
   const fixture = await makeTempDir(`mini-lux-sqlite-${scenario}-`);
   const outside = await makeTempDir(`mini-lux-sqlite-${scenario}-outside-`);
   try {
     const result = await runProcess(process.execPath, [
       "tests/fixtures/sqlite-lifetime-child.mjs",
       scenario,
-      fixture,
+      path.join(fixture, nestedPath),
       outside,
     ], {
       cwd: projectRoot,
@@ -25,6 +25,13 @@ async function runScenario(scenario) {
     await removeFixture(outside);
   }
 }
+
+test("SQLite checks the same filesystem identities at shallow and deep paths", async () => {
+  const expected = { scenario: "guard-count", callsPerCheck: 3, disappearingSidecar: true };
+  for (const nested of ["", "one/two/three/four/five/six"]) {
+    assert.deepEqual(await runScenario("guard-count", nested), expected);
+  }
+});
 
 test("SEC-02 SQLite connection lifetime blocks bootstrap retirement until clean close", async () => {
   assert.deepEqual(await runScenario("normal"), {
@@ -62,6 +69,12 @@ test("SEC-02 SQLite active main multi-hardlink poisons the guarded connection", 
     poisonedHandleDrained: true,
     bootstrapRetired: true,
   });
+});
+
+test("SEC-06 bounds incremental reads and hashes, honors rollback and rejects external tampering", async () => {
+  const result = await runScenario("audit-incremental");
+  assert.equal(result.scenario, "audit-incremental");
+  assert(result.rows <= 6 && result.eventHashes <= 7);
 });
 
 test("SEC-06 persisted audit journal survives restart, rejects mutation and enters snapshots", async () => {

@@ -37,7 +37,7 @@
     },
     {
       "exactCasePath": "src/config.ts",
-      "sha256": "ac8778bfa033a11ddaca7dc2e4154a8695f29e1abb6694092ff0543435efa165",
+      "sha256": "805859bd3b3d3fc1840bfe8b04bab08f23cee36f4d081737bd847c6c0be73251",
       "owner": "MEDIA-04"
     },
     {
@@ -77,7 +77,7 @@
     },
     {
       "exactCasePath": "personas/default.md",
-      "sha256": "29232cb39c8df1eebf7477e85a0b3d478eab196dc70f862849dbf0bc5bacdb85",
+      "sha256": "ba3615ea533e8569d71b245b15ddbc55e3c156dd3806db91c030bd4b094af8b4",
       "owner": "MEDIA-04"
     },
     {
@@ -109,5 +109,5 @@
       "owner": "MEDIA-04"
     }
   ],
-  "canonicalPayloadSha256": "ac3608981ac2250c355807700ea8b95739ca937fcc87eb4bc97c7d12c30d991b"
+  "canonicalPayloadSha256": "66ce1ed372bf79875827adaabbd45264fba73e28d72bc7eaa0c85e4de5694e67"
 }

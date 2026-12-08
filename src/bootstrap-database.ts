@@ -32,11 +32,15 @@ interface SyncIdentity {
   readonly linkCount: string;
 }
 
-function identity(info: fs.BigIntStats): SyncIdentity {
+function identity(info: fs.BigIntStats, expectedType: SyncIdentity["type"]): SyncIdentity {
+  if (info.isSymbolicLink()) denyDatabase("PATH_REDIRECT_DENIED");
+  if (expectedType === "file" ? !info.isFile() || info.nlink !== 1n : !info.isDirectory()) {
+    denyDatabase("PATH_IDENTITY_CHANGED");
+  }
   return Object.freeze({
     deviceId: String(info.dev),
     objectId: String(info.ino),
-    type: info.isFile() ? "file" : "directory",
+    type: expectedType,
     linkCount: String(info.nlink),
   });
 }
@@ -54,15 +58,11 @@ function denyDatabase(code: "PATH_REDIRECT_DENIED" | "PATH_IDENTITY_CHANGED" | "
 
 function inspectExactPath(candidate: string, expectedType: "file" | "directory"): { canonical: string; identity: SyncIdentity } {
   const lexical = fs.lstatSync(candidate, { bigint: true });
-  if (lexical.isSymbolicLink()) denyDatabase("PATH_REDIRECT_DENIED");
+  const lexicalIdentity = identity(lexical, expectedType);
   const canonical = fs.realpathSync(candidate);
   const canonicalInfo = fs.statSync(canonical, { bigint: true });
-  const lexicalIdentity = identity(lexical);
-  const canonicalIdentity = identity(canonicalInfo);
-  if (lexicalIdentity.type !== expectedType
-    || canonicalIdentity.type !== expectedType
-    || !sameIdentity(lexicalIdentity, canonicalIdentity)
-    || (expectedType === "file" && lexicalIdentity.linkCount !== "1")) {
+  const canonicalIdentity = identity(canonicalInfo, expectedType);
+  if (!sameIdentity(lexicalIdentity, canonicalIdentity)) {
     denyDatabase("PATH_IDENTITY_CHANGED");
   }
   return Object.freeze({ canonical, identity: canonicalIdentity });
@@ -71,6 +71,7 @@ function inspectExactPath(candidate: string, expectedType: "file" | "directory")
 class SqlitePathGuard {
   readonly #databasePath: string;
   readonly #databaseName: string;
+  readonly #sidecarNames: ReadonlySet<string>;
   readonly #directoryPath: string;
   readonly #directoryIdentity: SyncIdentity;
   readonly #databaseIdentity: SyncIdentity;
@@ -81,6 +82,7 @@ class SqlitePathGuard {
   constructor(databasePath: string) {
     this.#databasePath = databasePath;
     this.#databaseName = path.basename(databasePath);
+    this.#sidecarNames = new Set(SIDECAR_SUFFIXES.map(suffix => this.#databaseName + suffix));
     this.#directoryPath = path.dirname(databasePath);
     const directory = inspectExactPath(this.#directoryPath, "directory");
     const database = inspectExactPath(this.#databasePath, "file");
@@ -95,33 +97,30 @@ class SqlitePathGuard {
   assertCurrent(): void {
     if (this.#closed || this.#poisoned) denyDatabase("PATH_AUTHORITY_STALE");
     try {
-      const directory = inspectExactPath(this.#directoryPath, "directory");
-      const database = inspectExactPath(this.#databasePath, "file");
-      if (directory.canonical !== this.#directoryPath
-        || database.canonical !== this.#databasePath
-        || !sameIdentity(this.#directoryIdentity, directory.identity)
-        || !sameIdentity(this.#databaseIdentity, database.identity)) {
+      const directory = identity(fs.lstatSync(this.#directoryPath, { bigint: true }), "directory");
+      const database = identity(fs.lstatSync(this.#databasePath, { bigint: true }), "file");
+      if (!sameIdentity(this.#directoryIdentity, directory) || !sameIdentity(this.#databaseIdentity, database)) {
         denyDatabase("PATH_IDENTITY_CHANGED");
       }
 
-      const allowedSidecars = new Set(SIDECAR_SUFFIXES.map(suffix => `${this.#databaseName}${suffix}`));
-      for (const name of fs.readdirSync(this.#directoryPath)) {
-        if (name.startsWith(`${this.#databaseName}-`) && !allowedSidecars.has(name)) {
+      const entries = new Set(fs.readdirSync(this.#directoryPath));
+      for (const name of entries) {
+        if (name.toLowerCase().startsWith(`${this.#databaseName.toLowerCase()}-`) && !this.#sidecarNames.has(name)) {
           denyDatabase("PATH_IDENTITY_CHANGED");
         }
       }
-      for (const suffix of SIDECAR_SUFFIXES) {
-        const name = `${this.#databaseName}${suffix}`;
-        const sidecarPath = path.join(this.#directoryPath, name);
-        if (!fs.existsSync(sidecarPath)) {
+      for (const name of this.#sidecarNames) {
+        const sidecar = entries.has(name)
+          ? fs.lstatSync(path.join(this.#directoryPath, name), { bigint: true, throwIfNoEntry: false })
+          : undefined;
+        if (!sidecar) {
           this.#sidecarIdentities.delete(name);
           continue;
         }
-        const sidecar = inspectExactPath(sidecarPath, "file");
-        if (sidecar.canonical !== sidecarPath) denyDatabase("PATH_IDENTITY_CHANGED");
+        const current = identity(sidecar, "file");
         const previous = this.#sidecarIdentities.get(name);
-        if (previous && !sameIdentity(previous, sidecar.identity)) denyDatabase("PATH_IDENTITY_CHANGED");
-        if (!previous) this.#sidecarIdentities.set(name, sidecar.identity);
+        if (previous && !sameIdentity(previous, current)) denyDatabase("PATH_IDENTITY_CHANGED");
+        if (!previous) this.#sidecarIdentities.set(name, current);
       }
     } catch (error) {
       this.#poisoned = true;

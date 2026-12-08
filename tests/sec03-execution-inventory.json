@@ -4,8 +4,8 @@
   "architectureSha256": "1985ef61f9de682bfd04b60eba2f7cc9a44f4541394f04d08f826ff2356737fe",
   "scannerSha256": "d81dfe30bf6f7df1ce3221861923b011c495fb6be0af1efb026f8203f69d8cb1",
   "crosscheckSha256": "a2c62c23669d2924472d4c80761122a5c4446d12e6a27f8595221f55a0290093",
-  "policySha256": "df6b011b210445ab277f8de381eb0ab7c1100cfa68e4db6fdccd9cb544577dfe",
-  "sourceSetSha256": "14d07477247dec2ef883666f37cfaec6d9bbb9cee8905299e521a392b5697ab8",
+  "policySha256": "8aa9c0775bd83960db8449ebd89c907b76623a6e902f43ef692a7f436916afef",
+  "sourceSetSha256": "ed3cc0023f24d425041f1dcfd103be72083e01dc67c377ef05a176cb814bfc01",
   "files": [
     {
       "sourcePath": "electron/ipc-contract.cjs",
@@ -99,14 +99,14 @@
     },
     {
       "sourcePath": "public/index.html",
-      "bytes": 42164,
-      "sha256": "3f9491b0cbb12b351f9edf76f224c08550eb3048a93e6a643e598368bfffba4a",
+      "bytes": 42044,
+      "sha256": "5be90ae70cefb3e24009aa91264ce00b6c6bee141403de9b028c645888b50f39",
       "executionClass": "product-runtime"
     },
     {
       "sourcePath": "public/renderer.js",
-      "bytes": 235697,
-      "sha256": "bf5331bd9c25e92888228867d1fda9573d3780e1f05474761446ca16695c4b83",
+      "bytes": 241026,
+      "sha256": "ef281d43e0f7971717d19da8f26bcb2c49f44eee4ad3539b72a1237dec186f2c",
       "executionClass": "product-runtime"
     },
     {
@@ -843,8 +843,8 @@
     },
     {
       "sourcePath": "scripts/test-version-model.mjs",
-      "bytes": 60302,
-      "sha256": "ada3bd93b119b196a928fbf5bac9d751515daf0c7cc2b9c890e8e2133f5df0eb",
+      "bytes": 59361,
+      "sha256": "026c7171ae01c5a462f61a5a62f533e15213b502d2d87c8b106ddcbaa3891946",
       "executionClass": "build-test"
     },
     {
@@ -897,8 +897,8 @@
     },
     {
       "sourcePath": "src/agent.ts",
-      "bytes": 87811,
-      "sha256": "499a71f5cf5b6202235e9f337f4e41d722aac3bf7e9c9355de421cb69844210c",
+      "bytes": 87779,
+      "sha256": "2919076bba3bddcd0c5a027e175808956b3b4fc60d9a4cdc032d44d8de8ab28a",
       "executionClass": "product-runtime"
     },
     {
@@ -933,8 +933,8 @@
     },
     {
       "sourcePath": "src/bootstrap-database.ts",
-      "bytes": 21006,
-      "sha256": "3243eea9d3b47e23722a03209bec68a672efcf12a76edad415adc5ebfa7e18a9",
+      "bytes": 20956,
+      "sha256": "06d212dddbb5f0effe71e48d79ee2a64ea2a48866d0b01be6c96ba932b062bb8",
       "executionClass": "product-runtime"
     },
     {
@@ -969,8 +969,8 @@
     },
     {
       "sourcePath": "src/config.ts",
-      "bytes": 41973,
-      "sha256": "ac8778bfa033a11ddaca7dc2e4154a8695f29e1abb6694092ff0543435efa165",
+      "bytes": 42219,
+      "sha256": "805859bd3b3d3fc1840bfe8b04bab08f23cee36f4d081737bd847c6c0be73251",
       "executionClass": "product-runtime"
     },
     {
@@ -999,8 +999,8 @@
     },
     {
       "sourcePath": "src/db.ts",
-      "bytes": 133140,
-      "sha256": "1e2e7d79f024f8890a07d53a3e3023da6560345b7c72cd836d9f9d90d19a8259",
+      "bytes": 134044,
+      "sha256": "cee7ed53e9cdca49e232d75fdab9a8984739149a144aa531dd25e53fc8176845",
       "executionClass": "product-runtime"
     },
     {
@@ -1101,8 +1101,8 @@
     },
     {
       "sourcePath": "src/index.ts",
-      "bytes": 173029,
-      "sha256": "44a0193bde436620d86d0e080a5af6f9cadfb605f99504f0e680b86de8d3b5ea",
+      "bytes": 173076,
+      "sha256": "ac963b2eb44b3e47b346554ea0005e3c11f69a3ea4f7101f8bd25664683b349a",
       "executionClass": "product-runtime"
     },
     {
@@ -1245,8 +1245,8 @@
     },
     {
       "sourcePath": "src/memory.ts",
-      "bytes": 19607,
-      "sha256": "f871b33c80fc5e9cd0af11122553672ec12802b46a1b13ef1935f7fbadd7af96",
+      "bytes": 19204,
+      "sha256": "ff53d27323d7ae7fac4f7abe1d3d858008bc68b639588d388431f5406423621a",
       "executionClass": "product-runtime"
     },
     {
@@ -1341,8 +1341,8 @@
     },
     {
       "sourcePath": "src/request-budget.ts",
-      "bytes": 6135,
-      "sha256": "b8df4db1d73164885f24eb100e96143dec5b3edad643d278b696f2ff841f0c7c",
+      "bytes": 6343,
+      "sha256": "ea6bfa4009f6a158d4e41e91fce2e0ad79e63fa6648115b24fdf377cd739651b",
       "executionClass": "product-runtime"
     },
     {
@@ -1389,14 +1389,14 @@
     },
     {
       "sourcePath": "src/security-audit-journal.ts",
-      "bytes": 10398,
-      "sha256": "71d4fc1131e16e3326d8da67a623a24a7cd5176b9a25a4221dce65bc2351c72a",
+      "bytes": 11983,
+      "sha256": "0f8fb14af8280dfc17968fbdcfbdd181e345586096ed353e5457151bdc32590f",
       "executionClass": "product-runtime"
     },
     {
       "sourcePath": "src/security-audit.ts",
-      "bytes": 22459,
-      "sha256": "5f45d979077fc14dfbcf9fd22cc878dd24b3293b2e82b55e3fde7a1e5cc92c0d",
+      "bytes": 23018,
+      "sha256": "37d5de38c79c373e6a3cf81d9408706d0367de6f6a18d2dc4a70ec054d61b3ab",
       "executionClass": "product-runtime"
     },
     {
@@ -2001,8 +2001,8 @@
     },
     {
       "sourcePath": "tests/contract/semantic-samples.test.mjs",
-      "bytes": 4436,
-      "sha256": "336ff74a4e62db5a4d6197848726b98ff72aabf8fb272f3e7b9ca13c6884e938",
+      "bytes": 4435,
+      "sha256": "5412b34cf71a445448c29c818b7c247fd8f2adb62bf239167fd3573896afa9c1",
       "executionClass": "build-test"
     },
     {
@@ -2061,14 +2061,14 @@
     },
     {
       "sourcePath": "tests/electron/desktop-smoke.test.mjs",
-      "bytes": 164440,
-      "sha256": "b954bbb8d8fb478fb52adf8e339f011fd8e8d5e005af99460cf6d7467a439b68",
+      "bytes": 166550,
+      "sha256": "6f7c1c4ca9b905e4e9ab75a0b9716f457376e47cd9561feffa0dd2352fc22b7f",
       "executionClass": "build-test"
     },
     {
       "sourcePath": "tests/electron/development-launch.test.mjs",
-      "bytes": 21889,
-      "sha256": "47fe4f24ad50879e77bde281e4c27314eba56f177ae09f167dcf11ea8243fd87",
+      "bytes": 21580,
+      "sha256": "912a618aaf7f7cf36c03810d7fe1d6f44e5d4e94416cdee3a4751ac1647dac12",
       "executionClass": "build-test"
     },
     {
@@ -2091,8 +2091,8 @@
     },
     {
       "sourcePath": "tests/electron/startup-recovery.test.mjs",
-      "bytes": 42913,
-      "sha256": "7eb0b7267d7997f8f900824a2339083e5edd03aeea89c40ee8150ab2bc2133fe",
+      "bytes": 43093,
+      "sha256": "98248ae23fb160fdc19e84d616005a447b0abab11a4a6a3e16f9c12416550dfb",
       "executionClass": "build-test"
     },
     {
@@ -2103,14 +2103,14 @@
     },
     {
       "sourcePath": "tests/fixtures/ds03-workbench-child.mjs",
-      "bytes": 2450,
-      "sha256": "914e0ff86382a3b5f3a9a7d13f84b1ff2ee7ab11dca2d1937e84471f3b895c60",
+      "bytes": 2404,
+      "sha256": "7fa199caaa42498cd64d9ceb64d74818b7132c5389250dfe8b44869530e0963e",
       "executionClass": "build-test"
     },
     {
       "sourcePath": "tests/fixtures/ds08-notification-seed.mjs",
-      "bytes": 4287,
-      "sha256": "d5e1f1e653cf33a08c4cd33ac9313dfb707eaafcd359379085c06c67707ae464",
+      "bytes": 4224,
+      "sha256": "c8207affa810c7b2a583b37c9faf64bf486a30e07f15b40c5449778909a3b44a",
       "executionClass": "build-test"
     },
     {
@@ -2175,8 +2175,8 @@
     },
     {
       "sourcePath": "tests/fixtures/rt07-task-dag-child.mjs",
-      "bytes": 15277,
-      "sha256": "2e379ed9a339305152a7fde3e2bb72de3fcdfe9d59913d3fc4f78767e41e0bec",
+      "bytes": 14968,
+      "sha256": "5b99b526b7a1ec6461f3866ad31ca9c54ffc4344a6dc88aafac28979edc24ad1",
       "executionClass": "build-test"
     },
     {
@@ -2222,9 +2222,15 @@
       "executionClass": "build-test"
     },
     {
+      "sourcePath": "tests/fixtures/sqlite-incremental-audit.mjs",
+      "bytes": 8528,
+      "sha256": "6b135b24597c0d77a42c625b9266e07e6cd716d25bb0e289f6b741a6912e8ae7",
+      "executionClass": "build-test"
+    },
+    {
       "sourcePath": "tests/fixtures/sqlite-lifetime-child.mjs",
-      "bytes": 52480,
-      "sha256": "e6da52af1513b56d50f9074821f0eab4efb562af2a098199cacdf0648c43037c",
+      "bytes": 53582,
+      "sha256": "986f04f8b9f6f2d09fe949fa7b047f16756567ebc9063b04b7c7f084b0b60cdf",
       "executionClass": "build-test"
     },
     {
@@ -2271,8 +2277,8 @@
     },
     {
       "sourcePath": "tests/integration/bootstrap-database-lifetime.test.mjs",
-      "bytes": 6153,
-      "sha256": "cb6638806da64f816268ccce37e88d1ff568e7674b0bef357fc6bb6844068bd3",
+      "bytes": 6632,
+      "sha256": "d33e0b1ef683e4a03bd23e8ba4925674982dc8046a1288144e8646f932275d58",
       "executionClass": "build-test"
     },
     {
@@ -2301,14 +2307,14 @@
     },
     {
       "sourcePath": "tests/integration/delivery-recovery.test.mjs",
-      "bytes": 14523,
-      "sha256": "785060752c9f71a3c21d4c5390365c5ddfa15dfaf265736d627f64188630c19d",
+      "bytes": 14339,
+      "sha256": "8a70a52e1e57bec27cb23c5ca6a107f084a26ce9aa577230ddb7528fdc05bb49",
       "executionClass": "build-test"
     },
     {
       "sourcePath": "tests/integration/ds03-workbench-layout.test.mjs",
-      "bytes": 1207,
-      "sha256": "107e0cf6bfab36c3c34db214c028dc0d02545ddda13e0f38dd9c50784ea06b01",
+      "bytes": 1183,
+      "sha256": "95fd27c7da88034b3bc753c052488833bd49cbdfd040c96c31ec80b848041b10",
       "executionClass": "build-test"
     },
     {
@@ -2331,14 +2337,14 @@
     },
     {
       "sourcePath": "tests/integration/ds08-notifications.test.mjs",
-      "bytes": 9986,
-      "sha256": "1d04b4f1dea3b827fbd9b9fc523dd3d2c80b5856bc40fa885b3a0efd78fb824e",
+      "bytes": 9758,
+      "sha256": "efb880dff688219020267448c718b5a1dfeddc4a9e7a2794db39b218f0ae3f62",
       "executionClass": "build-test"
     },
     {
       "sourcePath": "tests/integration/ds09-settings-api.test.mjs",
-      "bytes": 14637,
-      "sha256": "f83315c5a2280d6479f3ebb9c8bd537659b28390098415019c1924b680e5d50c",
+      "bytes": 14903,
+      "sha256": "e8c950b2168b112be9c7f004f7a4483c73d7dd5cba46e50a669652672363fbe8",
       "executionClass": "build-test"
     },
     {
@@ -2481,8 +2487,8 @@
     },
     {
       "sourcePath": "tests/integration/rt04-runtime-cancellation.test.mjs",
-      "bytes": 37170,
-      "sha256": "3468d5e086ae809c526920bcdc2a6d6d2d766ba320e9d098d4d33c9f2cdaeeae",
+      "bytes": 36429,
+      "sha256": "fe525e847df5761a887fb7c0a4803bea96fbf58fbc44f6307d203c462f585c7b",
       "executionClass": "build-test"
     },
     {
@@ -2505,8 +2511,8 @@
     },
     {
       "sourcePath": "tests/integration/rt07-task-dag.test.mjs",
-      "bytes": 12043,
-      "sha256": "c535424d72d42e57af0e0ce67cb92b67ae955f51c287da35fc24a602d8c2da7e",
+      "bytes": 11780,
+      "sha256": "bd7aa09a6fc50c040b7f873bb58fea8d9845e8f8cf8c2bddc37df85b3400899a",
       "executionClass": "build-test"
     },
     {
@@ -2697,8 +2703,8 @@
     },
     {
       "sourcePath": "tests/product/conversation.test.mjs",
-      "bytes": 21773,
-      "sha256": "396a807231dbb5d41ee3765ff1c7ec9bf1e82705d1f7755a54c4fdf47a2029b7",
+      "bytes": 21453,
+      "sha256": "04d71a9ba24733b01ab8877e6f73966fcd57da721214d26abc04f20ed10cc443",
       "executionClass": "build-test"
     },
     {
@@ -2751,8 +2757,8 @@
     },
     {
       "sourcePath": "tests/product/local-image-observation.test.mjs",
-      "bytes": 14178,
-      "sha256": "e641a6f22ae40c161c4969496aff08efd9fd26086b4b2395ec13fdc7e1995fc3",
+      "bytes": 13980,
+      "sha256": "ed41792e9d8f3e370e14439c84069d59f7e90a0153101afebaa4789a48c1e5bc",
       "executionClass": "build-test"
     },
     {
@@ -2829,8 +2835,8 @@
     },
     {
       "sourcePath": "tests/product/output-registry.test.mjs",
-      "bytes": 7943,
-      "sha256": "ee481a3f90ea8e1cea0d0f27de654d7624da52204f9fd49a6cd9a9c76b90a842",
+      "bytes": 7816,
+      "sha256": "cb8faf3c3d1a617f7f44c2ed2ca82ded520ad0f30c8378e6dd84670510cbbf90",
       "executionClass": "build-test"
     },
     {
@@ -2865,8 +2871,8 @@
     },
     {
       "sourcePath": "tests/product/runtime-dependencies.test.mjs",
-      "bytes": 2563,
-      "sha256": "49c0a290a25d0c8887a2439fbc7f42e7170b580a6a4c33f8edf060c8e6abdd2c",
+      "bytes": 2514,
+      "sha256": "ca18ae446d9a3321feb9c277b75c65d655478f43b44105eae36a506a6c389db3",
       "executionClass": "build-test"
     },
     {
@@ -3147,8 +3153,8 @@
     },
     {
       "sourcePath": "tests/unit/security-audit.test.mjs",
-      "bytes": 17270,
-      "sha256": "fff5358e5748645af736a05240297d45b2bc592cab7c2067ea88589a5443436b",
+      "bytes": 18411,
+      "sha256": "47be5cf5b5dbd32fa029b1de122fa0ccdd1e3a4341791ad2bc1b5e5edc6f3c12",
       "executionClass": "build-test"
     },
     {
@@ -3231,8 +3237,8 @@
     },
     {
       "sourcePath": "tests/unit/ui-launch-entry.test.mjs",
-      "bytes": 1458,
-      "sha256": "6d5ab51ec220f6d1b569291a04f79cbc090ff5f6445c60b2cedb977af4b0f84f",
+      "bytes": 2014,
+      "sha256": "19e73bd7b9fbcb852ba92bfb611c5f25783c8fc0fd23223415a49bf943cd2778",
       "executionClass": "build-test"
     },
     {
@@ -4528,7 +4534,7 @@
       "id": "exec-d09a4c9d4dfe6eca1aa836b2",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 380,
+      "line": 381,
       "column": 27,
       "nodeKind": "CallExpression",
       "container": "doSearch",
@@ -4546,7 +4552,7 @@
       "id": "exec-0c9afc99bfa5a8d7b23ba902",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 425,
+      "line": 426,
       "column": 27,
       "nodeKind": "CallExpression",
       "container": "forkCurrentSession",
@@ -4564,7 +4570,7 @@
       "id": "exec-6b583c6edf082bb13532846c",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 444,
+      "line": 445,
       "column": 27,
       "nodeKind": "CallExpression",
       "container": "exportCurrentSession",
@@ -4582,7 +4588,7 @@
       "id": "exec-33483411b7be81a26affeb01",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 462,
+      "line": 463,
       "column": 27,
       "nodeKind": "CallExpression",
       "container": "importSession",
@@ -4600,7 +4606,7 @@
       "id": "exec-755f42ef41d602b7d1b79891",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 480,
+      "line": 481,
       "column": 13,
       "nodeKind": "CallExpression",
       "container": "addPin",
@@ -4618,7 +4624,7 @@
       "id": "exec-a892e9aa609fc1d9a9a0f206",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 486,
+      "line": 487,
       "column": 13,
       "nodeKind": "CallExpression",
       "container": "removePin",
@@ -4636,7 +4642,7 @@
       "id": "exec-4c1dbb07d9ca7ceb7055d14c",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 492,
+      "line": 493,
       "column": 27,
       "nodeKind": "CallExpression",
       "container": "loadPins",
@@ -4654,7 +4660,7 @@
       "id": "exec-6b7ec620c8ce7c9b5b06631a",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 502,
+      "line": 503,
       "column": 25,
       "nodeKind": "CallExpression",
       "container": "rollback",
@@ -4669,10 +4675,10 @@
       "classification": "fixed-purpose-production"
     },
     {
-      "id": "exec-6bb68133b385a8154a9e67a8",
+      "id": "exec-36976b1679f189cd01d17902",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 510,
+      "line": 516,
       "column": 25,
       "nodeKind": "CallExpression",
       "container": "regenerateResponse",
@@ -4687,10 +4693,10 @@
       "classification": "fixed-purpose-production"
     },
     {
-      "id": "exec-06ee75266dc66be04128a945",
+      "id": "exec-63cfe80faa3f763c8f94992e",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 513,
+      "line": 519,
       "column": 26,
       "nodeKind": "CallExpression",
       "container": "regenerateResponse",
@@ -4708,7 +4714,7 @@
       "id": "exec-82925890ac71e08f2171383a",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 745,
+      "line": 765,
       "column": 30,
       "nodeKind": "CallExpression",
       "container": "loadWorkbenchLayout",
@@ -4726,7 +4732,7 @@
       "id": "exec-eaa7735e59836a0c7d069568",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 750,
+      "line": 770,
       "column": 31,
       "nodeKind": "CallExpression",
       "container": "loadWorkbenchLayout",
@@ -4744,7 +4750,7 @@
       "id": "exec-0c95e871390fc93dacf972df",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 761,
+      "line": 781,
       "column": 32,
       "nodeKind": "CallExpression",
       "container": "persistWorkbenchLayout",
@@ -4762,7 +4768,7 @@
       "id": "exec-132dc38bb826621818c70edf",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 777,
+      "line": 797,
       "column": 32,
       "nodeKind": "CallExpression",
       "container": "performWorkbenchOperation",
@@ -4780,7 +4786,7 @@
       "id": "exec-ed97feff9dcd232dca70ac3e",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 968,
+      "line": 988,
       "column": 27,
       "nodeKind": "CallExpression",
       "container": "loadTerminals",
@@ -4798,7 +4804,7 @@
       "id": "exec-5fef3ed051928c33a69e78ef",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 1205,
+      "line": 1225,
       "column": 25,
       "nodeKind": "CallExpression",
       "container": "loadFileRoots",
@@ -4816,7 +4822,7 @@
       "id": "exec-f93408b41a7e5b2976817b3e",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 1284,
+      "line": 1304,
       "column": 25,
       "nodeKind": "CallExpression",
       "container": "openFileDirectory",
@@ -4834,7 +4840,7 @@
       "id": "exec-2628fdeb105e0239717f5efd",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 1530,
+      "line": 1550,
       "column": 25,
       "nodeKind": "CallExpression",
       "container": "previewFile",
@@ -4852,7 +4858,7 @@
       "id": "exec-731a9a3359b24fc403b376c7",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 1598,
+      "line": 1618,
       "column": 32,
       "nodeKind": "CallExpression",
       "container": "saveSelectedFile",
@@ -4870,7 +4876,7 @@
       "id": "exec-a71e02b39527189828cb04ba",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 1671,
+      "line": 1691,
       "column": 27,
       "nodeKind": "CallExpression",
       "container": "revealSelectedFile",
@@ -4888,7 +4894,7 @@
       "id": "exec-3911a5e355618a7af35d8f1a",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 1716,
+      "line": 1736,
       "column": 27,
       "nodeKind": "CallExpression",
       "container": "openResolvedFilePath",
@@ -4906,7 +4912,7 @@
       "id": "exec-a313741c51a192f4dc93a602",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 1739,
+      "line": 1759,
       "column": 23,
       "nodeKind": "CallExpression",
       "container": "pathExistsInViewer",
@@ -4924,7 +4930,7 @@
       "id": "exec-5fd525a943625e28c44646e3",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 1901,
+      "line": 1921,
       "column": 27,
       "nodeKind": "CallExpression",
       "container": "refreshDocumentOutputs",
@@ -4942,7 +4948,7 @@
       "id": "exec-25c02135bd72148ed7026e0f",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 1972,
+      "line": 1992,
       "column": 25,
       "nodeKind": "CallExpression",
       "container": "loadSettingsRuntimeState",
@@ -4960,7 +4966,7 @@
       "id": "exec-f326483fc9b758afaa3ced5f",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 2267,
+      "line": 2320,
       "column": 27,
       "nodeKind": "CallExpression",
       "container": "addGcableModels",
@@ -4978,7 +4984,7 @@
       "id": "exec-8737c25ca3adb7777a925945",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 2280,
+      "line": 2333,
       "column": 25,
       "nodeKind": "CallExpression",
       "container": "refreshSettingsState",
@@ -4996,7 +5002,7 @@
       "id": "exec-3c0e0cc13b80509ae3e20180",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 2323,
+      "line": 2376,
       "column": 27,
       "nodeKind": "CallExpression",
       "container": "saveSettingsDomain",
@@ -5014,7 +5020,7 @@
       "id": "exec-dcab17d34c707e77c09dd4cc",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 2347,
+      "line": 2400,
       "column": 27,
       "nodeKind": "CallExpression",
       "container": "saveDeveloperMode",
@@ -5032,7 +5038,7 @@
       "id": "exec-f691597f139f18255d93f00a",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 2372,
+      "line": 2425,
       "column": 30,
       "nodeKind": "CallExpression",
       "container": "exportSettingsBundle",
@@ -5050,7 +5056,7 @@
       "id": "exec-9f56bdac33754fd24880bdc9",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 2386,
+      "line": 2439,
       "column": 32,
       "nodeKind": "CallExpression",
       "container": "importSettingsBundle",
@@ -5068,7 +5074,7 @@
       "id": "exec-4f8306a69546b1ffeee4f178",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 2410,
+      "line": 2463,
       "column": 27,
       "nodeKind": "CallExpression",
       "container": "saveGeneralSettings",
@@ -5086,7 +5092,7 @@
       "id": "exec-3c4d1779661c312dbec7576b",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 2452,
+      "line": 2505,
       "column": 27,
       "nodeKind": "CallExpression",
       "container": "saveProvider",
@@ -5104,7 +5110,7 @@
       "id": "exec-19deec70a1f641169a52396c",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 2474,
+      "line": 2527,
       "column": 27,
       "nodeKind": "CallExpression",
       "container": "switchCurrentProvider",
@@ -5122,7 +5128,7 @@
       "id": "exec-bb24b86c1bb660e2294591cf",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 2494,
+      "line": 2547,
       "column": 32,
       "nodeKind": "CallExpression",
       "container": "testCurrentProvider",
@@ -5140,7 +5146,7 @@
       "id": "exec-820135cc9854e5b16ca16740",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 2510,
+      "line": 2563,
       "column": 27,
       "nodeKind": "CallExpression",
       "container": "deleteCurrentProvider",
@@ -5158,7 +5164,7 @@
       "id": "exec-ab7d45c4895e3bf5dbc09ff8",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 2561,
+      "line": 2614,
       "column": 30,
       "nodeKind": "CallExpression",
       "container": "loadDesktopState",
@@ -5176,7 +5182,7 @@
       "id": "exec-c6ac30c37898c48881b0c2ef",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 2569,
+      "line": 2622,
       "column": 30,
       "nodeKind": "CallExpression",
       "container": "markSessionNotificationsRead",
@@ -5191,10 +5197,10 @@
       "classification": "fixed-purpose-production"
     },
     {
-      "id": "exec-f59d405aad53a720fc6c6cf3",
+      "id": "exec-a7aa3d1b7fc8caae2b75749c",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 2660,
+      "line": 2711,
       "column": 25,
       "nodeKind": "CallExpression",
       "container": "loadPersonas",
@@ -5212,7 +5218,7 @@
       "id": "exec-f59a51169d14a47c77f4606b",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 2679,
+      "line": 2733,
       "column": 13,
       "nodeKind": "CallExpression",
       "container": "switchPersona",
@@ -5230,7 +5236,7 @@
       "id": "exec-aa2d9780779df450a1d864d0",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 2684,
+      "line": 2738,
       "column": 25,
       "nodeKind": "CallExpression",
       "container": "loadSessions",
@@ -5248,7 +5254,7 @@
       "id": "exec-5b00aefe1935e1feb9be9518",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 2733,
+      "line": 2787,
       "column": 25,
       "nodeKind": "CallExpression",
       "container": "newChat",
@@ -5266,7 +5272,7 @@
       "id": "exec-da9c27ef9f8fa7f760a34e95",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 2753,
+      "line": 2807,
       "column": 25,
       "nodeKind": "CallExpression",
       "container": "selectSessionNow",
@@ -5284,7 +5290,7 @@
       "id": "exec-3833bd8e58e570d2f29225b1",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 2770,
+      "line": 2824,
       "column": 28,
       "nodeKind": "CallExpression",
       "container": "selectSessionNow",
@@ -5302,7 +5308,7 @@
       "id": "exec-f9fcd991fa8a406c419ab3e4",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 2774,
+      "line": 2828,
       "column": 26,
       "nodeKind": "CallExpression",
       "container": "selectSessionNow",
@@ -5320,7 +5326,7 @@
       "id": "exec-53e644e910d899224382294f",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 2826,
+      "line": 2880,
       "column": 30,
       "nodeKind": "CallExpression",
       "container": "deleteSession",
@@ -5338,7 +5344,7 @@
       "id": "exec-c864983b7695f8c593e71a18",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 2840,
+      "line": 2894,
       "column": 31,
       "nodeKind": "CallExpression",
       "container": "deleteSession",
@@ -5356,7 +5362,7 @@
       "id": "exec-0020345dec2bf7ab33823f7f",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 2906,
+      "line": 2965,
       "column": 34,
       "nodeKind": "CallExpression",
       "container": "cancelSessionRun",
@@ -5374,7 +5380,7 @@
       "id": "exec-24558ad5af80a2f4dc0575a7",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 2994,
+      "line": 3053,
       "column": 30,
       "nodeKind": "CallExpression",
       "container": "loadAttachmentDrafts",
@@ -5392,7 +5398,7 @@
       "id": "exec-f6c3f806c6ef9737165bed1f",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 3034,
+      "line": 3093,
       "column": 30,
       "nodeKind": "CallExpression",
       "container": "queueAttachmentFile",
@@ -5410,7 +5416,7 @@
       "id": "exec-1557f8213f4f0cdf2a4922fa",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 3067,
+      "line": 3126,
       "column": 32,
       "nodeKind": "CallExpression",
       "container": "cancelOrRemoveAttachment",
@@ -5428,7 +5434,7 @@
       "id": "exec-568e583ab7699ebbd24d0bcc",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 3072,
+      "line": 3131,
       "column": 32,
       "nodeKind": "CallExpression",
       "container": "cancelOrRemoveAttachment",
@@ -5446,7 +5452,7 @@
       "id": "exec-9f1855d75ed942f0038c37e6",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 3163,
+      "line": 3222,
       "column": 32,
       "nodeKind": "CallExpression",
       "container": "steerSessionRun",
@@ -5461,10 +5467,10 @@
       "classification": "fixed-purpose-production"
     },
     {
-      "id": "exec-2b040ccb685961ab060f90c4",
+      "id": "exec-24239f8f2c29dca0e5ae9ff3",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 3235,
+      "line": 3302,
       "column": 32,
       "nodeKind": "CallExpression",
       "container": "<top-level>",
@@ -5479,10 +5485,10 @@
       "classification": "fixed-purpose-production"
     },
     {
-      "id": "exec-25885469b0be0f0e121dcafa",
+      "id": "exec-bf006ee44dfe3bfbdc36ed89",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 3344,
+      "line": 3417,
       "column": 50,
       "nodeKind": "CallExpression",
       "container": "<top-level>",
@@ -5500,7 +5506,7 @@
       "id": "exec-bcaf21431d363b1f8974f2bf",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 3579,
+      "line": 3652,
       "column": 30,
       "nodeKind": "CallExpression",
       "container": "clearChat",
@@ -5518,7 +5524,7 @@
       "id": "exec-63b59a8b54d1586568241336",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 3611,
+      "line": 3684,
       "column": 27,
       "nodeKind": "CallExpression",
       "container": "loadSessionTasks",
@@ -5536,7 +5542,7 @@
       "id": "exec-20b428b65146e02ff103b1c2",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 3672,
+      "line": 3745,
       "column": 32,
       "nodeKind": "CallExpression",
       "container": "loadSessionSubagents",
@@ -5551,10 +5557,10 @@
       "classification": "fixed-purpose-production"
     },
     {
-      "id": "exec-27198532337e8207ca935c5e",
+      "id": "exec-86eff242d42dc08b83f4b2b4",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 3682,
+      "line": 3755,
       "column": 27,
       "nodeKind": "CallExpression",
       "container": "updateStatus",
@@ -5572,7 +5578,7 @@
       "id": "exec-1d239e0ede4b60ee695c8085",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 3715,
+      "line": 3791,
       "column": 27,
       "nodeKind": "CallExpression",
       "container": "downloadDiagnostics",
@@ -5590,7 +5596,7 @@
       "id": "exec-3e5ccf6862de08f4c84fb061",
       "occurrence": 1,
       "sourcePath": "public/renderer.js",
-      "line": 3942,
+      "line": 4020,
       "column": 30,
       "nodeKind": "CallExpression",
       "container": "submitAskAnswer",
@@ -6590,7 +6596,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-8d75daf4a116b348aa295204",
+      "id": "exec-c910c350973e4bd7675aad78",
       "occurrence": 1,
       "sourcePath": "scripts/test-version-model.mjs",
       "line": 82,
@@ -6614,7 +6620,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-403d2e7b8c5dc792c088d604",
+      "id": "exec-3bd8a1d5d70ef9bb1369143b",
       "occurrence": 1,
       "sourcePath": "scripts/test-version-model.mjs",
       "line": 91,
@@ -6638,7 +6644,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-13fcc1a63acd2cd8f76d3664",
+      "id": "exec-788cc25d44ffbe39d3e52ffe",
       "occurrence": 1,
       "sourcePath": "scripts/test-version-model.mjs",
       "line": 139,
@@ -6657,12 +6663,12 @@
         "argument:2.detached",
         "argument:2.windowsVerbatimArguments"
       ],
-      "normalizedNodeSha256": "6f03a6ab094171085957c6bfc2a0b5e7aeff70dcfedede93f6128e9aa4a9ec09",
+      "normalizedNodeSha256": "de5505402d66fd23342d72fbd948930daa3d806c6cac9186616061be98601382",
       "executionClass": "build-test",
       "classification": "build-test"
     },
     {
-      "id": "exec-d25b6d4c0a5e2507e6cc1106",
+      "id": "exec-27f314a1c0849bc1a178c35e",
       "occurrence": 1,
       "sourcePath": "scripts/test-version-model.mjs",
       "line": 145,
@@ -6679,7 +6685,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-0aa99b68f63a0ae9d1a7d8b7",
+      "id": "exec-9b68a9c5e4c24b3ad95dd7e0",
       "occurrence": 1,
       "sourcePath": "scripts/test-version-model.mjs",
       "line": 174,
@@ -6703,7 +6709,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-ea45f7e1fdb3016a3216f4ca",
+      "id": "exec-be17f68447044698901c7723",
       "occurrence": 1,
       "sourcePath": "scripts/test-version-model.mjs",
       "line": 198,
@@ -6720,7 +6726,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-614cbdb2947a6d27ee1e65c8",
+      "id": "exec-fc0edb6ecb1a41bcd3c3b4a0",
       "occurrence": 1,
       "sourcePath": "scripts/test-version-model.mjs",
       "line": 199,
@@ -6744,7 +6750,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-0681be2030116225eefcec8a",
+      "id": "exec-dc3ca08c79edf136b972555e",
       "occurrence": 2,
       "sourcePath": "scripts/test-version-model.mjs",
       "line": 202,
@@ -6768,7 +6774,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-5e39fdb8731eca42d9f13568",
+      "id": "exec-095192c5aa63b5bb8ca004c3",
       "occurrence": 1,
       "sourcePath": "scripts/test-version-model.mjs",
       "line": 204,
@@ -6792,7 +6798,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-2f31aebbd2c59b55b537c608",
+      "id": "exec-6b2a388d624be878fd159ab7",
       "occurrence": 1,
       "sourcePath": "scripts/test-version-model.mjs",
       "line": 212,
@@ -6816,7 +6822,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-a4e45ebba33275d97003f8be",
+      "id": "exec-d870cc64cc98cad3e5e066e5",
       "occurrence": 1,
       "sourcePath": "scripts/test-version-model.mjs",
       "line": 220,
@@ -6840,7 +6846,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-5c48358266517f9c76680fab",
+      "id": "exec-68fdcde84e3cb0233138447e",
       "occurrence": 1,
       "sourcePath": "scripts/test-version-model.mjs",
       "line": 240,
@@ -6864,7 +6870,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-129aa8dff86d90f25eb41eb6",
+      "id": "exec-5d39cc8058cacb74124ba1bd",
       "occurrence": 1,
       "sourcePath": "scripts/test-version-model.mjs",
       "line": 271,
@@ -6888,7 +6894,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-f3bf0c06ada0ebf2006cc740",
+      "id": "exec-93c11d52e4b4a60b83898f3e",
       "occurrence": 2,
       "sourcePath": "scripts/test-version-model.mjs",
       "line": 277,
@@ -6912,7 +6918,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-7115eb727106b87789e6cc8d",
+      "id": "exec-6ca49faf57ef326100c025ee",
       "occurrence": 3,
       "sourcePath": "scripts/test-version-model.mjs",
       "line": 288,
@@ -6936,7 +6942,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-a4c2cc3b30f86735ef249adf",
+      "id": "exec-22cd613c89844cc4f30d61ec",
       "occurrence": 4,
       "sourcePath": "scripts/test-version-model.mjs",
       "line": 293,
@@ -6960,7 +6966,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-94c4a5b9ab2a22c353eb2331",
+      "id": "exec-4d7ffde6639ab003a318d3f4",
       "occurrence": 1,
       "sourcePath": "scripts/test-version-model.mjs",
       "line": 300,
@@ -6984,7 +6990,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-f1384bbf0a7c6d0136606793",
+      "id": "exec-ed47c695d6dbb25dee22f5c0",
       "occurrence": 1,
       "sourcePath": "scripts/test-version-model.mjs",
       "line": 331,
@@ -7008,7 +7014,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-247c0eff0681a44485b75538",
+      "id": "exec-22078228f5f83db7f2df33e8",
       "occurrence": 5,
       "sourcePath": "scripts/test-version-model.mjs",
       "line": 345,
@@ -7032,7 +7038,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-31c1466974973c1933f2c199",
+      "id": "exec-c45c1d7e2bf61b99b79679d0",
       "occurrence": 6,
       "sourcePath": "scripts/test-version-model.mjs",
       "line": 350,
@@ -7056,7 +7062,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-e1ba3d83be5ce0491d24b535",
+      "id": "exec-cfb54a7e562dbb661c52ac48",
       "occurrence": 2,
       "sourcePath": "scripts/test-version-model.mjs",
       "line": 355,
@@ -7080,7 +7086,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-2fec258bd25605533715588d",
+      "id": "exec-f4ea416304f4301a884c73d2",
       "occurrence": 1,
       "sourcePath": "scripts/test-version-model.mjs",
       "line": 905,
@@ -7098,7 +7104,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-6fb2eb4005e93340d639f6b1",
+      "id": "exec-dfb1cfe9b6391a48271806c1",
       "occurrence": 1,
       "sourcePath": "scripts/test-version-model.mjs",
       "line": 906,
@@ -7116,7 +7122,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-74efc8c9d469849b52a38a15",
+      "id": "exec-39b7c29a6e5c8ddfdfe4aa52",
       "occurrence": 1,
       "sourcePath": "scripts/test-version-model.mjs",
       "line": 907,
@@ -8029,7 +8035,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-63dd57ae0ae11742530fe6af",
+      "id": "exec-567988512ec56d2896d1dab6",
       "occurrence": 1,
       "sourcePath": "tests/electron/desktop-smoke.test.mjs",
       "line": 1824,
@@ -8050,7 +8056,7 @@
       "id": "exec-17d1d6a9550dd99af32c6cc2",
       "occurrence": 1,
       "sourcePath": "tests/electron/desktop-smoke.test.mjs",
-      "line": 1892,
+      "line": 1905,
       "column": 18,
       "nodeKind": "CallExpression",
       "container": "<top-level>",
@@ -8074,7 +8080,7 @@
       "id": "exec-040e0a59a9442af91f7412d3",
       "occurrence": 1,
       "sourcePath": "tests/electron/desktop-smoke.test.mjs",
-      "line": 1896,
+      "line": 1909,
       "column": 18,
       "nodeKind": "CallExpression",
       "container": "<top-level>",
@@ -8092,7 +8098,7 @@
       "id": "exec-b91f5f9e4d92386e755b01ab",
       "occurrence": 1,
       "sourcePath": "tests/electron/desktop-smoke.test.mjs",
-      "line": 1954,
+      "line": 1967,
       "column": 18,
       "nodeKind": "CallExpression",
       "container": "<top-level>",
@@ -8110,7 +8116,7 @@
       "id": "exec-092241bdf5af71e2f4ca39b2",
       "occurrence": 1,
       "sourcePath": "tests/electron/desktop-smoke.test.mjs",
-      "line": 2037,
+      "line": 2050,
       "column": 18,
       "nodeKind": "CallExpression",
       "container": "<top-level>",
@@ -8128,7 +8134,7 @@
       "id": "exec-f3061e6da082f30720c411ff",
       "occurrence": 1,
       "sourcePath": "tests/electron/desktop-smoke.test.mjs",
-      "line": 2125,
+      "line": 2138,
       "column": 18,
       "nodeKind": "CallExpression",
       "container": "<top-level>",
@@ -8143,7 +8149,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-3369d7f5e1bb3bf7dee07e83",
+      "id": "exec-5d954b93ee9a5936b3e62115",
       "occurrence": 1,
       "sourcePath": "tests/electron/development-launch.test.mjs",
       "line": 20,
@@ -8160,7 +8166,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-4c589776ae1d379b83f0539b",
+      "id": "exec-b4e3b21bb5fb20dbbc5fe43b",
       "occurrence": 1,
       "sourcePath": "tests/electron/development-launch.test.mjs",
       "line": 101,
@@ -8177,7 +8183,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-fae8e98649d6fa121d26a625",
+      "id": "exec-5c7ce8bef7f117b43facbaf4",
       "occurrence": 1,
       "sourcePath": "tests/electron/development-launch.test.mjs",
       "line": 284,
@@ -8311,7 +8317,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-a956b113bdebf44e45589a19",
+      "id": "exec-6b828520e4ed957a38bed3c0",
       "occurrence": 1,
       "sourcePath": "tests/electron/startup-recovery.test.mjs",
       "line": 46,
@@ -8328,10 +8334,10 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-81eaa97fa0848cdc9e773f74",
+      "id": "exec-7780d484313a5c8d5cec8653",
       "occurrence": 1,
       "sourcePath": "tests/electron/startup-recovery.test.mjs",
-      "line": 228,
+      "line": 236,
       "column": 18,
       "nodeKind": "CallExpression",
       "container": "<top-level>",
@@ -8341,15 +8347,15 @@
         "argument:0",
         "argument:1"
       ],
-      "normalizedNodeSha256": "19f9df79ae7102e97ac0a19ce97494d0b1822e0b555e1dddf8cf73c0444347d2",
+      "normalizedNodeSha256": "c54a7db6b8dfd97266c0b23d71b823bac2db769c5fb0ae23be56520cc062c8bd",
       "executionClass": "build-test",
       "classification": "build-test"
     },
     {
-      "id": "exec-92b0092d6c698fd2ee05f142",
+      "id": "exec-bef735c514e4d7d3327f1e91",
       "occurrence": 1,
       "sourcePath": "tests/electron/startup-recovery.test.mjs",
-      "line": 280,
+      "line": 288,
       "column": 18,
       "nodeKind": "CallExpression",
       "container": "<top-level>",
@@ -8364,10 +8370,10 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-f5bd717e84b664046fc1c010",
+      "id": "exec-e7b4265c449d01864421fbe2",
       "occurrence": 1,
       "sourcePath": "tests/electron/startup-recovery.test.mjs",
-      "line": 315,
+      "line": 323,
       "column": 17,
       "nodeKind": "CallExpression",
       "container": "<top-level>",
@@ -8388,10 +8394,10 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-f4e11fb191874ef77ae0d137",
+      "id": "exec-d5d6856a4ffe993cfb23838d",
       "occurrence": 1,
       "sourcePath": "tests/electron/startup-recovery.test.mjs",
-      "line": 316,
+      "line": 324,
       "column": 5,
       "nodeKind": "CallExpression",
       "container": "<top-level>",
@@ -8412,10 +8418,10 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-f42160ec520f0f3b80a9bb26",
+      "id": "exec-51ce0deb3c0fc9f00ae23001",
       "occurrence": 1,
       "sourcePath": "tests/electron/startup-recovery.test.mjs",
-      "line": 316,
+      "line": 324,
       "column": 74,
       "nodeKind": "CallExpression",
       "container": "<top-level>",
@@ -8436,10 +8442,10 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-c1e7b959e2617d2a280a904b",
+      "id": "exec-4377a7cfb574b5b16f344426",
       "occurrence": 1,
       "sourcePath": "tests/electron/startup-recovery.test.mjs",
-      "line": 338,
+      "line": 346,
       "column": 16,
       "nodeKind": "CallExpression",
       "container": "<top-level>",
@@ -8454,10 +8460,10 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-0b35dbdc04a5d573e555f028",
+      "id": "exec-30f4bd27603687fe52b4d2e3",
       "occurrence": 1,
       "sourcePath": "tests/electron/startup-recovery.test.mjs",
-      "line": 362,
+      "line": 370,
       "column": 42,
       "nodeKind": "CallExpression",
       "container": "<top-level>",
@@ -8478,10 +8484,10 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-cfa6a716f8cc69711d1b0de2",
+      "id": "exec-5bd31999e3f6519d9a056e64",
       "occurrence": 1,
       "sourcePath": "tests/electron/startup-recovery.test.mjs",
-      "line": 365,
+      "line": 373,
       "column": 5,
       "nodeKind": "CallExpression",
       "container": "<top-level>",
@@ -8502,10 +8508,10 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-b7e88037b3ca2f5a2a02c73b",
+      "id": "exec-270ab62266b2a6a162ae33bc",
       "occurrence": 1,
       "sourcePath": "tests/electron/startup-recovery.test.mjs",
-      "line": 365,
+      "line": 373,
       "column": 71,
       "nodeKind": "CallExpression",
       "container": "<top-level>",
@@ -8526,10 +8532,10 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-034f4ca74fbbe0699a837d82",
+      "id": "exec-90621896be09bae7824da921",
       "occurrence": 1,
       "sourcePath": "tests/electron/startup-recovery.test.mjs",
-      "line": 381,
+      "line": 389,
       "column": 16,
       "nodeKind": "CallExpression",
       "container": "<top-level>",
@@ -8539,15 +8545,15 @@
         "argument:0",
         "argument:1"
       ],
-      "normalizedNodeSha256": "a226d02863a1cf1c4b3d261da668ad57e64ff66f566f35710f7494a0693fb072",
+      "normalizedNodeSha256": "5e94ffe2c69a7a22916e8f96f08594e8b966b53ac0737a0eb6def4b45307402a",
       "executionClass": "build-test",
       "classification": "build-test"
     },
     {
-      "id": "exec-fcbb09e99e0a16201d80a7e0",
+      "id": "exec-6d4fe32783a6ba2746822fed",
       "occurrence": 1,
       "sourcePath": "tests/electron/startup-recovery.test.mjs",
-      "line": 404,
+      "line": 412,
       "column": 42,
       "nodeKind": "CallExpression",
       "container": "<top-level>",
@@ -8568,10 +8574,10 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-7c3a43ab73f283d690d2ff57",
+      "id": "exec-510fa2e438f872f4bf72ed98",
       "occurrence": 1,
       "sourcePath": "tests/electron/startup-recovery.test.mjs",
-      "line": 405,
+      "line": 413,
       "column": 70,
       "nodeKind": "CallExpression",
       "container": "<top-level>",
@@ -8592,10 +8598,10 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-39d78c36ddc9e981bc26a492",
+      "id": "exec-199866da8a3c7a17bd1ac64e",
       "occurrence": 1,
       "sourcePath": "tests/electron/startup-recovery.test.mjs",
-      "line": 405,
+      "line": 413,
       "column": 135,
       "nodeKind": "CallExpression",
       "container": "<top-level>",
@@ -8616,10 +8622,10 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-ba84c05feebf6127cf0d32fb",
+      "id": "exec-b1215ddd5c4d3b3bb7c83c67",
       "occurrence": 1,
       "sourcePath": "tests/electron/startup-recovery.test.mjs",
-      "line": 407,
+      "line": 415,
       "column": 21,
       "nodeKind": "CallExpression",
       "container": "<top-level>",
@@ -8640,10 +8646,10 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-f605e70f30dee41d141f8116",
+      "id": "exec-85a5a6b1c51e649a72473f91",
       "occurrence": 2,
       "sourcePath": "tests/electron/startup-recovery.test.mjs",
-      "line": 419,
+      "line": 427,
       "column": 18,
       "nodeKind": "CallExpression",
       "container": "<top-level>",
@@ -8664,10 +8670,10 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-b2b768f52bf83f6a91e02c60",
+      "id": "exec-91e884a56d9ee7dace1576d0",
       "occurrence": 1,
       "sourcePath": "tests/electron/startup-recovery.test.mjs",
-      "line": 443,
+      "line": 453,
       "column": 15,
       "nodeKind": "CallExpression",
       "container": "<top-level>",
@@ -8688,10 +8694,10 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-905e15d37e3b14fde78fbb5c",
+      "id": "exec-67e23c9affc53c97cc21f54d",
       "occurrence": 1,
       "sourcePath": "tests/electron/startup-recovery.test.mjs",
-      "line": 448,
+      "line": 458,
       "column": 5,
       "nodeKind": "CallExpression",
       "container": "<top-level>",
@@ -8712,10 +8718,10 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-ba14ff1300c611701a0d9645",
+      "id": "exec-a4229a45d72dd35ffea1ba17",
       "occurrence": 1,
       "sourcePath": "tests/electron/startup-recovery.test.mjs",
-      "line": 462,
+      "line": 472,
       "column": 17,
       "nodeKind": "CallExpression",
       "container": "<top-level>",
@@ -9372,7 +9378,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-662ee7d1f0fbdec3bd8e286e",
+      "id": "exec-b15fe6ef50254c864c014ab2",
       "occurrence": 1,
       "sourcePath": "tests/integration/delivery-recovery.test.mjs",
       "line": 27,
@@ -9407,7 +9413,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-81f9a1062a52bfbc58151645",
+      "id": "exec-1fa27aa613e26e5376bc4aae",
       "occurrence": 1,
       "sourcePath": "tests/integration/delivery-recovery.test.mjs",
       "line": 59,
@@ -9420,12 +9426,12 @@
         "argument:0",
         "argument:1"
       ],
-      "normalizedNodeSha256": "3fdddaf928f8352b082b2bbda516127fcd30d408f7319c59ff2f1107db2eeb4d",
+      "normalizedNodeSha256": "91262843cdc16a62088cf2ec1910a053ac12ab6d0363eb4d93f8bbc152f18457",
       "executionClass": "build-test",
       "classification": "build-test"
     },
     {
-      "id": "exec-a167b8a16050307babcc4775",
+      "id": "exec-091d723de43e3d1c2c0dc76f",
       "occurrence": 1,
       "sourcePath": "tests/integration/delivery-recovery.test.mjs",
       "line": 76,
@@ -9438,7 +9444,7 @@
         "argument:0",
         "argument:1"
       ],
-      "normalizedNodeSha256": "afff22a76713601ff2972d3c835ca15a18c89ade84d56dc21e57f4d7ecb84142",
+      "normalizedNodeSha256": "45e3fb8f7c084f4f752eb76438f039b60acb1131b81b33dfea06b958f8f25708",
       "executionClass": "build-test",
       "classification": "build-test"
     },
@@ -9639,7 +9645,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-39e00fc38e51e45474396cef",
+      "id": "exec-3f44eadb95560d1eb0b22de1",
       "occurrence": 1,
       "sourcePath": "tests/integration/ds08-notifications.test.mjs",
       "line": 19,
@@ -9656,7 +9662,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-27cfc6465babd41b87a559c4",
+      "id": "exec-b8c16ac1d6abcefd2cadd00f",
       "occurrence": 1,
       "sourcePath": "tests/integration/ds08-notifications.test.mjs",
       "line": 38,
@@ -9669,12 +9675,12 @@
         "argument:0",
         "argument:1"
       ],
-      "normalizedNodeSha256": "4112321a88bcaf504f89097377d9c21a4d1a9c11d05d58f0d533dcde6451f1ea",
+      "normalizedNodeSha256": "2c4508c6111f3ba59c757118c2d3c5962d5b0fdea8b6ee5a00780d8946bd58e0",
       "executionClass": "build-test",
       "classification": "build-test"
     },
     {
-      "id": "exec-d0ce279c32733766e0a53261",
+      "id": "exec-bc68389eccab3373a4357bfa",
       "occurrence": 1,
       "sourcePath": "tests/integration/ds08-notifications.test.mjs",
       "line": 79,
@@ -9709,7 +9715,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-42c64112fa4454c836b0d73d",
+      "id": "exec-0136696f4b5021dc1c7c8f7b",
       "occurrence": 1,
       "sourcePath": "tests/integration/ds08-notifications.test.mjs",
       "line": 127,
@@ -9722,12 +9728,12 @@
         "argument:0",
         "argument:1"
       ],
-      "normalizedNodeSha256": "3fdddaf928f8352b082b2bbda516127fcd30d408f7319c59ff2f1107db2eeb4d",
+      "normalizedNodeSha256": "91262843cdc16a62088cf2ec1910a053ac12ab6d0363eb4d93f8bbc152f18457",
       "executionClass": "build-test",
       "classification": "build-test"
     },
     {
-      "id": "exec-e1ad6dd21ecc9059a712c990",
+      "id": "exec-b8c96d293f8176106de603fc",
       "occurrence": 1,
       "sourcePath": "tests/integration/ds08-notifications.test.mjs",
       "line": 168,
@@ -9740,12 +9746,12 @@
         "argument:0",
         "argument:1"
       ],
-      "normalizedNodeSha256": "3a8e50f9fa12b2ddeb4bfaa457d84d6a8c33a5c1bc2c127a9cb66d12321b2074",
+      "normalizedNodeSha256": "ef4bdad9a7c974a3cdf6e473d6ccede414112036ede4a59d70f1176ed13239b0",
       "executionClass": "build-test",
       "classification": "build-test"
     },
     {
-      "id": "exec-7606c750654a564b3d077293",
+      "id": "exec-5001caac761db188974f81d0",
       "occurrence": 1,
       "sourcePath": "tests/integration/ds08-notifications.test.mjs",
       "line": 179,
@@ -9758,7 +9764,7 @@
         "argument:0",
         "argument:1"
       ],
-      "normalizedNodeSha256": "775edafcf5fbb02c9855d34af7f10db9185c898ba06868adbdd69a7c69248c26",
+      "normalizedNodeSha256": "4c5d5b023a31860f79472de009afc3618224e23fa581bedc80fb07579c69c0a7",
       "executionClass": "build-test",
       "classification": "build-test"
     },
@@ -9819,7 +9825,7 @@
       "id": "exec-c1b891d144a534c3fca49aa1",
       "occurrence": 1,
       "sourcePath": "tests/integration/ds09-settings-api.test.mjs",
-      "line": 219,
+      "line": 222,
       "column": 12,
       "nodeKind": "PropertyAccessExpression",
       "container": "<top-level>",
@@ -11098,7 +11104,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-2332c49e927076e05fecb96b",
+      "id": "exec-f15d6a7eede92b1a0f9577aa",
       "occurrence": 1,
       "sourcePath": "tests/integration/rt04-runtime-cancellation.test.mjs",
       "line": 14,
@@ -13823,7 +13829,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-b2215bade9a90df2c89af61c",
+      "id": "exec-4507cccd0af6dfa70645ccf0",
       "occurrence": 1,
       "sourcePath": "tests/product/conversation.test.mjs",
       "line": 12,
@@ -14997,5 +15003,5 @@
   ],
   "violations": [],
   "migrated": true,
-  "canonicalPayloadSha256": "644e351546c49ba52c45a6a5267a2eb297b183bceade6f537f5932a1fbc629f0"
+  "canonicalPayloadSha256": "99b672f485d571e39b03c1cf444b147fb6d1540d5f7a4f013875d0545ca1891b"
 }

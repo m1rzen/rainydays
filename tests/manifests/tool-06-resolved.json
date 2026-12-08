@@ -33,7 +33,7 @@
     },
     {
       "exactCasePath": "personas/default.md",
-      "sha256": "29232cb39c8df1eebf7477e85a0b3d478eab196dc70f862849dbf0bc5bacdb85",
+      "sha256": "ba3615ea533e8569d71b245b15ddbc55e3c156dd3806db91c030bd4b094af8b4",
       "owner": "TOOL-06"
     },
     {
@@ -93,12 +93,12 @@
     },
     {
       "exactCasePath": "tests/sec02-sink-inventory.json",
-      "sha256": "5ee2a430ae675c764c128169f54d444bd452a52c8d4020946b2c194b834d335f",
+      "sha256": "b66944b04deade5791dbb0fe7a34fa13db8b99ef3fc93a6404447f588ce28d20",
       "owner": "TOOL-06"
     },
     {
       "exactCasePath": "tests/sec02-sink-policy.json",
-      "sha256": "c3da9cd3c0b9c4e9fb127d4b2f6c332c92c4b7cf82576ccf3b8acd40eb8f3cf0",
+      "sha256": "e1693eff1957ab5bc995cafbd45a76cf540429999eca35e9f1331370447736ca",
       "owner": "TOOL-06"
     }
   ],
@@ -139,5 +139,5 @@
       "owner": "TOOL-06"
     }
   ],
-  "canonicalPayloadSha256": "ab5ded91566b0db1823c17aaf1ac5a89e134f381c17e03d1c79d834507720677"
+  "canonicalPayloadSha256": "e7dbb9d45e8b90a68965820384ebba65dc3de7bf58e90569d7e7fdcf2aece506"
 }

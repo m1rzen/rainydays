@@ -33,7 +33,7 @@
     },
     {
       "exactCasePath": "personas/explorer.md",
-      "sha256": "2b3eb198cccb713750527fc812a2bda303952578060b6a2b10d3ec65fd8cebbd",
+      "sha256": "57efe07a0faead8848239fc2f34f1f2ac9fa8783e6db2c65c58e1109fd19966a",
       "owner": "PERS-01"
     },
     {
@@ -63,7 +63,7 @@
     },
     {
       "exactCasePath": "personas/sentinel.md",
-      "sha256": "2337f09a3d8772d602203cd0736375c6e23c49b653704c85ca4edcb6b9121c68",
+      "sha256": "d0253f2c92e4289f1d9d1d4aa82cf96c31052fee7f44781795ee67bacdbbd73d",
       "owner": "PERS-01"
     },
     {
@@ -73,7 +73,7 @@
     },
     {
       "exactCasePath": "personas/default.md",
-      "sha256": "29232cb39c8df1eebf7477e85a0b3d478eab196dc70f862849dbf0bc5bacdb85",
+      "sha256": "ba3615ea533e8569d71b245b15ddbc55e3c156dd3806db91c030bd4b094af8b4",
       "owner": "PERS-01"
     },
     {
@@ -83,27 +83,27 @@
     },
     {
       "exactCasePath": "personas/skill-crafter.md",
-      "sha256": "411d5145eb04af9bbca793f37cefe74058b8ccf09382e44129d2e9fa9cedf83b",
+      "sha256": "cdff1f30e80588d910fd41b7516b2eb67cf7e1da5314c20c470caf017537642b",
       "owner": "PERS-01"
     },
     {
       "exactCasePath": "personas/prompt-designer.md",
-      "sha256": "157f050cf260f223bd3c59821a159a67e9ecfc2fb5cd033c36b751c206d55aac",
+      "sha256": "1fb093a5f6f2666f345d7d9d1c3a468b872afd67d641b9930b2d78f50579d4cc",
       "owner": "PERS-01"
     },
     {
       "exactCasePath": "personas/playbook.md",
-      "sha256": "8b398f0736975a945213ab3ca444c65ceeb9ebe2d14df96337a3c2f2e17e9e43",
+      "sha256": "edb69f70485f5f0525795c9c79ef90573a101f1c3377b26c73befd357843be7e",
       "owner": "PERS-01"
     },
     {
       "exactCasePath": "personas/routine.md",
-      "sha256": "a77473c380fda2d09e8ae6c5269b1b5979fe297f0102753518f08edebe34f3e2",
+      "sha256": "6e54c7315663f501053c01525a62d5a4dc525e8468435fa4a57712fe96df3ac5",
       "owner": "PERS-01"
     },
     {
       "exactCasePath": "personas/overseer.md",
-      "sha256": "1e7f8e04b1a129cf034351b436cec599269bfe99450490a374fcc0b05ba49bd1",
+      "sha256": "e6457e46fe99f23da847d24d097cbccd748fe43121ef2432da201fc327ec0fb8",
       "owner": "PERS-01"
     },
     {
@@ -118,7 +118,7 @@
     },
     {
       "exactCasePath": "scripts/test-version-model.mjs",
-      "sha256": "ada3bd93b119b196a928fbf5bac9d751515daf0c7cc2b9c890e8e2133f5df0eb",
+      "sha256": "026c7171ae01c5a462f61a5a62f533e15213b502d2d87c8b106ddcbaa3891946",
       "owner": "PERS-01"
     },
     {
@@ -143,7 +143,7 @@
     },
     {
       "exactCasePath": "src/agent.ts",
-      "sha256": "499a71f5cf5b6202235e9f337f4e41d722aac3bf7e9c9355de421cb69844210c",
+      "sha256": "2919076bba3bddcd0c5a027e175808956b3b4fc60d9a4cdc032d44d8de8ab28a",
       "owner": "PERS-01"
     },
     {
@@ -153,12 +153,12 @@
     },
     {
       "exactCasePath": "src/db.ts",
-      "sha256": "1e2e7d79f024f8890a07d53a3e3023da6560345b7c72cd836d9f9d90d19a8259",
+      "sha256": "cee7ed53e9cdca49e232d75fdab9a8984739149a144aa531dd25e53fc8176845",
       "owner": "PERS-01"
     },
     {
       "exactCasePath": "src/index.ts",
-      "sha256": "44a0193bde436620d86d0e080a5af6f9cadfb605f99504f0e680b86de8d3b5ea",
+      "sha256": "ac963b2eb44b3e47b346554ea0005e3c11f69a3ea4f7101f8bd25664683b349a",
       "owner": "PERS-01"
     },
     {
@@ -235,5 +235,5 @@
       "owner": "PERS-01"
     }
   ],
-  "canonicalPayloadSha256": "cd980de84a543ab4b77270cf67f4aca01464733f372ed507eb7917f10f715e30"
+  "canonicalPayloadSha256": "b6006637270ad37b902d1709498bec1720518801f3c52dbcabe3f8a87140ffe4"
 }

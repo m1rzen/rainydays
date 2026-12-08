@@ -1,6 +1,6 @@
 ---
 name: prompt-designer
-display_name: Prompt 设计师
+display_name: 提示词设计师
 description: 设计、评估和优化系统提示词与任务提示词
 permission_level: guarded
 network_policy: deny

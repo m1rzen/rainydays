@@ -1391,6 +1391,25 @@ export function listSecurityAuditEvents(): readonly SecurityAuditEvent[] {
   return Object.freeze(rows.map(mapSecurityAuditEvent));
 }
 
+export function getSecurityAuditDataVersion(): number {
+  return db.pragma("data_version", { simple: true }) as number;
+}
+
+/** Rows written by this connection so far, including rows written by triggers. */
+export function getDatabaseTotalChanges(): number {
+  return db.prepare("SELECT total_changes()").pluck().get() as number;
+}
+
+export function getLastSecurityAuditEvent(): SecurityAuditEvent | null {
+  const row = db.prepare("SELECT * FROM security_audit_events ORDER BY sequence DESC LIMIT 1").get() as SecurityAuditEventDatabaseRow | undefined;
+  return row ? mapSecurityAuditEvent(row) : null;
+}
+
+export function listSecurityAuditRequestEvents(requestId: string): readonly SecurityAuditEvent[] {
+  const rows = db.prepare("SELECT * FROM security_audit_events WHERE request_id = ? ORDER BY sequence").all(requestId) as SecurityAuditEventDatabaseRow[];
+  return rows.map(mapSecurityAuditEvent);
+}
+
 export function insertSecurityAuditEvent(event: SecurityAuditEvent): void {
   db.prepare("INSERT INTO security_audit_events(sequence,event_id,recorded_at,phase,session_id,run_id,request_id,parent_request_id,tool_call_id,context_id,execution_id,principal,operation_kind,operation_name,outcome,code,request_commitment,safe_payload,previous_event_hash,event_hash) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
     .run(

@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 
 const [scenario, fixture, outside] = process.argv.slice(2);
-assert(["normal", "sidecar-link", "main-replacement", "main-hardlink", "crud", "snapshot", "restore", "restore-sidecar", "restore-config-mismatch", "restore-dpapi-preflight", "restore-rich-managed", "restore-primitives", "security-audit", "wal-corruption"].includes(scenario));
+assert(["audit-incremental", "guard-count", "normal", "sidecar-link", "main-replacement", "main-hardlink", "crud", "snapshot", "restore", "restore-sidecar", "restore-config-mismatch", "restore-dpapi-preflight", "restore-rich-managed", "restore-primitives", "security-audit", "wal-corruption"].includes(scenario));
 assert(path.isAbsolute(fixture));
 assert(path.isAbsolute(outside));
 
@@ -19,7 +19,53 @@ const { getBootstrapPathStore } = await import("../../dist/bootstrap-path-store.
 const { PathDeniedError } = await import("../../dist/path-policy.js");
 const mainPath = path.join(fixture, "data", "mini-lux.db");
 
-if (scenario === "normal") {
+if (scenario === "audit-incremental") {
+  const { checkIncrementalAudit } = await import("./sqlite-incremental-audit.mjs");
+  const counts = await checkIncrementalAudit(mainPath);
+  await getBootstrapPathStore().close();
+  console.log(JSON.stringify({ scenario, ...counts }));
+} else if (scenario === "guard-count") {
+  const { default: sync } = await import("node:fs");
+  const connection = await openBootstrapDatabase(1);
+  const statement = connection.database.prepare("SELECT 1 AS value");
+  const journal = mainPath + "-journal";
+  const methods = ["lstatSync", "statSync", "realpathSync", "readdirSync", "existsSync"];
+  const original = new Map(methods.map(name => [name, sync[name]]));
+  const calls = [];
+  let junctionDenied = false;
+  const junction = mainPath + "-shm";
+  try {
+    for (const [name, fn] of original) {
+      sync[name] = (...args) => {
+        calls.push(name);
+        if (name === "lstatSync") assert.equal(args[1].bigint, true);
+        const result = fn(...args);
+        if (name === "readdirSync" && result.includes(path.basename(journal))) sync.unlinkSync(journal);
+        return result;
+      };
+    }
+    assert.equal(statement.get().value, 1);
+    const check = ["lstatSync", "lstatSync", "readdirSync"];
+    assert.deepEqual(calls, [...check, ...check]);
+    calls.length = 0;
+    sync.writeFileSync(journal, "");
+    assert.equal(statement.get().value, 1);
+    assert.deepEqual(calls, [...check, "lstatSync", ...check]);
+    await fs.symlink(outside, junction, "junction");
+    try {
+      assert.throws(() => statement.get(), error => error.code === "PATH_REDIRECT_DENIED");
+      junctionDenied = true;
+    } finally {
+      await fs.unlink(junction);
+    }
+  } finally {
+    for (const [name, fn] of original) sync[name] = fn;
+    if (junctionDenied) await assert.rejects(connection.close(), error => error.code === "PATH_AUTHORITY_STALE");
+    else await connection.close();
+    await getBootstrapPathStore().close();
+  }
+  console.log(JSON.stringify({ scenario, callsPerCheck: 3, disappearingSidecar: true }));
+} else if (scenario === "normal") {
   const connection = await openBootstrapDatabase(1);
   connection.database.exec("CREATE TABLE lifetime_probe(value TEXT)");
   const insert = connection.database.transaction(value => {

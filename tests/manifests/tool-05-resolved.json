@@ -123,7 +123,7 @@
     },
     {
       "exactCasePath": "tests/integration/rt04-runtime-cancellation.test.mjs",
-      "sha256": "3468d5e086ae809c526920bcdc2a6d6d2d766ba320e9d098d4d33c9f2cdaeeae",
+      "sha256": "fe525e847df5761a887fb7c0a4803bea96fbf58fbc44f6307d203c462f585c7b",
       "kind": "test",
       "layer": "integration",
       "owner": "TOOL-05"
@@ -136,5 +136,5 @@
       "owner": "TOOL-05"
     }
   ],
-  "canonicalPayloadSha256": "72aaed702b420b35ae2c426d356dc8ec3bac11123bbc80847da1f00e18e19c07"
+  "canonicalPayloadSha256": "851526fed3a650eed105f2925109a50cbd7664ecfd10f7d00f5abc7be42affb4"
 }

@@ -1,23 +1,30 @@
 import { randomBytes } from "node:crypto";
 import { createSecurityAuditKeyWrapper, type SecurityAuditKeyWrapper } from "./credential-store.js";
 import {
+  db,
+  getDatabaseTotalChanges,
+  getLastSecurityAuditEvent,
+  getSecurityAuditDataVersion,
   getSecurityAuditHead,
   getSecurityAuditState,
   insertSecurityAuditEvent,
   insertSecurityAuditHead,
   insertSecurityAuditState,
   listSecurityAuditEvents,
+  listSecurityAuditRequestEvents,
   updateSecurityAuditHead,
   withTransaction,
 } from "./db.js";
 import {
-  appendSecurityAuditEvent,
+  appendVerifiedSecurityAuditEvent,
   createSecurityAuditCheckpoint,
   createSecurityAuditCommitment,
   makeAuthorizationAuditPayload,
   makeExecutionAuditPayload,
   makeResultAuditPayload,
+  verifyAndIndexSecurityAuditChain,
   verifySecurityAuditChain,
+  verifySecurityAuditEventHash,
   verifySecurityAuditCheckpoint,
   type AppendSecurityAuditEventInput,
   type AuthorizationAuditPayload,
@@ -54,40 +61,55 @@ function assertPersistedState(state: NonNullable<ReturnType<typeof getSecurityAu
   }
 }
 
-function verifyPersistedAudit(masterKey: Uint8Array): Readonly<{
-  events: SecurityAuditEvent[];
-  head: SecurityAuditCheckpoint;
-  summary: Readonly<{ eventCount: number; headHash: string }>;
-}> {
-  const events = [...listSecurityAuditEvents()];
-  const summary = verifySecurityAuditChain(events, masterKey);
+function readAuditHead(): SecurityAuditCheckpoint {
   const head = getSecurityAuditHead();
   if (!head) throw new Error("Security audit checkpoint is missing");
+  return head;
+}
+
+function verifyPersistedAudit(masterKey: Uint8Array) {
+  const { requests, summary } = verifyAndIndexSecurityAuditChain(listSecurityAuditEvents(), masterKey);
+  const head = readAuditHead();
   verifySecurityAuditCheckpoint(head, summary, masterKey);
-  return Object.freeze({ events, head, summary });
+  return { requests, head };
+}
+
+function verifyPersistedTip(expected: SecurityAuditCheckpoint, masterKey: Uint8Array, mismatch: string): void {
+  const head = readAuditHead();
+  verifySecurityAuditCheckpoint(head, { eventCount: expected.eventCount, headHash: expected.headHash }, masterKey);
+  const last = getLastSecurityAuditEvent();
+  if (last) verifySecurityAuditEventHash(last, masterKey);
+  if (head.checkpointMac !== expected.checkpointMac || (last?.sequence ?? 0) !== expected.eventCount
+    || (last && last.eventHash !== expected.headHash)) throw new Error(mismatch);
 }
 
 function persistSecurityAuditEvent(
-  events: SecurityAuditEvent[],
   head: SecurityAuditCheckpoint,
   event: SecurityAuditEvent,
   masterKey: Uint8Array
 ): SecurityAuditCheckpoint {
+  const changesBefore = getDatabaseTotalChanges();
   insertSecurityAuditEvent(event);
   const next = createSecurityAuditCheckpoint(masterKey, { eventCount: event.sequence, headHash: event.eventHash });
   updateSecurityAuditHead(head, next);
-  events.push(event);
+  verifyPersistedTip(next, masterKey, "Security audit append verification failed");
+  // One event and one head. Any other write means a planted trigger touched rows the tip check does not read.
+  if (getDatabaseTotalChanges() - changesBefore !== 2) throw new Error("Security audit append changed unexpected rows");
   return next;
 }
 
-function recoverIncompleteAuditRequests(masterKey: Uint8Array): void {
-  withTransaction(() => {
+interface VerifiedAuditState {
+  readonly dataVersion: number;
+  readonly head: SecurityAuditCheckpoint;
+}
+
+function recoverIncompleteAuditRequests(masterKey: Uint8Array): VerifiedAuditState {
+  return withTransaction(() => {
+    const dataVersion = getSecurityAuditDataVersion();
     const persisted = verifyPersistedAudit(masterKey);
-    let events = persisted.events;
     let head = persisted.head;
-    const requestIds = [...new Set(events.map(event => event.correlation.requestId))];
-    for (const requestId of requestIds) {
-      let related = events.filter(event => event.correlation.requestId === requestId);
+    const history = (id: string) => persisted.requests.get(id) ?? [];
+    for (const related of persisted.requests.values()) {
       if (related.length === 4) continue;
       const request = related[0];
       if (!request || request.phase !== "request") throw new Error("Security audit recovery found an invalid request prefix");
@@ -97,8 +119,13 @@ function recoverIncompleteAuditRequests(masterKey: Uint8Array): void {
         operationName: request.operationName,
         requestCommitment: request.requestCommitment,
       } as const;
+      const append = (input: AppendSecurityAuditEventInput): void => {
+        const event = appendVerifiedSecurityAuditEvent(head, history, input, masterKey);
+        head = persistSecurityAuditEvent(head, event, masterKey);
+        related.push(event);
+      };
       if (related.length === 1) {
-        const authorization = appendSecurityAuditEvent(events, {
+        append({
           ...common,
           phase: "authorization",
           correlation: request.correlation,
@@ -110,30 +137,26 @@ function recoverIncompleteAuditRequests(masterKey: Uint8Array): void {
             personaDigest: null,
             approvalKind: "none",
           }),
-        }, masterKey);
-        head = persistSecurityAuditEvent(events, head, authorization, masterKey);
-        related = [...related, authorization];
+        });
       }
       const authorization = related[1];
       if (!authorization || authorization.phase !== "authorization") throw new Error("Security audit recovery found an invalid authorization prefix");
       if (related.length === 2) {
-        const execution = appendSecurityAuditEvent(events, {
+        append({
           ...common,
           phase: "execution",
           correlation: authorization.correlation,
           outcome: "not_started",
           code: "SEC06_RECOVERED_INCOMPLETE_REQUEST",
           safePayload: makeExecutionAuditPayload({ state: "not_started", executor: "none", profile: null, proofDigest: null }),
-        }, masterKey);
-        head = persistSecurityAuditEvent(events, head, execution, masterKey);
-        related = [...related, execution];
+        });
       }
       const execution = related[2];
       if (!execution || execution.phase !== "execution") throw new Error("Security audit recovery found an invalid execution prefix");
       if (related.length === 3) {
         const decision = (authorization.safePayload as AuthorizationAuditPayload).decision;
         const status = decision === "denied" ? "denied" : "interrupted";
-        const result = appendSecurityAuditEvent(events, {
+        append({
           ...common,
           phase: "result",
           correlation: execution.correlation,
@@ -146,21 +169,20 @@ function recoverIncompleteAuditRequests(masterKey: Uint8Array): void {
             truncated: false,
             resultCommitment: null,
           }),
-        }, masterKey);
-        head = persistSecurityAuditEvent(events, head, result, masterKey);
+        });
       }
     }
-    const verified = verifyPersistedAudit(masterKey);
-    if (verified.summary.eventCount !== events.length || verified.head.checkpointMac !== head.checkpointMac) {
+    if (head !== persisted.head && verifyPersistedAudit(masterKey).head.checkpointMac !== head.checkpointMac) {
       throw new Error("Security audit recovery checkpoint differs");
     }
+    return { dataVersion, head };
   });
 }
 
 async function loadOrCreateMasterKey(wrapper: SecurityAuditKeyWrapper): Promise<Buffer> {
   let state = getSecurityAuditState();
   if (!state) {
-    if (listSecurityAuditEvents().length !== 0 || getSecurityAuditHead()) throw new Error("Security audit key is missing for an existing chain");
+    if (getLastSecurityAuditEvent() || getSecurityAuditHead()) throw new Error("Security audit key is missing for an existing chain");
     const generated = randomBytes(32);
     let wrapped: Buffer | null = null;
     try {
@@ -168,7 +190,7 @@ async function loadOrCreateMasterKey(wrapper: SecurityAuditKeyWrapper): Promise<
       if (!Buffer.isBuffer(wrapped) || wrapped.length < 1 || wrapped.length > 64 * 1024) throw new Error("Security audit key wrapping failed");
       const genesis = createSecurityAuditCheckpoint(generated, verifySecurityAuditChain([], generated));
       withTransaction(() => {
-        if (getSecurityAuditState() || getSecurityAuditHead() || listSecurityAuditEvents().length !== 0) {
+        if (getSecurityAuditState() || getSecurityAuditHead() || getLastSecurityAuditEvent()) {
           throw new Error("Security audit state was initialized concurrently");
         }
         insertSecurityAuditState(Object.freeze({
@@ -210,9 +232,13 @@ export async function openSecurityAuditJournal(
   let poisoned = false;
   let poisonCause = "unknown";
   let tail = Promise.resolve();
+  let verified: VerifiedAuditState | undefined;
+  // A nested transaction only released a savepoint. Its outer owner can still roll back.
+  const rememberCommitted = (state: VerifiedAuditState): void => {
+    verified = db.inTransaction ? undefined : state;
+  };
   try {
-    verifyPersistedAudit(masterKey);
-    recoverIncompleteAuditRequests(masterKey);
+    rememberCommitted(recoverIncompleteAuditRequests(masterKey));
   } catch (error) {
     masterKey.fill(0);
     throw error;
@@ -238,24 +264,39 @@ export async function openSecurityAuditJournal(
   };
 
   return Object.freeze({
-    append: (input: AppendSecurityAuditEventInput) => enqueue(() => withTransaction(() => {
-      const persisted = verifyPersistedAudit(masterKey);
-      const event = appendSecurityAuditEvent(persisted.events, input, masterKey);
-      const head = persistSecurityAuditEvent(persisted.events, persisted.head, event, masterKey);
-      const verified = verifyPersistedAudit(masterKey);
-      if (verified.summary.eventCount !== event.sequence || verified.summary.headHash !== event.eventHash
-        || verified.head.checkpointMac !== head.checkpointMac) {
-        throw new Error("Security audit append verification failed");
-      }
+    append: (input: AppendSecurityAuditEventInput) => enqueue(() => {
+      const { event, state } = withTransaction(() => {
+        const dataVersion = getSecurityAuditDataVersion();
+        let head: SecurityAuditCheckpoint;
+        if (verified?.dataVersion === dataVersion) {
+          head = verified.head;
+          verifyPersistedTip(head, masterKey, "Security audit checkpoint differs from the event chain");
+        } else {
+          head = verifyPersistedAudit(masterKey).head;
+        }
+        const history = (requestId: string) => {
+          const related = listSecurityAuditRequestEvents(requestId);
+          for (const row of related) verifySecurityAuditEventHash(row, masterKey);
+          return related;
+        };
+        const event = appendVerifiedSecurityAuditEvent(head, history, input, masterKey);
+        const next = persistSecurityAuditEvent(head, event, masterKey);
+        return { event, state: { dataVersion, head: next } };
+      });
+      rememberCommitted(state);
       return event;
-    })),
+    }),
     commit: (value: unknown) => {
       requireOpen();
       return createSecurityAuditCommitment(masterKey, value);
     },
     verify: () => enqueue(() => {
-      const { summary } = verifyPersistedAudit(masterKey);
-      return Object.freeze({ schemaVersion: 1 as const, integrity: "verified" as const, ...summary });
+      const state = withTransaction(() => ({
+        dataVersion: getSecurityAuditDataVersion(),
+        head: verifyPersistedAudit(masterKey).head,
+      }));
+      rememberCommitted(state);
+      return Object.freeze({ schemaVersion: 1 as const, integrity: "verified" as const, eventCount: state.head.eventCount, headHash: state.head.headHash });
     }),
     close: () => {
       if (closed) return;

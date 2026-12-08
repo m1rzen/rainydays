@@ -8,7 +8,7 @@
   "runtimeEntries": [
     {
       "exactCasePath": "dist/agent.js",
-      "sha256": "4750f0e8d00ca9c6790266cdf907a03adb1afc50ed47f366ef4c6e888464ffef",
+      "sha256": "c2018dffd4b997b6f5824ea78feb357cce1d6b737ed814d87361f4da8db269b5",
       "owner": "RT-06"
     },
     {
@@ -28,7 +28,7 @@
     },
     {
       "exactCasePath": "src/agent.ts",
-      "sha256": "499a71f5cf5b6202235e9f337f4e41d722aac3bf7e9c9355de421cb69844210c",
+      "sha256": "2919076bba3bddcd0c5a027e175808956b3b4fc60d9a4cdc032d44d8de8ab28a",
       "owner": "RT-06"
     },
     {
@@ -78,7 +78,7 @@
     },
     {
       "exactCasePath": "tests/integration/rt04-runtime-cancellation.test.mjs",
-      "sha256": "3468d5e086ae809c526920bcdc2a6d6d2d766ba320e9d098d4d33c9f2cdaeeae",
+      "sha256": "fe525e847df5761a887fb7c0a4803bea96fbf58fbc44f6307d203c462f585c7b",
       "kind": "test",
       "layer": "integration",
       "owner": "RT-06"
@@ -98,5 +98,5 @@
       "owner": "RT-06"
     }
   ],
-  "canonicalPayloadSha256": "f4776ca6d0dd63022599971ca7b1c363510e4e3d9557792b9c617b876de41a33"
+  "canonicalPayloadSha256": "89549d1da93d9baa894d0666893614a6ca9a57d668d26f50c1c359d159c16e68"
 }

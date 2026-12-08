@@ -749,7 +749,7 @@ export class Agent {
         } else {
           const output = advice.decision === "approve" ? await capabilityBroker.getNewOutputTarget(capabilityContext, inspected) : null;
           if (output) {
-            answer = await askUserQuestion(`准备生成文档（调用工具：${toolName}）：\n${output.path}\n\n可以允许本次任务在以下目录连续新建 Word 和 Excel：\n${output.directory}\n\n仅到本次回答结束。覆盖已有文件仍会单独确认。`, ["本次任务允许新建文档", "仅这一次", "拒绝执行"], 300000, signal);
+            answer = await askUserQuestion(`准备生成文档：\n${output.path}\n\n可以允许本次任务在以下目录连续新建 Word 和 Excel：\n${output.directory}\n\n仅到本次回答结束。覆盖已有文件仍会单独确认。`, ["本次任务允许新建文档", "仅这一次", "拒绝执行"], 300000, signal);
             if (isAutoApproveChoice(answer)) setSessionAutoApproveEnabled(runSessionId, true);
             allowNewOutputs = answer === "本次任务允许新建文档" || isAutoApproveChoice(answer);
             approved = allowNewOutputs || answer === "仅这一次" || isAutoApproveChoice(answer);

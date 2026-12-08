@@ -29,3 +29,10 @@ test("the launch check preserves the application when served by the desktop serv
   document.dispatchEvent(new document.defaultView.Event("DOMContentLoaded"));
   assert.equal(document.toString(), before);
 });
+
+test("a new model profile gets the same request budget from the settings form and the first-run config", async () => {
+  const renderer = await readFile(path.join(projectRoot, "public", "renderer.js"), "utf8");
+  const budget = await readFile(path.join(projectRoot, "src", "request-budget.ts"), "utf8");
+  const value = source => Number(/NEW_PROFILE_CONTEXT_TOKENS = ([\d_]+)/u.exec(source)?.[1].replaceAll("_", ""));
+  assert.equal(value(renderer), value(budget), "改默认对话容量时，public/renderer.js 与 src/request-budget.ts 一起改");
+});

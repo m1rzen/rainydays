@@ -43,12 +43,12 @@
     },
     {
       "exactCasePath": "tests/sec02-sink-inventory.json",
-      "sha256": "5ee2a430ae675c764c128169f54d444bd452a52c8d4020946b2c194b834d335f",
+      "sha256": "b66944b04deade5791dbb0fe7a34fa13db8b99ef3fc93a6404447f588ce28d20",
       "owner": "DS-01"
     },
     {
       "exactCasePath": "tests/sec02-sink-policy.json",
-      "sha256": "c3da9cd3c0b9c4e9fb127d4b2f6c332c92c4b7cf82576ccf3b8acd40eb8f3cf0",
+      "sha256": "e1693eff1957ab5bc995cafbd45a76cf540429999eca35e9f1331370447736ca",
       "owner": "DS-01"
     }
   ],
@@ -76,7 +76,7 @@
     },
     {
       "exactCasePath": "tests/electron/desktop-smoke.test.mjs",
-      "sha256": "b954bbb8d8fb478fb52adf8e339f011fd8e8d5e005af99460cf6d7467a439b68",
+      "sha256": "6f7c1c4ca9b905e4e9ab75a0b9716f457376e47cd9561feffa0dd2352fc22b7f",
       "kind": "test",
       "layer": "electron",
       "owner": "DS-01"
@@ -89,5 +89,5 @@
       "owner": "DS-01"
     }
   ],
-  "canonicalPayloadSha256": "75fcd11431e36d900451a32dbfefe850236e8d377bd80b639fd3940374f2ba3c"
+  "canonicalPayloadSha256": "867a04b05ef171cfc61830de7905fdf9b14a86e4b7ab743567ade8da2158396d"
 }

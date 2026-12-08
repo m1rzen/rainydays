@@ -3,6 +3,7 @@ import test from "node:test";
 
 const {
   appendSecurityAuditEvent: appendSecurityAuditEventWithKey,
+  appendVerifiedSecurityAuditEvent,
   canonicalSecurityAuditJson,
   createSecurityAuditCheckpoint,
   createSecurityAuditCommitment,
@@ -145,6 +146,28 @@ test("SEC-06 verifier accepts exact allow and deny four-phase chains", () => {
   assert.equal(denied[2].safePayload.state, "not_started");
   assert.equal(denied[3].safePayload.status, "denied");
   assert.deepEqual(verifySecurityAuditChainWithKey(denied), { eventCount: 4, headHash: denied.at(-1).eventHash });
+});
+
+test("SEC-06 full verification looks up request and parent identities in linear work", () => {
+  const payload = allowedChain()[0].safePayload;
+  let head = verifySecurityAuditChainWithKey([]);
+  const events = [];
+  for (let i = 0; i < 128; i++) {
+    const parent = events.at(-1);
+    const input = base("request", payload, {
+      eventId: "event-" + i,
+      correlation: correlation({ requestId: "request-" + i, parentRequestId: parent?.correlation.requestId ?? null }),
+    });
+    const event = appendVerifiedSecurityAuditEvent(head, id => parent?.correlation.requestId === id ? [parent] : [], input, key);
+    events.push(event);
+    head = { eventCount: event.sequence, headHash: event.eventHash };
+  }
+  let identityReads = 0;
+  const observed = events.map(event => ({
+    ...event, correlation: { ...event.correlation, get requestId() { identityReads++; return event.correlation.requestId; } },
+  }));
+  assert.deepEqual(verifySecurityAuditChainWithKey(observed), head);
+  assert(identityReads >= events.length && identityReads <= 12 * events.length, `requestId reads: ${identityReads}`);
 });
 
 test("SEC-06 hash chain rejects payload, identity, sequence, deletion, reorder and duplication attacks", () => {
