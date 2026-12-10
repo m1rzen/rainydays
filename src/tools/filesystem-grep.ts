@@ -4,7 +4,7 @@ import { throwIfCancelled } from "../run-cancellation.js";
 import { ToolArgumentsError, truncateCodePoints } from "../tool-pipeline.js";
 import { routeToSelectedWorker } from "../worker.js";
 import type { ToolDefinition, ToolExecutor, ToolInvocationServices } from "../types.js";
-import { compileGlob, decodeUtf8Text } from "./filesystem-lux.js";
+import { compileGlob, decodeUtf8Text, SEARCH_SKIPPED_DIRECTORIES } from "./filesystem-lux.js";
 
 const MAX_TEXT_BYTES = 8 * 1024 * 1024;
 const MAX_DIRECTORY_ENTRIES = 10_000;
@@ -20,6 +20,13 @@ const TYPE_EXTENSIONS = Object.freeze<Record<string, readonly string[]>>({
 });
 
 type OutputMode = "content" | "files_with_matches" | "count";
+type CandidateScan = Readonly<{
+  files: string[];
+  explicitFile: boolean;
+  timedOut: boolean;
+  fileLimitReached: boolean;
+  skippedDirectories: readonly string[];
+}>;
 type FileMatch = Readonly<{ file: string; count: number; lines: readonly number[]; textLines: readonly string[] }>;
 
 function requireInvocation(invocation?: ToolInvocationServices): ToolInvocationServices {
@@ -135,9 +142,11 @@ async function candidateFiles(input: Readonly<{
   globMatcher: RegExp | null;
   extensions: ReadonlySet<string> | null;
   deadline: number;
-}>): Promise<Readonly<{ files: string[]; explicitFile: boolean; timedOut: boolean }>> {
+}>): Promise<CandidateScan> {
   const files: string[] = [];
+  const skippedDirectories = new Set<string>();
   let timedOut = false;
+  let fileLimitReached = false;
   const accept = (file: string): boolean => {
     const portable = file.replaceAll(path.sep, "/");
     if (input.globMatcher && !input.globMatcher.test(portable)) return false;
@@ -145,23 +154,41 @@ async function candidateFiles(input: Readonly<{
   };
   const walk = async (directory: string): Promise<void> => {
     throwIfCancelled(input.invocation.signal);
-    if (files.length >= MAX_FILES || Date.now() > input.deadline) { timedOut = Date.now() > input.deadline; return; }
+    if (fileLimitReached) return;
+    if (Date.now() > input.deadline) { timedOut = true; return; }
     const entries = await input.invocation.path.searchDirectory(directory, { defaultRootId: input.defaultRootId, maxEntries: MAX_DIRECTORY_ENTRIES });
     for (const entry of entries) {
-      if (files.length >= MAX_FILES) break;
+      if (fileLimitReached || timedOut) return;
       const child = directory ? path.join(directory, entry.name) : entry.name;
-      if (entry.type === "file") { if (accept(child)) files.push(child); }
+      if (entry.type === "file") {
+        if (!accept(child)) continue;
+        if (files.length >= MAX_FILES) { fileLimitReached = true; return; }
+        files.push(child);
+      } else if (SEARCH_SKIPPED_DIRECTORIES.has(entry.name.toLowerCase())) skippedDirectories.add(entry.name);
       else await walk(child);
     }
   };
   try {
     await walk(input.searchPath);
-    return Object.freeze({ files: files.sort((left, right) => left.localeCompare(right)), explicitFile: false, timedOut });
+    return Object.freeze({
+      files: files.sort((left, right) => left.localeCompare(right)),
+      explicitFile: false, timedOut, fileLimitReached, skippedDirectories: [...skippedDirectories].sort(),
+    });
   } catch (error) {
     if (!(error instanceof PathDeniedError) || error.code !== "PATH_TYPE_MISMATCH" || !input.searchPath) throw error;
-    if (!accept(input.searchPath)) return Object.freeze({ files: [], explicitFile: true, timedOut: false });
-    return Object.freeze({ files: [input.searchPath], explicitFile: true, timedOut: false });
+    const files = accept(input.searchPath) ? [input.searchPath] : [];
+    return Object.freeze({ files, explicitFile: true, timedOut: false, fileLimitReached: false, skippedDirectories: [] });
   }
+}
+
+/** States what the search did not cover, so an empty result is never read as "absent everywhere". */
+function coverageFooter(candidates: CandidateScan, scannedFiles: number, contentTimedOut: boolean, skippedBinary: number): string {
+  const notes: string[] = [];
+  if (candidates.fileLimitReached) notes.push(`... stopped after ${MAX_FILES} candidate files; files after that were NOT searched. Narrow path, glob or type and search again.`);
+  if (candidates.timedOut || contentTimedOut) notes.push(`... search timed out after ${scannedFiles} of ${candidates.files.length} candidate files; the rest were NOT searched. Narrow path, glob or type, or raise timeout.`);
+  if (candidates.skippedDirectories.length > 0) notes.push(`... skipped ${candidates.skippedDirectories.join(", ")}; pass a path inside one to search it.`);
+  if (skippedBinary) notes.push(`... skipped ${skippedBinary} binary files`);
+  return notes.length > 0 ? `\n${notes.join("\n")}` : "";
 }
 
 function renderContent(matches: readonly FileMatch[], before: number, after: number, lineNumbers: boolean): string[] {
@@ -188,7 +215,7 @@ export const grepDef: ToolDefinition = {
   type: "function",
   function: {
     name: "grep",
-    description: "递归搜索 UTF-8 文件内容；支持内容/文件名/计数输出、上下文、文件 glob/type、大小写和 multiline。",
+    description: "递归搜索 UTF-8 文件内容；支持内容/文件名/计数输出、上下文、文件 glob/type、大小写和 multiline。默认跳过 .git 和 node_modules（path 指向其中时照常搜索）；结果末尾会注明未搜索到的范围。",
     parameters: {
       type: "object",
       properties: {
@@ -257,14 +284,16 @@ export const grepExec: ToolExecutor = async (args, _env, invocationValue) => {
     deadline,
   });
 
-  const run = async (effectiveDialect: string): Promise<Readonly<{ matches: FileMatch[]; skippedBinary: number; timedOut: boolean }>> => {
+  const run = async (effectiveDialect: string): Promise<Readonly<{ matches: FileMatch[]; skippedBinary: number; timedOut: boolean; scanned: number }>> => {
     const regex = compilePattern(pattern, effectiveDialect, insensitive, multiline);
     const matches: FileMatch[] = [];
     let skippedBinary = 0;
     let timedOut = false;
+    let scanned = 0;
     for (const file of candidates.files) {
       throwIfCancelled(invocation.signal);
       if (Date.now() > deadline) { timedOut = true; break; }
+      scanned += 1;
       const authorized = await invocation.path.searchFile(file, { defaultRootId, maxBytes: MAX_TEXT_BYTES });
       let text: string;
       try { text = decodeUtf8Text(authorized.bytes); }
@@ -276,7 +305,7 @@ export const grepExec: ToolExecutor = async (args, _env, invocationValue) => {
       const result = scanText(file, text, regex, multiline);
       if (result) matches.push(result);
     }
-    return Object.freeze({ matches, skippedBinary, timedOut });
+    return Object.freeze({ matches, skippedBinary, timedOut, scanned });
   };
 
   let result = await run(primaryDialect);
@@ -290,7 +319,7 @@ export const grepExec: ToolExecutor = async (args, _env, invocationValue) => {
       ? result.matches.map(match => `${match.file}:${match.count}`)
       : renderContent(result.matches, before, after, args["-n"] !== false);
   entries = entries.slice(offset, headLimit === 0 ? offset + MAX_OUTPUT_ENTRIES : offset + headLimit);
-  const footer = `${candidates.timedOut || result.timedOut ? "\n... search timed out" : ""}${result.skippedBinary ? `\n... skipped ${result.skippedBinary} binary files` : ""}`;
+  const footer = coverageFooter(candidates, result.scanned, result.timedOut, result.skippedBinary);
   if (entries.length === 0) return `No matches found for pattern: ${pattern}${footer}`;
   return `${entries.join("\n")}${footer}`;
 };

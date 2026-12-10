@@ -40,13 +40,16 @@ export function isDeveloperCommandTool(toolName: string): boolean {
   return DEVELOPER_COMMAND_TOOLS.has(toolName) && isDeveloperModeEnabled();
 }
 
-/** 用户自己的环境，去掉 RainyDays/Electron 宿主内部变量。 */
+/** The service's own model settings (read in config.ts); project commands must never see its model credential. */
+const HOST_MODEL_VARIABLES: ReadonlySet<string> = new Set(["LLM_API_KEY", "LLM_BASE_URL", "LLM_MODEL"]);
+
+/** 用户自己的环境，去掉 RainyDays/Electron 宿主内部变量和服务自己的模型凭据。 */
 export function developerEnvironment(source: NodeJS.ProcessEnv = process.env): NodeJS.ProcessEnv {
   const env: NodeJS.ProcessEnv = {};
   for (const [key, value] of Object.entries(source)) {
     if (value === undefined) continue;
     const upper = key.toUpperCase();
-    if (upper.startsWith("RAINYDAYS_") || upper.startsWith("ELECTRON_") || upper === "NODE_TEST_CONTEXT") continue;
+    if (upper.startsWith("RAINYDAYS_") || upper.startsWith("ELECTRON_") || upper === "NODE_TEST_CONTEXT" || HOST_MODEL_VARIABLES.has(upper)) continue;
     env[key] = value;
   }
   env.PYTHONIOENCODING ??= "utf-8";

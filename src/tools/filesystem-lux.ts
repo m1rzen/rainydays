@@ -312,6 +312,9 @@ export const globDef: ToolDefinition = {
   },
 };
 
+/** Dependency and VCS folders crowd out project files under search caps; a search path inside one still searches it. */
+export const SEARCH_SKIPPED_DIRECTORIES: ReadonlySet<string> = new Set([".git", "node_modules"]);
+
 export const globExec: ToolExecutor = async (args, _env, invocationValue) => {
   const invocation = requireInvocation(invocationValue);
   const remote = await routeToSelectedWorker(invocation, "glob", args);
@@ -325,6 +328,7 @@ export const globExec: ToolExecutor = async (args, _env, invocationValue) => {
   const maxDepth = typeof args.max_depth === "number" && args.max_depth >= 0 ? Math.floor(args.max_depth) : null;
   const budgetMs = typeof args.timeout === "number" && args.timeout >= 1 ? Math.min(args.timeout, 60_000) : SEARCH_TIME_BUDGET_MS;
   const matches: string[] = [];
+  const skipped = new Set<string>();
   const started = Date.now();
   let timedOut = false;
   const walk = async (directory: string, relative: string, depth: number): Promise<void> => {
@@ -336,11 +340,13 @@ export const globExec: ToolExecutor = async (args, _env, invocationValue) => {
       const child = directory ? path.join(directory, entry.name) : entry.name;
       const childRelative = relative ? `${relative}/${entry.name}` : entry.name;
       if (entry.type === "file") { if (matcher.test(childRelative)) matches.push(child); }
+      else if (SEARCH_SKIPPED_DIRECTORIES.has(entry.name.toLowerCase())) skipped.add(entry.name);
       else if (maxDepth === null || depth < maxDepth) await walk(child, childRelative, depth + 1);
     }
   };
   await walk(basePath, "", 1);
   matches.sort((left, right) => left.localeCompare(right));
-  if (matches.length === 0) return `No files found for pattern: ${args.pattern as string}`;
-  return `${matches.join("\n")}${matches.length === headLimit ? `\n... result limit reached (${headLimit})` : ""}${timedOut ? "\n... search timed out" : ""}`;
+  const notes = `${timedOut ? "\n... search timed out; folders not yet visited were NOT searched" : ""}${skipped.size > 0 ? `\n... skipped ${[...skipped].sort().join(", ")}; pass a path inside one to search it.` : ""}`;
+  if (matches.length === 0) return `No files found for pattern: ${args.pattern as string}${notes}`;
+  return `${matches.join("\n")}${matches.length === headLimit ? `\n... result limit reached (${headLimit})` : ""}${notes}`;
 };

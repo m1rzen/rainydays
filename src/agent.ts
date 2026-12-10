@@ -675,10 +675,13 @@ export class Agent {
       }
 
       const requiresGrant = inspected.policy.approval === "user";
+      // Deletion, push and outbound commands ask every time, even after a task-wide command or MCP grant.
+      // A remote server the user allowed for this task by name keeps that grant; only Auto re-asks for it.
+      const humanRequired = requiresHumanDespiteAuto(toolName, inspected.args as Record<string, unknown>);
       if (requiresGrant && advice.decision === "approve") {
         grantContext = await capabilityBroker.reuseNewOutputApproval(capabilityContext, inspected)
-          ?? capabilityBroker.reuseDeveloperCommandApproval(capabilityContext, inspected)
-          ?? capabilityBroker.reuseMcpApproval(capabilityContext, inspected);
+          ?? (humanRequired === null ? capabilityBroker.reuseDeveloperCommandApproval(capabilityContext, inspected) : null)
+          ?? (humanRequired === null ? capabilityBroker.reuseMcpApproval(capabilityContext, inspected) : null);
       }
       const requiresConfirmation = (requiresGrant && !grantContext) || advice.decision === "escalate";
       let approvalKind: "none" | "user" | "native-process" = grantContext ? "user" : "none";
@@ -726,7 +729,8 @@ export class Agent {
           const detail = mcpServer.transport && mcpServer.transport !== "stdio" ? `连接远端服务 ${mcpServer.address}。服务将收到工具参数和你提供的资源；远端写入在断线后可能已发生，不能自动撤销。` : "它以你的 Windows 身份运行，可以使用你的文件和网络权限；工作目录检查不会隔离第三方进程。";
           answer = await askUserQuestion(`开发模式：允许 MCP 服务器“${mcpServer.name}”处理本次任务？\n${detail}\n工具：${toolName}`, ["本次任务允许此服务器", "仅这一次", "拒绝执行"], 300000, signal);
           if (isAutoApproveChoice(answer)) setSessionAutoApproveEnabled(runSessionId, true);
-          allowMcpServer = (answer === "本次任务允许此服务器" || isAutoApproveChoice(answer)) && advice.decision === "approve";
+          // Auto stays per call (autoEligible above); only the explicit task choice stores a reusable grant.
+          allowMcpServer = answer === "本次任务允许此服务器" && advice.decision === "approve";
           approved = answer === "本次任务允许此服务器" || answer === "仅这一次" || isAutoApproveChoice(answer);
         } else if (developerCommand) {
           const cwdText = typeof inspected.args.cwd === "string" && inspected.args.cwd ? inspected.args.cwd : "当前工作目录";
@@ -744,7 +748,7 @@ export class Agent {
                     : `命令: ${String(inspected.args.command).slice(0, 2000)}\n目录: ${cwdText}`;
           answer = await askUserQuestion(`开发模式：助手请求以你的 Windows 身份运行命令（不在隔离环境中）。\n\n💬 授权说明：${friendly}\n• 调用工具：${toolName}\n${detail}\n\n💡 提示：点击「本会话自动批准（Auto 模式）」后，本对话后续操作将自动放行。`, ["本次任务允许运行命令", "仅这一次", "拒绝执行"], 300000, signal);
           if (isAutoApproveChoice(answer)) setSessionAutoApproveEnabled(runSessionId, true);
-          allowDeveloperCommands = (answer === "本次任务允许运行命令" || isAutoApproveChoice(answer)) && advice.decision === "approve";
+          allowDeveloperCommands = answer === "本次任务允许运行命令" && advice.decision === "approve";
           approved = answer === "本次任务允许运行命令" || answer === "仅这一次" || isAutoApproveChoice(answer);
         } else {
           const output = advice.decision === "approve" ? await capabilityBroker.getNewOutputTarget(capabilityContext, inspected) : null;

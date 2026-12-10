@@ -265,3 +265,28 @@ test("TOOL-02 grep shares one deadline across traversal and file scanning", asyn
     Date.now = originalNow;
   }
 });
+
+test("TOOL-02 grep and glob say what they did not search instead of a bare no-match", async () => {
+  const listed = [];
+  const files = Array.from({ length: 5_001 }, (_, index) => ({ name: `f${String(index).padStart(4, "0")}.txt`, type: "file" }));
+  const pathGateway = gateway({
+    searchDirectory: async input => {
+      listed.push(input);
+      if (input === "") return [{ name: ".git", type: "directory" }, { name: "node_modules", type: "directory" }, { name: "src", type: "directory" }];
+      if (input === "src") return files;
+      if (input === "node_modules") return [{ name: "dep.txt", type: "file" }];
+      return [];
+    },
+    searchFile: async input => ({ bytes: Buffer.from(input.endsWith("f5000.txt") || input.endsWith("dep.txt") ? "needle" : "hay"), rootId: "workspace", identity: {}, snapshot: {} }),
+  });
+  const capped = await grepModule.grepExec({ pattern: "needle" }, {}, invocation(pathGateway));
+  assert.match(capped, /^No matches found/u);
+  assert.match(capped, /stopped after 5000 candidate files; files after that were NOT searched/u);
+  assert.match(capped, /skipped \.git, node_modules; pass a path inside one/u);
+  assert.equal(listed.includes("node_modules") || listed.includes(".git"), false, "dependency and VCS folders are not walked by default");
+  const inside = await grepModule.grepExec({ pattern: "needle", path: "node_modules" }, {}, invocation(pathGateway));
+  assert.match(inside, /node_modules[\\/]dep\.txt/u);
+  const globbed = await lux.globExec({ pattern: "**/*.md" }, {}, invocation(pathGateway));
+  assert.match(globbed, /^No files found/u);
+  assert.match(globbed, /skipped \.git, node_modules/u);
+});

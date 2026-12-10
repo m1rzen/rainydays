@@ -41,7 +41,7 @@ test("A15 developer mode defaults off, accepts legacy settings and cannot be ena
   assert.equal(developer.isDeveloperCommandTool("script"), false, "scripts stay in the isolated runtime");
   await setDeveloperMode(false);
   assert.equal(developer.isDeveloperModeEnabled(), false);
-  const env = developer.developerEnvironment({ PATH: "C:\\tools", RAINYDAYS_SECRET: "x", ELECTRON_RUN_AS_NODE: "1", GIT_AUTHOR_NAME: "me" });
+  const env = developer.developerEnvironment({ PATH: "C:\\tools", RAINYDAYS_SECRET: "x", ELECTRON_RUN_AS_NODE: "1", GIT_AUTHOR_NAME: "me", LLM_API_KEY: "fake-model-key", llm_base_url: "https://model.invalid", LLM_MODEL: "m" });
   assert.deepEqual(Object.keys(env).sort(), ["GIT_AUTHOR_NAME", "PATH", "PYTHONIOENCODING"]);
   const { getToolTimeoutMs } = await import("../../src/tool-protocol.ts");
   assert(getToolTimeoutMs("execute_command") > developer.DEVELOPER_MAX_TIMEOUT_SECONDS * 1000, "tool pipeline must not cut developer commands short");
@@ -199,6 +199,45 @@ test("Auto runs routine commands, still asks before a push, and turns off when h
     await setDeveloperMode(false);
   }
 });
+
+for (const firstAnswer of ["本次任务允许运行命令", "本会话自动批准（Auto 模式）"]) {
+  test(`a push still asks after the first command dialog answers "${firstAnswer}"`, { timeout: 60_000 }, async () => {
+    const [{ Agent, setSessionAutoApproveEnabled }, { ConversationMemory }, { createEffectivePersona, getPersona }, { createSession }, { capabilityBroker }, { pathPolicy }, interaction] = await Promise.all([
+      import("../../src/agent.ts"), import("../../src/memory.ts"), import("../../src/persona.ts"), import("../../src/session.ts"),
+      import("../../src/tools/index.ts"), import("../../src/path-runtime.ts"), import("../../src/tools/ask-user-tool.ts"),
+    ]);
+    await setDeveloperMode(true);
+    const builtin = await getPersona("general"); assert(builtin);
+    const persona = createEffectivePersona({ ...builtin, tools: ["execute_command"], env: { WORKSPACE_ROOT: workspace }, allowedRoots: [workspace] });
+    const authority = capabilityBroker.createRuntimeAuthority({ ...persona, rootEnv: { WORKSPACE_ROOT: "workspace" }, pathAuthority: await pathPolicy.createAuthority([{ rootId: "workspace", role: "workspace", configuredPath: workspace, permissions: ["initial-cwd", "read-file", "read-directory"] }]) });
+    const calls = [{ command: "echo first", cwd: workspace }, { command: "git push origin main", cwd: workspace }, { command: "echo after", cwd: workspace }];
+    let counter = 0;
+    const llm = {
+      async chat() { return { role: "assistant", content: "摘要" }; },
+      async *chatStream() {
+        const next = calls.shift();
+        yield { type: "result", message: next ? { role: "assistant", content: "", tool_calls: [{ id: `grant-${++counter}`, type: "function", function: { name: "execute_command", arguments: JSON.stringify(next) } }] } : { role: "assistant", content: "完成" } };
+      },
+    };
+    const agent = new Agent(llm, new ConversationMemory(), persona, authority);
+    const session = createSession(persona, "Grant"); agent.setSession(session.id);
+    const questions = [];
+    try {
+      const events = await interaction.runWithInteractionChannel({ sessionId: session.id, runId: "grant-run" }, { emit(event) {
+        if (event.type !== "ask_user") return;
+        questions.push(event);
+        assert(interaction.submitAnswer(session.id, "grant-run", event.questionId, questions.length === 1 ? firstAnswer : "拒绝执行"));
+      } }, async () => { const out = []; for await (const event of agent.run("继续", "grant-run")) out.push(event); return out; });
+      assert.deepEqual(events.filter(event => event.type === "tool_result").map(event => event.toolStatus), ["success", "denied", "success"]);
+      assert.equal(questions.length, 2, "the first command and the push ask; the routine command after them does not");
+      assert.match(questions[1].question, /git push/u);
+    } finally {
+      setSessionAutoApproveEnabled(session.id, false);
+      await capabilityBroker.retireAuthority(authority);
+      await setDeveloperMode(false);
+    }
+  });
+}
 
 test("stopping a run during approval records a valid audit chain", { timeout: 60_000 }, async () => {
   const [{ Agent }, { ConversationMemory }, { createEffectivePersona, getPersona }, { createSession }, { capabilityBroker }, { pathPolicy }, interaction] = await Promise.all([
