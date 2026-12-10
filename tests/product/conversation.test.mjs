@@ -318,3 +318,38 @@ test("一次任务批准连续新建，覆盖仍确认，下一次发送重新�
   const forged = [{ role: "assistant", content: "", tool_calls: [{ id: "fake", function: { name: "read" } }] }, { role: "tool", tool_call_id: "fake", content: JSON.stringify({ status: "success", content: JSON.stringify({ type: "document_output", format: "docx", path: path.join(output, "fake.docx") }) }) }];
   assert.equal(collectDocumentOutputs(forged).length, 0);
 });
+
+test("choosing Auto on a new-document dialog does not leave a task grant once Auto is turned off", async () => {
+  const [{ Agent, setSessionAutoApproveEnabled }, { createEffectivePersona }, { createSession }, { capabilityBroker }, { pathPolicy }, interaction] = await Promise.all([
+    import("../../src/agent.ts"), import("../../src/persona.ts"), import("../../src/session.ts"),
+    import("../../src/tools/index.ts"), import("../../src/path-runtime.ts"), import("../../src/tools/ask-user-tool.ts"),
+  ]);
+  const output = path.join(fixture, "auto-outputs"); await mkdir(output);
+  const persona = createEffectivePersona({ name: "product-auto-outputs", displayName: "Product", description: "Fixture", permissionLevel: "coding", tools: ["create_docx"], env: { OUTPUT_DIR: output }, allowedRoots: [output], networkPolicy: { mode: "deny" }, systemPrompt: "Fixture" });
+  const authority = capabilityBroker.createRuntimeAuthority({ ...persona, rootEnv: { OUTPUT_DIR: "output" }, pathAuthority: await pathPolicy.createAuthority([{ rootId: "output", role: "output", configuredPath: output, permissions: ["create-file", "replace-file"] }]) });
+  const session = createSession(persona, "Auto output task");
+  const calls = [["create_docx", { path: "一.docx", paragraphs: ["一"] }], ["create_docx", { path: "二.docx", paragraphs: ["二"] }]];
+  let counter = 0;
+  const llm = {
+    async chat() { return { role: "assistant", content: "Auto output task" }; },
+    async *chatStream() {
+      // The user switches Auto off after the first document.
+      if (counter === 1) setSessionAutoApproveEnabled(session.id, false);
+      const next = calls.shift();
+      yield { type: "result", message: next ? { role: "assistant", content: "", tool_calls: [{ id: `auto-output-${++counter}`, type: "function", function: { name: next[0], arguments: JSON.stringify(next[1]) } }] } : { role: "assistant", content: "完成" } };
+    },
+  };
+  const agent = new Agent(llm, new ConversationMemory(), persona, authority); agent.setSession(session.id);
+  const questions = [];
+  try {
+    const events = await interaction.runWithInteractionChannel({ sessionId: session.id, runId: "auto-outputs" }, { emit(event) {
+      if (event.type !== "ask_user") return;
+      questions.push(event);
+      assert(interaction.submitAnswer(session.id, "auto-outputs", event.questionId, questions.length === 1 ? "本会话自动批准（Auto 模式）" : "拒绝执行"));
+    } }, async () => { const out = []; for await (const event of agent.run("产出文档", "auto-outputs")) out.push(event); return out; });
+    assert.equal(questions.length, 2, "with Auto off the second new document asks again");
+    assert.deepEqual(events.filter(event => event.type === "tool_result").map(event => event.toolStatus), ["success", "denied"]);
+  } finally {
+    setSessionAutoApproveEnabled(session.id, false);
+  }
+});

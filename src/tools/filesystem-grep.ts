@@ -4,7 +4,7 @@ import { throwIfCancelled } from "../run-cancellation.js";
 import { ToolArgumentsError, truncateCodePoints } from "../tool-pipeline.js";
 import { routeToSelectedWorker } from "../worker.js";
 import type { ToolDefinition, ToolExecutor, ToolInvocationServices } from "../types.js";
-import { compileGlob, decodeUtf8Text, SEARCH_SKIPPED_DIRECTORIES } from "./filesystem-lux.js";
+import { compileGlob, decodeUtf8Text, skippedDirectoriesFor, withCoverageNotes } from "./filesystem-lux.js";
 
 const MAX_TEXT_BYTES = 8 * 1024 * 1024;
 const MAX_DIRECTORY_ENTRIES = 10_000;
@@ -141,6 +141,7 @@ async function candidateFiles(input: Readonly<{
   defaultRootId: string | undefined;
   globMatcher: RegExp | null;
   extensions: ReadonlySet<string> | null;
+  skipNames: ReadonlySet<string>;
   deadline: number;
 }>): Promise<CandidateScan> {
   const files: string[] = [];
@@ -162,9 +163,10 @@ async function candidateFiles(input: Readonly<{
       const child = directory ? path.join(directory, entry.name) : entry.name;
       if (entry.type === "file") {
         if (!accept(child)) continue;
-        if (files.length >= MAX_FILES) { fileLimitReached = true; return; }
         files.push(child);
-      } else if (SEARCH_SKIPPED_DIRECTORIES.has(entry.name.toLowerCase())) skippedDirectories.add(entry.name);
+        // Stop at the cap: walking on to prove more files exist could spend the whole time budget.
+        if (files.length >= MAX_FILES) { fileLimitReached = true; return; }
+      } else if (input.skipNames.has(entry.name.toLowerCase())) skippedDirectories.add(entry.name);
       else await walk(child);
     }
   };
@@ -182,13 +184,13 @@ async function candidateFiles(input: Readonly<{
 }
 
 /** States what the search did not cover, so an empty result is never read as "absent everywhere". */
-function coverageFooter(candidates: CandidateScan, scannedFiles: number, contentTimedOut: boolean, skippedBinary: number): string {
+function coverageNotes(candidates: CandidateScan, scannedFiles: number, contentTimedOut: boolean, skippedBinary: number): string[] {
   const notes: string[] = [];
-  if (candidates.fileLimitReached) notes.push(`... stopped after ${MAX_FILES} candidate files; files after that were NOT searched. Narrow path, glob or type and search again.`);
+  if (candidates.fileLimitReached) notes.push(`... reached the ${MAX_FILES}-file limit; any files after that were NOT searched. Narrow path, glob or type and search again.`);
   if (candidates.timedOut || contentTimedOut) notes.push(`... search timed out after ${scannedFiles} of ${candidates.files.length} candidate files; the rest were NOT searched. Narrow path, glob or type, or raise timeout.`);
-  if (candidates.skippedDirectories.length > 0) notes.push(`... skipped ${candidates.skippedDirectories.join(", ")}; pass a path inside one to search it.`);
+  if (candidates.skippedDirectories.length > 0) notes.push(`... skipped ${candidates.skippedDirectories.join(", ")}; name it in path or glob to search it.`);
   if (skippedBinary) notes.push(`... skipped ${skippedBinary} binary files`);
-  return notes.length > 0 ? `\n${notes.join("\n")}` : "";
+  return notes;
 }
 
 function renderContent(matches: readonly FileMatch[], before: number, after: number, lineNumbers: boolean): string[] {
@@ -215,7 +217,7 @@ export const grepDef: ToolDefinition = {
   type: "function",
   function: {
     name: "grep",
-    description: "递归搜索 UTF-8 文件内容；支持内容/文件名/计数输出、上下文、文件 glob/type、大小写和 multiline。默认跳过 .git 和 node_modules（path 指向其中时照常搜索）；结果末尾会注明未搜索到的范围。",
+    description: "递归搜索 UTF-8 文件内容；支持内容/文件名/计数输出、上下文、文件 glob/type、大小写和 multiline。默认跳过 .git 和 node_modules（path 或 glob 写明时照常搜索）；结果开头会注明未搜索到的范围。",
     parameters: {
       type: "object",
       properties: {
@@ -234,7 +236,7 @@ export const grepDef: ToolDefinition = {
         head_limit: { type: "integer", minimum: 0, maximum: MAX_OUTPUT_ENTRIES, description: "最多输出项；0 为内部安全上限。" },
         offset: { type: "integer", minimum: 0, maximum: MAX_OUTPUT_ENTRIES, description: "跳过输出项数。" },
         multiline: { type: "boolean", description: "允许 . 匹配换行。" },
-        timeout: { type: "number", minimum: 1, description: "搜索预算（毫秒），默认 10000。" },
+        timeout: { type: "number", minimum: 1, description: `搜索预算（毫秒），默认 ${SEARCH_TIME_BUDGET_MS}，最多 60000。` },
         worker_id: { type: "string", description: "可选单次调用目标 Worker ID。" },
       },
       required: ["pattern"],
@@ -281,6 +283,7 @@ export const grepExec: ToolExecutor = async (args, _env, invocationValue) => {
     defaultRootId,
     globMatcher,
     extensions,
+    skipNames: skippedDirectoriesFor(args.glob ?? legacyFilePattern),
     deadline,
   });
 
@@ -319,7 +322,7 @@ export const grepExec: ToolExecutor = async (args, _env, invocationValue) => {
       ? result.matches.map(match => `${match.file}:${match.count}`)
       : renderContent(result.matches, before, after, args["-n"] !== false);
   entries = entries.slice(offset, headLimit === 0 ? offset + MAX_OUTPUT_ENTRIES : offset + headLimit);
-  const footer = coverageFooter(candidates, result.scanned, result.timedOut, result.skippedBinary);
-  if (entries.length === 0) return `No matches found for pattern: ${pattern}${footer}`;
-  return `${entries.join("\n")}${footer}`;
+  const notes = coverageNotes(candidates, result.scanned, result.timedOut, result.skippedBinary);
+  if (entries.length === 0) return withCoverageNotes(notes, `No matches found for pattern: ${pattern}`);
+  return withCoverageNotes(notes, entries.join("\n"));
 };

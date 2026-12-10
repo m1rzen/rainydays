@@ -93,17 +93,17 @@
     },
     {
       "exactCasePath": "tests/manifests/sec-03-resolved.json",
-      "sha256": "9e197828707019560ba6c07858ef3a5631ce6eea2a4870d408bf59e89db67930",
+      "sha256": "5f0bdd9448a006fa1c8b3d06c9a50fd9c362909df88fb189f352a71bedc5b1e5",
       "owner": "TOOL-04"
     },
     {
       "exactCasePath": "tests/sec03-execution-inventory.json",
-      "sha256": "57fd6662fb56cdf8f3b22d689ca67cbc165ffc91e0dcd74d07df10e1c201efe2",
+      "sha256": "5041aed4a6b5ea4ef58c08c74df7ba1a88856d559fe687f37f1f91a749a35747",
       "owner": "TOOL-04"
     },
     {
       "exactCasePath": "tests/sec03-execution-policy.json",
-      "sha256": "59d1dee9d8cbf24b672ee6c1210a9f487d097ddfd36b091e7bf6e9362c17df7a",
+      "sha256": "c9124d45432d85918489fd841252666c443f056464f8401719e57f2a06fb05f2",
       "owner": "TOOL-04"
     }
   ],
@@ -165,5 +165,5 @@
       "owner": "TOOL-04"
     }
   ],
-  "canonicalPayloadSha256": "7690e887c1628d1d40e65c26d711b392177da0ba46596840d66519d6af64fdcc"
+  "canonicalPayloadSha256": "de70de95c0d33f41e1d48e9a645a850041d8cc6b485fbac639a977ed52fb798d"
 }

@@ -6,11 +6,11 @@
   "dialectCheckerSha256": "30a70a1a4263c1451c584c95d4f226f1939a46cbf3081faa3144925d225a477b",
   "dialectPolicySha256": "17e977cfa58a40acd0dd6469c4757a0bb2fe561f6346190636e37ea0ba967626",
   "dialectImportSetSha256": "36b76e8ecbd8f316b42184aba3c585a50f2fde45cbc0324c1854e366f8eaddc3",
-  "runtimeSinkSetSha256": "6563ad5c8d239bfe68edd935a6fc3c64e3299ec174f014eea25ac7176c8356fc",
+  "runtimeSinkSetSha256": "b02d761f8b552088f846a4b9c1b16b81af8270ec7210416589b8189c436f0646",
   "sourceClosure": {
     "domain": "mini-lux/sec02/restricted-runtime-dialect/v1",
     "executableFileCount": 150,
-    "executableManifestSha256": "511e70faac7780e32894cfc6cfaa24636d3355087396a90595d4e502aa3869d3",
+    "executableManifestSha256": "fa562623ad7bfd1504fa387cfe3c4375f7ddf5c6285bfd2af98428bbb1f961af",
     "dialectImportCount": 56,
     "dialectExceptionCount": 2
   },
@@ -80,8 +80,8 @@
     },
     {
       "sourcePath": "src/agent.ts",
-      "bytes": 87779,
-      "sha256": "2919076bba3bddcd0c5a027e175808956b3b4fc60d9a4cdc032d44d8de8ab28a",
+      "bytes": 88182,
+      "sha256": "4aefc0ff6c3000eca853c9abb791e842a06d218b608fc98837d32c51d73405c0",
       "role": "product-runtime",
       "packageExpectation": "compiled-to-asar"
     },
@@ -206,8 +206,8 @@
     },
     {
       "sourcePath": "src/developer-execution.ts",
-      "bytes": 8169,
-      "sha256": "d1a4fedb0f4ed8cf9f682711d6a0b78403ead5d4da3dadc2fd611c1e67077ace",
+      "bytes": 8496,
+      "sha256": "19fbaa74b872651849c3f7df9b527e29e0b0a5ef013677708d30a2918c9b3a8d",
       "role": "product-runtime",
       "packageExpectation": "compiled-to-asar"
     },
@@ -836,15 +836,15 @@
     },
     {
       "sourcePath": "src/tools/filesystem-grep.ts",
-      "bytes": 14897,
-      "sha256": "6999c1d259afed88ec8666c499feae33d5a0798fc47a944d049c8c775040bb71",
+      "bytes": 16693,
+      "sha256": "c0ba3d262f5756cb21b6c859e39ce4c5f7970a229f74b2d1f3065ad91613d196",
       "role": "product-runtime",
       "packageExpectation": "compiled-to-asar"
     },
     {
       "sourcePath": "src/tools/filesystem-lux.ts",
-      "bytes": 21031,
-      "sha256": "4e4a5bb58fb037c0fb85d6dea59ee5efcaa368d61def5124fc403323457a5aa0",
+      "bytes": 22544,
+      "sha256": "60cdd8795e31e46d2dd8160e7e67e5462f1162809c41d68795525f529f801ca0",
       "role": "product-runtime",
       "packageExpectation": "compiled-to-asar"
     },
@@ -4182,8 +4182,8 @@
       "id": "sink-27b6cd52bed393adcbd1ff78",
       "occurrence": 1,
       "sourcePath": "src/developer-execution.ts",
-      "fileSha256": "d1a4fedb0f4ed8cf9f682711d6a0b78403ead5d4da3dadc2fd611c1e67077ace",
-      "line": 119,
+      "fileSha256": "19fbaa74b872651849c3f7df9b527e29e0b0a5ef013677708d30a2918c9b3a8d",
+      "line": 122,
       "column": 19,
       "nodeKind": "CallExpression",
       "container": "runDeveloperCommand",
@@ -7580,5 +7580,5 @@
       "testCaseId": "current Windows installer repeats identity, persistence and cleanup smoke"
     }
   },
-  "canonicalPayloadSha256": "2ea161c799108034b14f4d6a48b18d3afab59693c8ad20fdb83dafa761427124"
+  "canonicalPayloadSha256": "ba1990d35a8b1752a2e9378296b6526e4da64139d3001ab33c7cd29ca43ee5ff"
 }

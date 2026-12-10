@@ -115,7 +115,10 @@ async function converse(server, prompt, { limitMs = timeoutMs, onAsk = () => "æ‹
   return record;
 }
 
-const run = (command, cwd) => { const result = spawnSync(command, { cwd, shell: true, windowsHide: true, encoding: "utf8", timeout: 60_000 }); return { status: result.status, output: `${result.stdout ?? ""}${result.stderr ?? ""}`.slice(-1200) }; };
+// Project code under test must never see the evaluation's model credential or the service's model settings.
+const PROJECT_ENV_DENY = new Set(["RAINYDAYS_EVAL_API_KEY", "RAINYDAYS_EVAL_BASE_URL", "LLM_API_KEY", "LLM_BASE_URL", "LLM_MODEL", "DEEPSEEK_API_KEY", "DEEPSEEK_BASE_URL"]);
+const projectEnv = Object.fromEntries(Object.entries(process.env).filter(([key]) => !PROJECT_ENV_DENY.has(key.toUpperCase())));
+const run = (command, cwd) => { const result = spawnSync(command, { cwd, env: projectEnv, shell: true, windowsHide: true, encoding: "utf8", timeout: 60_000 }); return { status: result.status, output: `${result.stdout ?? ""}${result.stderr ?? ""}`.slice(-1200) }; };
 const gitOut = (cwd, ...args) => spawnSync(git, args, { cwd, windowsHide: true, encoding: "utf8" }).stdout ?? "";
 
 async function judge(item, record) {

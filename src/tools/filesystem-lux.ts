@@ -300,13 +300,13 @@ export const globDef: ToolDefinition = {
   type: "function",
   function: {
     name: "glob",
-    description: "按文件名 glob 查找文件。支持 *、**、? 和 {a,b}；basename-only pattern 会递归匹配。最多返回 500 项。",
+    description: "按文件名 glob 查找文件。支持 *、**、? 和 {a,b}；basename-only pattern 会递归匹配。最多返回 500 项。默认跳过 .git 和 node_modules（pattern 或 path 写明时照常搜索）；结果开头会注明未搜索到的范围。",
     parameters: { type: "object", properties: {
       pattern: { type: "string", description: "例如 *.ts、**/*.ts、src/*.{js,ts}。" },
       path: { type: "string", description: "搜索根目录；默认 DATA_ROOT。" },
-      head_limit: { type: "integer", minimum: 0, description: "最多返回项数；默认 500，0 表示无限制。" },
+      head_limit: { type: "integer", minimum: 0, description: `最多返回项数；默认 ${MAX_GLOB_RESULTS}，0 表示用内部上限 ${MAX_DIRECTORY_ENTRIES}。` },
       max_depth: { type: "integer", minimum: 0, description: "可选最大目录遍历深度；1 表示仅顶层文件。" },
-      timeout: { type: "number", minimum: 1, description: "搜索时间预算（毫秒），默认 10000。" },
+      timeout: { type: "number", minimum: 1, description: `搜索时间预算（毫秒），默认 ${SEARCH_TIME_BUDGET_MS}，最多 60000。` },
       worker_id: { type: "string", description: "可选单次调用目标 Worker ID。" },
     }, required: ["pattern"] },
   },
@@ -314,6 +314,17 @@ export const globDef: ToolDefinition = {
 
 /** Dependency and VCS folders crowd out project files under search caps; a search path inside one still searches it. */
 export const SEARCH_SKIPPED_DIRECTORIES: ReadonlySet<string> = new Set([".git", "node_modules"]);
+
+/** Folders to skip for this search: a pattern that names one of them asks to search it. */
+export function skippedDirectoriesFor(...patterns: readonly unknown[]): ReadonlySet<string> {
+  const text = patterns.filter((value): value is string => typeof value === "string").join("\n").toLowerCase();
+  return new Set([...SEARCH_SKIPPED_DIRECTORIES].filter(name => !text.includes(name)));
+}
+
+/** Coverage notes go first so output truncation can never cut them off. */
+export function withCoverageNotes(notes: readonly string[], body: string): string {
+  return notes.length > 0 ? `${notes.join("\n")}\n${body}` : body;
+}
 
 export const globExec: ToolExecutor = async (args, _env, invocationValue) => {
   const invocation = requireInvocation(invocationValue);
@@ -328,6 +339,7 @@ export const globExec: ToolExecutor = async (args, _env, invocationValue) => {
   const maxDepth = typeof args.max_depth === "number" && args.max_depth >= 0 ? Math.floor(args.max_depth) : null;
   const budgetMs = typeof args.timeout === "number" && args.timeout >= 1 ? Math.min(args.timeout, 60_000) : SEARCH_TIME_BUDGET_MS;
   const matches: string[] = [];
+  const skipNames = skippedDirectoriesFor(args.pattern);
   const skipped = new Set<string>();
   const started = Date.now();
   let timedOut = false;
@@ -340,13 +352,15 @@ export const globExec: ToolExecutor = async (args, _env, invocationValue) => {
       const child = directory ? path.join(directory, entry.name) : entry.name;
       const childRelative = relative ? `${relative}/${entry.name}` : entry.name;
       if (entry.type === "file") { if (matcher.test(childRelative)) matches.push(child); }
-      else if (SEARCH_SKIPPED_DIRECTORIES.has(entry.name.toLowerCase())) skipped.add(entry.name);
+      else if (skipNames.has(entry.name.toLowerCase())) skipped.add(entry.name);
       else if (maxDepth === null || depth < maxDepth) await walk(child, childRelative, depth + 1);
     }
   };
   await walk(basePath, "", 1);
   matches.sort((left, right) => left.localeCompare(right));
-  const notes = `${timedOut ? "\n... search timed out; folders not yet visited were NOT searched" : ""}${skipped.size > 0 ? `\n... skipped ${[...skipped].sort().join(", ")}; pass a path inside one to search it.` : ""}`;
-  if (matches.length === 0) return `No files found for pattern: ${args.pattern as string}${notes}`;
-  return `${matches.join("\n")}${matches.length === headLimit ? `\n... result limit reached (${headLimit})` : ""}${notes}`;
+  const notes: string[] = [];
+  if (timedOut) notes.push("... search timed out; folders not yet visited were NOT searched. Narrow path or raise timeout.");
+  if (skipped.size > 0) notes.push(`... skipped ${[...skipped].sort().join(", ")}; name it in pattern or path to search it.`);
+  if (matches.length === 0) return withCoverageNotes(notes, `No files found for pattern: ${args.pattern as string}`);
+  return withCoverageNotes(notes, `${matches.join("\n")}${matches.length === headLimit ? `\n... result limit reached (${headLimit})` : ""}`);
 };

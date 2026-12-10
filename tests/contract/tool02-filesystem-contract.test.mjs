@@ -274,19 +274,24 @@ test("TOOL-02 grep and glob say what they did not search instead of a bare no-ma
       listed.push(input);
       if (input === "") return [{ name: ".git", type: "directory" }, { name: "node_modules", type: "directory" }, { name: "src", type: "directory" }];
       if (input === "src") return files;
-      if (input === "node_modules") return [{ name: "dep.txt", type: "file" }];
+      if (input === "node_modules") return [{ name: "dep.json", type: "file" }];
       return [];
     },
-    searchFile: async input => ({ bytes: Buffer.from(input.endsWith("f5000.txt") || input.endsWith("dep.txt") ? "needle" : "hay"), rootId: "workspace", identity: {}, snapshot: {} }),
+    searchFile: async input => ({ bytes: Buffer.from(input.endsWith("f5000.txt") || input.endsWith("dep.json") ? "needle" : "hay"), rootId: "workspace", identity: {}, snapshot: {} }),
   });
   const capped = await grepModule.grepExec({ pattern: "needle" }, {}, invocation(pathGateway));
-  assert.match(capped, /^No matches found/u);
-  assert.match(capped, /stopped after 5000 candidate files; files after that were NOT searched/u);
-  assert.match(capped, /skipped \.git, node_modules; pass a path inside one/u);
+  const [first, second, third] = capped.split("\n");
+  assert.match(first, /reached the 5000-file limit; any files after that were NOT searched/u, "coverage notes come first so truncation cannot drop them");
+  assert.match(second, /skipped \.git, node_modules; name it in path or glob/u);
+  assert.match(third, /^No matches found/u);
   assert.equal(listed.includes("node_modules") || listed.includes(".git"), false, "dependency and VCS folders are not walked by default");
-  const inside = await grepModule.grepExec({ pattern: "needle", path: "node_modules" }, {}, invocation(pathGateway));
-  assert.match(inside, /node_modules[\\/]dep\.txt/u);
+  const byPath = await grepModule.grepExec({ pattern: "needle", path: "node_modules" }, {}, invocation(pathGateway));
+  assert.match(byPath, /node_modules[\\/]dep\.json/u);
+  const byGlob = await grepModule.grepExec({ pattern: "needle", glob: "node_modules/**/*.json" }, {}, invocation(pathGateway));
+  assert.match(byGlob, /node_modules[\\/]dep\.json/u);
   const globbed = await lux.globExec({ pattern: "**/*.md" }, {}, invocation(pathGateway));
-  assert.match(globbed, /^No files found/u);
-  assert.match(globbed, /skipped \.git, node_modules/u);
+  assert.match(globbed.split("\n")[0], /skipped \.git, node_modules/u);
+  assert.match(globbed, /No files found/u);
+  const named = await lux.globExec({ pattern: "node_modules/**/*.json" }, {}, invocation(pathGateway));
+  assert.match(named, /node_modules[\\/]dep\.json/u);
 });

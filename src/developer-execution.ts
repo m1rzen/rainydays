@@ -41,7 +41,7 @@ export function isDeveloperCommandTool(toolName: string): boolean {
 }
 
 /** The service's own model settings (read in config.ts); project commands must never see its model credential. */
-const HOST_MODEL_VARIABLES: ReadonlySet<string> = new Set(["LLM_API_KEY", "LLM_BASE_URL", "LLM_MODEL"]);
+const HOST_MODEL_VARIABLES: ReadonlySet<string> = new Set(["LLM_API_KEY", "LLM_BASE_URL", "LLM_MODEL", "DEEPSEEK_API_KEY", "DEEPSEEK_BASE_URL"]);
 
 /** 用户自己的环境，去掉 RainyDays/Electron 宿主内部变量和服务自己的模型凭据。 */
 export function developerEnvironment(source: NodeJS.ProcessEnv = process.env): NodeJS.ProcessEnv {

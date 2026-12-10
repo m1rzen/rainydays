@@ -7150,7 +7150,7 @@
     },
     {
       "exactCasePath": "tests/sec02-sink-inventory.json",
-      "sha256": "b66944b04deade5791dbb0fe7a34fa13db8b99ef3fc93a6404447f588ce28d20"
+      "sha256": "2c9eea6e8c9bad0f0402999e0bd1a0ea3db1942a8b10dee37c8c19a7efcae8b3"
     },
     {
       "exactCasePath": "tests/sec02-sink-policy.json",
@@ -7214,5 +7214,5 @@
     }
   ],
   "exclusions": [],
-  "canonicalPayloadSha256": "a008ac661f14918f3e371692b261a114ed302bf4a13983d43520be286e564a81"
+  "canonicalPayloadSha256": "ccfd03c98ad56463e9b1ea871eee3581a187d2b129fd2dea470ffbc266502696"
 }
