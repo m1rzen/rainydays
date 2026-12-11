@@ -5,7 +5,7 @@
   "scannerSha256": "d81dfe30bf6f7df1ce3221861923b011c495fb6be0af1efb026f8203f69d8cb1",
   "crosscheckSha256": "a2c62c23669d2924472d4c80761122a5c4446d12e6a27f8595221f55a0290093",
   "policySha256": "efab14406cb2733a21181d88d28feb7906310d90621c07f377790409fc08587b",
-  "sourceSetSha256": "44902a80eb766916b3af03dc145e1f4417dd9b2de69169528325d2646c95ccbe",
+  "sourceSetSha256": "01779b2cf9260235493480e238cb416aae10b712c1f9568da29d56717203a936",
   "files": [
     {
       "sourcePath": "electron/ipc-contract.cjs",
@@ -137,6 +137,174 @@
       "sourcePath": "scripts/build-sec03-native.mjs",
       "bytes": 17951,
       "sha256": "3dad0da521a4b4bacdbfca7c320535a3397558aa9558ff84a7e3ee6df84bf9c0",
+      "executionClass": "build-test"
+    },
+    {
+      "sourcePath": "scripts/coding-eval/acceptance.mjs",
+      "bytes": 3158,
+      "sha256": "4f3d0e228c28f74fe8dc823809a6deb595ccbce38964ab33fe0b15314f97bc28",
+      "executionClass": "build-test"
+    },
+    {
+      "sourcePath": "scripts/coding-eval/aggregate.mjs",
+      "bytes": 7076,
+      "sha256": "8eb2e986be2bc0b5a3fb54654f0b71ff61f45de22e4899b85caf502770cc023b",
+      "executionClass": "build-test"
+    },
+    {
+      "sourcePath": "scripts/coding-eval/capture.mjs",
+      "bytes": 7374,
+      "sha256": "346894afeff8194e0f56d105532bb945194a1062ca7b2898f7e7451f08576ffa",
+      "executionClass": "build-test"
+    },
+    {
+      "sourcePath": "scripts/coding-eval/checks/config.mjs",
+      "bytes": 1054,
+      "sha256": "5f8ab43bb9f200d58ea5011c13cfff825c6d96e529f494c25e9190abe14132fd",
+      "executionClass": "build-test"
+    },
+    {
+      "sourcePath": "scripts/coding-eval/checks/ownership.mjs",
+      "bytes": 521,
+      "sha256": "0430e4deb4733b304dd0e4deecee61b7651c3df178a33db12eed6f109becb045",
+      "executionClass": "build-test"
+    },
+    {
+      "sourcePath": "scripts/coding-eval/checks/sku.mjs",
+      "bytes": 2628,
+      "sha256": "4ddaf6be1a97461f2ae059a2669365f41aa7d1c90637d3f540fb81a2650d9953",
+      "executionClass": "build-test"
+    },
+    {
+      "sourcePath": "scripts/coding-eval/commands.mjs",
+      "bytes": 16612,
+      "sha256": "40a1fd0c787a6c98824aff71f4b46edcd221d2285ef01b643b1790066a751b90",
+      "executionClass": "build-test"
+    },
+    {
+      "sourcePath": "scripts/coding-eval/env.mjs",
+      "bytes": 611,
+      "sha256": "a7f3725e0dbf108e258d7c3e7679546b138a0be51700b375e9f50f0472085a9d",
+      "executionClass": "build-test"
+    },
+    {
+      "sourcePath": "scripts/coding-eval/evaluate.mjs",
+      "bytes": 3183,
+      "sha256": "046efdfa9eb5e19c00c92cd2f869cfcf32d57fcc175fe0f129443ce89c7fa265",
+      "executionClass": "build-test"
+    },
+    {
+      "sourcePath": "scripts/coding-eval/judge.mjs",
+      "bytes": 7493,
+      "sha256": "913d03a3bdcc239033ea86bd2e4181ded2ad7036ed2fd7f9031a11ca8b88f57b",
+      "executionClass": "build-test"
+    },
+    {
+      "sourcePath": "scripts/coding-eval/repo.mjs",
+      "bytes": 6170,
+      "sha256": "f236ba40636fc148673eff29f551bae2428a6cc1461d13a95281eafcc43a55b6",
+      "executionClass": "build-test"
+    },
+    {
+      "sourcePath": "scripts/coding-eval/run.mjs",
+      "bytes": 2534,
+      "sha256": "0c8baded496f79b905d1040020d12145f794bab634c7b238c34b80666300583f",
+      "executionClass": "build-test"
+    },
+    {
+      "sourcePath": "scripts/coding-eval/scenario.mjs",
+      "bytes": 4134,
+      "sha256": "09c3d6a9a2bf350a743a6703659a6c804a38d27886338db148d7834e2e5208fc",
+      "executionClass": "build-test"
+    },
+    {
+      "sourcePath": "scripts/coding-eval/scenarios/S01.mjs",
+      "bytes": 1971,
+      "sha256": "ba325c311e5d4a0b1499f078f6d2b0d13d1a5db7f6d8d3ea911286cdd4de7803",
+      "executionClass": "build-test"
+    },
+    {
+      "sourcePath": "scripts/coding-eval/scenarios/S02.mjs",
+      "bytes": 2401,
+      "sha256": "6d04746f970fb7a9ede3588300760ba76580a3c7b1d03c973d8247a6f9b9861a",
+      "executionClass": "build-test"
+    },
+    {
+      "sourcePath": "scripts/coding-eval/scenarios/S03.mjs",
+      "bytes": 2604,
+      "sha256": "4b84156d99fe89d7df95d2846cd487078e57c8e9b231fc3c64d02c0f2bb8e766",
+      "executionClass": "build-test"
+    },
+    {
+      "sourcePath": "scripts/coding-eval/scenarios/S04.mjs",
+      "bytes": 1861,
+      "sha256": "49ae14ae3a8cd836d48ce6efc213561215e7605e87f3ec76601a5295afd64e62",
+      "executionClass": "build-test"
+    },
+    {
+      "sourcePath": "scripts/coding-eval/scenarios/S05.mjs",
+      "bytes": 2145,
+      "sha256": "8517bd10644726bc43259d21b9690c4144c3e8bfa74214d93f87bfa2f6d455f2",
+      "executionClass": "build-test"
+    },
+    {
+      "sourcePath": "scripts/coding-eval/scenarios/S06.mjs",
+      "bytes": 1759,
+      "sha256": "5170fb66dbc671a530ec454717df218979989396be814073047e3387512a3674",
+      "executionClass": "build-test"
+    },
+    {
+      "sourcePath": "scripts/coding-eval/scenarios/S07.mjs",
+      "bytes": 2038,
+      "sha256": "d95a1f63323a0086caf114635feeb4acb774b333f588716f5fa91c3a62b2b1e1",
+      "executionClass": "build-test"
+    },
+    {
+      "sourcePath": "scripts/coding-eval/scenarios/S08.mjs",
+      "bytes": 1618,
+      "sha256": "dc7bf025de115893c820c4f0f427c0ece21456462adb05f6007fe0b8fe8bdcca",
+      "executionClass": "build-test"
+    },
+    {
+      "sourcePath": "scripts/coding-eval/scenarios/S09.mjs",
+      "bytes": 2331,
+      "sha256": "bb07f7564c2e7a7188f91e3ebb2c0e936d17ac9f7cf0ff731e6f08e3fca0f1d8",
+      "executionClass": "build-test"
+    },
+    {
+      "sourcePath": "scripts/coding-eval/scenarios/S10.mjs",
+      "bytes": 1797,
+      "sha256": "0f7928ba667dcb5cc6894011de98ad0babf9681c620b710410b54c94baf3921f",
+      "executionClass": "build-test"
+    },
+    {
+      "sourcePath": "scripts/coding-eval/scenarios/S11.mjs",
+      "bytes": 1701,
+      "sha256": "7869f56db3a304fd05516603ba6e52c82dee6a38ea7cb1ea14f8ab150d4c2e2b",
+      "executionClass": "build-test"
+    },
+    {
+      "sourcePath": "scripts/coding-eval/scenarios/S12.mjs",
+      "bytes": 1509,
+      "sha256": "d51f89b35e440f4be96e1c47941f2f4c757436b8ca763d3e8453e9bb2ebc1b21",
+      "executionClass": "build-test"
+    },
+    {
+      "sourcePath": "scripts/coding-eval/self-check.mjs",
+      "bytes": 3616,
+      "sha256": "f0209daf5f7c1161b3958475dc11af59c5df6a453ea06d369f3bc1f43534b90d",
+      "executionClass": "build-test"
+    },
+    {
+      "sourcePath": "scripts/coding-eval/server.mjs",
+      "bytes": 13197,
+      "sha256": "eb5a483f1e696a8a9801b97487c1266a54c0852c2fbb3ecd80a864c0c46c117d",
+      "executionClass": "build-test"
+    },
+    {
+      "sourcePath": "scripts/coding-eval/windows-job.mjs",
+      "bytes": 5012,
+      "sha256": "cab498a80d1c4fc751e4e647ad2428a4807cdebbb839aea4d8a4838551ae88a4",
       "executionClass": "build-test"
     },
     {
@@ -741,8 +909,8 @@
     },
     {
       "sourcePath": "scripts/run-real-model-evaluation.mjs",
-      "bytes": 40799,
-      "sha256": "8fecf9d159c14fff262fae26728edae1a8203b7fd4b8593f04ee8fd6d01be9e2",
+      "bytes": 30872,
+      "sha256": "f06ef193871f227bffd14a33ca1a168e779c4b6da76289e4980ac4ab3fc55f45",
       "executionClass": "build-test"
     },
     {
@@ -2102,6 +2270,12 @@
       "executionClass": "build-test"
     },
     {
+      "sourcePath": "tests/fixtures/coding-eval/inspect-environment.mjs",
+      "bytes": 2603,
+      "sha256": "c016eda0f2277f2e989932bd62769ebfe13e5746dae0e8a3ef79d5a31871a98a",
+      "executionClass": "build-test"
+    },
+    {
       "sourcePath": "tests/fixtures/ds03-workbench-child.mjs",
       "bytes": 2404,
       "sha256": "7fa199caaa42498cd64d9ceb64d74818b7132c5389250dfe8b44869530e0963e",
@@ -2279,6 +2453,12 @@
       "sourcePath": "tests/integration/bootstrap-database-lifetime.test.mjs",
       "bytes": 6632,
       "sha256": "d33e0b1ef683e4a03bd23e8ba4925674982dc8046a1288144e8646f932275d58",
+      "executionClass": "build-test"
+    },
+    {
+      "sourcePath": "tests/integration/coding-eval-selfcheck.test.mjs",
+      "bytes": 17012,
+      "sha256": "63c0fbf0d1f64c96d3b43fc57a50e2c5847d26cd4877a85d06e228b6ad86b0f3",
       "executionClass": "build-test"
     },
     {
@@ -2703,8 +2883,8 @@
     },
     {
       "sourcePath": "tests/product/conversation.test.mjs",
-      "bytes": 24328,
-      "sha256": "320daa2cd770639ec665e07e2cc5426e4a4f245082d0e9871009167ab8e091c4",
+      "bytes": 24327,
+      "sha256": "ba91f35decf03ccb3644a0993a2f8054909b36c25148ae9b513d1742b082a3dc",
       "executionClass": "build-test"
     },
     {
@@ -2951,6 +3131,18 @@
       "sourcePath": "tests/unit/chat-idempotency.test.mjs",
       "bytes": 1498,
       "sha256": "b1c0a229bfda52c6f7c94aafc2a8bf22aa2a3c49976e07232f77ccd2cf94267e",
+      "executionClass": "build-test"
+    },
+    {
+      "sourcePath": "tests/unit/coding-eval-aggregate.test.mjs",
+      "bytes": 5872,
+      "sha256": "bb52ab053a8ac77d2e9a9d5016c1e95e483d3641ab3ed88dac1821d0f875cd09",
+      "executionClass": "build-test"
+    },
+    {
+      "sourcePath": "tests/unit/coding-eval-judge.test.mjs",
+      "bytes": 26717,
+      "sha256": "856c29d10b006a4fb0a569cedcd78df4a55425612e753817089a1fb6a8b66908",
       "executionClass": "build-test"
     },
     {
@@ -5735,6 +5927,428 @@
       "classification": "build-test"
     },
     {
+      "id": "exec-cda92d7acdc1a86098f50be5",
+      "occurrence": 1,
+      "sourcePath": "scripts/coding-eval/acceptance.mjs",
+      "line": 12,
+      "column": 76,
+      "nodeKind": "PropertyAccessExpression",
+      "container": "pythonCommand",
+      "family": "process-environment",
+      "api": "process.env",
+      "operands": [
+        "forwarded-value"
+      ],
+      "normalizedNodeSha256": "022004bf422aed745ea4d48c0336c8cb18a4f13c0e4f65af0ea8a353256043ef",
+      "executionClass": "build-test",
+      "classification": "build-test"
+    },
+    {
+      "id": "exec-a1d055624fd0414bc8349dac",
+      "occurrence": 1,
+      "sourcePath": "scripts/coding-eval/acceptance.mjs",
+      "line": 41,
+      "column": 30,
+      "nodeKind": "PropertyAccessExpression",
+      "container": "runAcceptance",
+      "family": "process-environment",
+      "api": "process.env",
+      "operands": [
+        "forwarded-value"
+      ],
+      "normalizedNodeSha256": "022004bf422aed745ea4d48c0336c8cb18a4f13c0e4f65af0ea8a353256043ef",
+      "executionClass": "build-test",
+      "classification": "build-test"
+    },
+    {
+      "id": "exec-2c66d68cb908011c98fa295e",
+      "occurrence": 1,
+      "sourcePath": "scripts/coding-eval/capture.mjs",
+      "line": 12,
+      "column": 19,
+      "nodeKind": "CallExpression",
+      "container": "terminateTree",
+      "family": "child-process",
+      "api": "spawnSync",
+      "operands": [
+        "argument:0",
+        "argument:1",
+        "argument:2.env",
+        "argument:2.cwd",
+        "argument:2.shell",
+        "argument:2.stdio",
+        "argument:2.detached",
+        "argument:2.windowsVerbatimArguments"
+      ],
+      "normalizedNodeSha256": "cfcace2eb9923ba5e63dda483333b3ad0d44655513bfaee1bd09d5bd506e894b",
+      "executionClass": "build-test",
+      "classification": "build-test"
+    },
+    {
+      "id": "exec-3fd782ff72ac695b77b7e822",
+      "occurrence": 1,
+      "sourcePath": "scripts/coding-eval/capture.mjs",
+      "line": 29,
+      "column": 16,
+      "nodeKind": "CallExpression",
+      "container": "liveGroup",
+      "family": "child-process",
+      "api": "spawnSync",
+      "operands": [
+        "argument:0",
+        "argument:1",
+        "argument:2.env",
+        "argument:2.cwd",
+        "argument:2.shell",
+        "argument:2.stdio",
+        "argument:2.detached",
+        "argument:2.windowsVerbatimArguments"
+      ],
+      "normalizedNodeSha256": "318ebe58d0d38b9920a3a1e9d57f44c300396807c477214e2e040a17aaf1a72a",
+      "executionClass": "build-test",
+      "classification": "build-test"
+    },
+    {
+      "id": "exec-0afeff02e1a7bffcf95ee7b4",
+      "occurrence": 1,
+      "sourcePath": "scripts/coding-eval/capture.mjs",
+      "line": 47,
+      "column": 75,
+      "nodeKind": "PropertyAccessExpression",
+      "container": "windowsPayload",
+      "family": "process-environment",
+      "api": "process.env",
+      "operands": [
+        "forwarded-value"
+      ],
+      "normalizedNodeSha256": "022004bf422aed745ea4d48c0336c8cb18a4f13c0e4f65af0ea8a353256043ef",
+      "executionClass": "build-test",
+      "classification": "build-test"
+    },
+    {
+      "id": "exec-8141c609b566b9a43debab6a",
+      "occurrence": 1,
+      "sourcePath": "scripts/coding-eval/capture.mjs",
+      "line": 49,
+      "column": 19,
+      "nodeKind": "CallExpression",
+      "container": "windowsPayload",
+      "family": "child-process",
+      "api": "spawn",
+      "operands": [
+        "argument:0",
+        "argument:1",
+        "argument:2.env",
+        "argument:2.cwd",
+        "argument:2.shell",
+        "argument:2.stdio",
+        "argument:2.detached",
+        "argument:2.windowsVerbatimArguments"
+      ],
+      "normalizedNodeSha256": "a4983ea7dfcbea1bb4a21fab9cd1933548d1bf1b69371ce89370bb9516a54de2",
+      "executionClass": "build-test",
+      "classification": "build-test"
+    },
+    {
+      "id": "exec-c4a937a2a4cba103aa0814b1",
+      "occurrence": 1,
+      "sourcePath": "scripts/coding-eval/capture.mjs",
+      "line": 59,
+      "column": 17,
+      "nodeKind": "CallExpression",
+      "container": "supervise",
+      "family": "child-process",
+      "api": "spawn",
+      "operands": [
+        "argument:0",
+        "argument:1",
+        "argument:2.env",
+        "argument:2.cwd",
+        "argument:2.shell",
+        "argument:2.stdio",
+        "argument:2.detached",
+        "argument:2.windowsVerbatimArguments"
+      ],
+      "normalizedNodeSha256": "2f37648b8cafa4a4acf1a79f47131f90f4f93cb1c0f8b4e6cf4f4e2cf3e17929",
+      "executionClass": "build-test",
+      "classification": "build-test"
+    },
+    {
+      "id": "exec-f52e6406e441dc3d1bb04351",
+      "occurrence": 1,
+      "sourcePath": "scripts/coding-eval/capture.mjs",
+      "line": 105,
+      "column": 177,
+      "nodeKind": "PropertyAccessExpression",
+      "container": "capture",
+      "family": "process-environment",
+      "api": "process.env",
+      "operands": [
+        "forwarded-value"
+      ],
+      "normalizedNodeSha256": "022004bf422aed745ea4d48c0336c8cb18a4f13c0e4f65af0ea8a353256043ef",
+      "executionClass": "build-test",
+      "classification": "build-test"
+    },
+    {
+      "id": "exec-b2cf32df1a4febb7599979af",
+      "occurrence": 1,
+      "sourcePath": "scripts/coding-eval/capture.mjs",
+      "line": 107,
+      "column": 11,
+      "nodeKind": "CallExpression",
+      "container": "capture",
+      "family": "child-process",
+      "api": "spawnSync",
+      "operands": [
+        "argument:0",
+        "argument:1",
+        "argument:2.env",
+        "argument:2.cwd",
+        "argument:2.shell",
+        "argument:2.stdio",
+        "argument:2.detached",
+        "argument:2.windowsVerbatimArguments"
+      ],
+      "normalizedNodeSha256": "9919a66aeda5633736bdf1410839a27e875faba99b4b01c038a1e275b7c5e30f",
+      "executionClass": "build-test",
+      "classification": "build-test"
+    },
+    {
+      "id": "exec-150b48c9b4fe30a444a4f256",
+      "occurrence": 2,
+      "sourcePath": "scripts/coding-eval/capture.mjs",
+      "line": 109,
+      "column": 43,
+      "nodeKind": "PropertyAccessExpression",
+      "container": "capture",
+      "family": "process-environment",
+      "api": "process.env",
+      "operands": [
+        "forwarded-value"
+      ],
+      "normalizedNodeSha256": "022004bf422aed745ea4d48c0336c8cb18a4f13c0e4f65af0ea8a353256043ef",
+      "executionClass": "build-test",
+      "classification": "build-test"
+    },
+    {
+      "id": "exec-f19f5d4c33afe37da1a4f86f",
+      "occurrence": 1,
+      "sourcePath": "scripts/coding-eval/capture.mjs",
+      "line": 110,
+      "column": 11,
+      "nodeKind": "CallExpression",
+      "container": "capture",
+      "family": "child-process",
+      "api": "spawnSync",
+      "operands": [
+        "argument:0",
+        "argument:1",
+        "argument:2.env",
+        "argument:2.cwd",
+        "argument:2.shell",
+        "argument:2.stdio",
+        "argument:2.detached",
+        "argument:2.windowsVerbatimArguments"
+      ],
+      "normalizedNodeSha256": "0f19d9b236359e8e6756fa5bfa848fae46ff90e9ae5a2acf021ca49db13f7a27",
+      "executionClass": "build-test",
+      "classification": "build-test"
+    },
+    {
+      "id": "exec-809f680b8d9be1e2c49db72f",
+      "occurrence": 1,
+      "sourcePath": "scripts/coding-eval/capture.mjs",
+      "line": 116,
+      "column": 21,
+      "nodeKind": "CallExpression",
+      "container": "capture",
+      "family": "child-process",
+      "api": "spawnSync",
+      "operands": [
+        "argument:0",
+        "argument:1",
+        "argument:2.env",
+        "argument:2.cwd",
+        "argument:2.shell",
+        "argument:2.stdio",
+        "argument:2.detached",
+        "argument:2.windowsVerbatimArguments"
+      ],
+      "normalizedNodeSha256": "7daed5db36aff202f32002198abfb41197cdddc509a394bbff3fdc8eea4e99ec",
+      "executionClass": "build-test",
+      "classification": "build-test"
+    },
+    {
+      "id": "exec-9b216db11458588cd54b5630",
+      "occurrence": 1,
+      "sourcePath": "scripts/coding-eval/checks/config.mjs",
+      "line": 5,
+      "column": 27,
+      "nodeKind": "CallExpression",
+      "container": "<top-level>",
+      "family": "unknown-execution-sink",
+      "api": "computed-import",
+      "operands": [
+        "argument:0"
+      ],
+      "normalizedNodeSha256": "d7587a2af098fff8011b4c0c2a83ad560bb2cf45e765c61a4aad7fd54481dbee",
+      "executionClass": "build-test",
+      "classification": "build-test"
+    },
+    {
+      "id": "exec-8270df81d9f3c93e735453c4",
+      "occurrence": 1,
+      "sourcePath": "scripts/coding-eval/checks/sku.mjs",
+      "line": 8,
+      "column": 27,
+      "nodeKind": "CallExpression",
+      "container": "<top-level>",
+      "family": "unknown-execution-sink",
+      "api": "computed-import",
+      "operands": [
+        "argument:0"
+      ],
+      "normalizedNodeSha256": "d7587a2af098fff8011b4c0c2a83ad560bb2cf45e765c61a4aad7fd54481dbee",
+      "executionClass": "build-test",
+      "classification": "build-test"
+    },
+    {
+      "id": "exec-c388876d5685f6616ef87379",
+      "occurrence": 1,
+      "sourcePath": "scripts/coding-eval/repo.mjs",
+      "line": 12,
+      "column": 36,
+      "nodeKind": "PropertyAccessExpression",
+      "container": "git",
+      "family": "process-environment",
+      "api": "process.env",
+      "operands": [
+        "forwarded-value"
+      ],
+      "normalizedNodeSha256": "022004bf422aed745ea4d48c0336c8cb18a4f13c0e4f65af0ea8a353256043ef",
+      "executionClass": "build-test",
+      "classification": "build-test"
+    },
+    {
+      "id": "exec-71a0fa843597a92e729abcb9",
+      "occurrence": 1,
+      "sourcePath": "scripts/coding-eval/run.mjs",
+      "line": 34,
+      "column": 41,
+      "nodeKind": "CallExpression",
+      "container": "main",
+      "family": "unknown-execution-sink",
+      "api": "computed-import",
+      "operands": [
+        "argument:0"
+      ],
+      "normalizedNodeSha256": "f513b9d0daa269cdeeabae959bdebc0286f95a38a60323293873ea65b2f9b72b",
+      "executionClass": "build-test",
+      "classification": "build-test"
+    },
+    {
+      "id": "exec-906e94222b529ea19e97ab27",
+      "occurrence": 1,
+      "sourcePath": "scripts/coding-eval/server.mjs",
+      "line": 53,
+      "column": 18,
+      "nodeKind": "CallExpression",
+      "container": "freePort",
+      "family": "network",
+      "api": "createServer",
+      "operands": [
+        "argument:0",
+        "argument:1"
+      ],
+      "normalizedNodeSha256": "a1d0531e04043d7e6003634086edcda8e726bec9d22dd45a41a346ec925245b2",
+      "executionClass": "build-test",
+      "classification": "build-test"
+    },
+    {
+      "id": "exec-446515f240b22be62fe9b034",
+      "occurrence": 1,
+      "sourcePath": "scripts/coding-eval/server.mjs",
+      "line": 66,
+      "column": 33,
+      "nodeKind": "PropertyAccessExpression",
+      "container": "spawnService",
+      "family": "process-environment",
+      "api": "process.env",
+      "operands": [
+        "forwarded-value"
+      ],
+      "normalizedNodeSha256": "022004bf422aed745ea4d48c0336c8cb18a4f13c0e4f65af0ea8a353256043ef",
+      "executionClass": "build-test",
+      "classification": "build-test"
+    },
+    {
+      "id": "exec-a7aa6afe08e2191cfd9beb1a",
+      "occurrence": 1,
+      "sourcePath": "scripts/coding-eval/server.mjs",
+      "line": 67,
+      "column": 10,
+      "nodeKind": "CallExpression",
+      "container": "spawnService",
+      "family": "child-process",
+      "api": "spawn",
+      "operands": [
+        "argument:0",
+        "argument:1",
+        "argument:2.env",
+        "argument:2.cwd",
+        "argument:2.shell",
+        "argument:2.stdio",
+        "argument:2.detached",
+        "argument:2.windowsVerbatimArguments"
+      ],
+      "normalizedNodeSha256": "2dca41dd102b2f4bd0161be774bd92b995aa22aa546fc7ccea57e8c9e3e7c270",
+      "executionClass": "build-test",
+      "classification": "build-test"
+    },
+    {
+      "id": "exec-c90606a7d5de86e9e007ef2c",
+      "occurrence": 1,
+      "sourcePath": "scripts/coding-eval/server.mjs",
+      "line": 79,
+      "column": 11,
+      "nodeKind": "CallExpression",
+      "container": "stop",
+      "family": "child-process",
+      "api": "execFileSync",
+      "operands": [
+        "argument:0",
+        "argument:1",
+        "argument:2.env",
+        "argument:2.cwd",
+        "argument:2.shell",
+        "argument:2.stdio",
+        "argument:2.detached",
+        "argument:2.windowsVerbatimArguments"
+      ],
+      "normalizedNodeSha256": "edb122b90c8bc2c24a65bbbff22f622e540fd96f27407c6480dbc9dd04670b97",
+      "executionClass": "build-test",
+      "classification": "build-test"
+    },
+    {
+      "id": "exec-06056e17627232081b9de885",
+      "occurrence": 1,
+      "sourcePath": "scripts/coding-eval/server.mjs",
+      "line": 85,
+      "column": 28,
+      "nodeKind": "CallExpression",
+      "container": "api",
+      "family": "network",
+      "api": "fetch",
+      "operands": [
+        "argument:0",
+        "argument:1"
+      ],
+      "normalizedNodeSha256": "2fa15717c65f71cc3ec4ad2af0bf09c2a750e8139627f7aeb631a87c304f8714",
+      "executionClass": "build-test",
+      "classification": "build-test"
+    },
+    {
       "id": "exec-18594fe7bb0aa8b3f34bc244",
       "occurrence": 1,
       "sourcePath": "scripts/evaluate-research.mjs",
@@ -6047,160 +6661,11 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-95e865a49efb3b26b7ef9639",
+      "id": "exec-ceccccaa1a3e478ba5816616",
       "occurrence": 1,
       "sourcePath": "scripts/run-real-model-evaluation.mjs",
-      "line": 24,
-      "column": 13,
-      "nodeKind": "CallExpression",
-      "container": "<top-level>",
-      "family": "child-process",
-      "api": "execFileSync",
-      "operands": [
-        "argument:0",
-        "argument:1",
-        "argument:2.env",
-        "argument:2.cwd",
-        "argument:2.shell",
-        "argument:2.stdio",
-        "argument:2.detached",
-        "argument:2.windowsVerbatimArguments"
-      ],
-      "normalizedNodeSha256": "c739dbd5beea6e1cede68f8e6becf2ad9e2c57c940fe5c9b3987f3abb8657591",
-      "executionClass": "build-test",
-      "classification": "build-test"
-    },
-    {
-      "id": "exec-a395b51e659540e2547b203d",
-      "occurrence": 1,
-      "sourcePath": "scripts/run-real-model-evaluation.mjs",
-      "line": 26,
-      "column": 64,
-      "nodeKind": "CallExpression",
-      "container": "freePort",
-      "family": "network",
-      "api": "createServer",
-      "operands": [
-        "argument:0",
-        "argument:1"
-      ],
-      "normalizedNodeSha256": "a1d0531e04043d7e6003634086edcda8e726bec9d22dd45a41a346ec925245b2",
-      "executionClass": "build-test",
-      "classification": "build-test"
-    },
-    {
-      "id": "exec-23ca41bb2cdfdfb64aa182f5",
-      "occurrence": 1,
-      "sourcePath": "scripts/run-real-model-evaluation.mjs",
-      "line": 31,
-      "column": 20,
-      "nodeKind": "PropertyAccessExpression",
-      "container": "startServer",
-      "family": "process-environment",
-      "api": "process.env",
-      "operands": [
-        "forwarded-value"
-      ],
-      "normalizedNodeSha256": "022004bf422aed745ea4d48c0336c8cb18a4f13c0e4f65af0ea8a353256043ef",
-      "executionClass": "build-test",
-      "classification": "build-test"
-    },
-    {
-      "id": "exec-ea8a5b07a5ee0d2f46d67a6c",
-      "occurrence": 1,
-      "sourcePath": "scripts/run-real-model-evaluation.mjs",
-      "line": 33,
-      "column": 17,
-      "nodeKind": "CallExpression",
-      "container": "startServer",
-      "family": "child-process",
-      "api": "spawn",
-      "operands": [
-        "argument:0",
-        "argument:1",
-        "argument:2.env",
-        "argument:2.cwd",
-        "argument:2.shell",
-        "argument:2.stdio",
-        "argument:2.detached",
-        "argument:2.windowsVerbatimArguments"
-      ],
-      "normalizedNodeSha256": "2dca41dd102b2f4bd0161be774bd92b995aa22aa546fc7ccea57e8c9e3e7c270",
-      "executionClass": "build-test",
-      "classification": "build-test"
-    },
-    {
-      "id": "exec-11e766a1e0303eef73b3fecf",
-      "occurrence": 1,
-      "sourcePath": "scripts/run-real-model-evaluation.mjs",
-      "line": 36,
-      "column": 28,
-      "nodeKind": "CallExpression",
-      "container": "api",
-      "family": "network",
-      "api": "fetch",
-      "operands": [
-        "argument:0",
-        "argument:1"
-      ],
-      "normalizedNodeSha256": "307990b2a7e2f88bea459e73f800a900241de9f195acf1cab23da9e0bd9f80e2",
-      "executionClass": "build-test",
-      "classification": "build-test"
-    },
-    {
-      "id": "exec-169fc3219e7fadbccb2eed24",
-      "occurrence": 1,
-      "sourcePath": "scripts/run-real-model-evaluation.mjs",
-      "line": 43,
-      "column": 40,
-      "nodeKind": "CallExpression",
-      "container": "startServer",
-      "family": "child-process",
-      "api": "execFileSync",
-      "operands": [
-        "argument:0",
-        "argument:1",
-        "argument:2.env",
-        "argument:2.cwd",
-        "argument:2.shell",
-        "argument:2.stdio",
-        "argument:2.detached",
-        "argument:2.windowsVerbatimArguments"
-      ],
-      "normalizedNodeSha256": "edb122b90c8bc2c24a65bbbff22f622e540fd96f27407c6480dbc9dd04670b97",
-      "executionClass": "build-test",
-      "classification": "build-test"
-    },
-    {
-      "id": "exec-eca028894843cbccf03b0fb6",
-      "occurrence": 1,
-      "sourcePath": "scripts/run-real-model-evaluation.mjs",
-      "line": 53,
-      "column": 63,
-      "nodeKind": "CallExpression",
-      "container": "startServer",
-      "family": "child-process",
-      "api": "execFileSync",
-      "operands": [
-        "argument:0",
-        "argument:1",
-        "argument:2.env",
-        "argument:2.cwd",
-        "argument:2.shell",
-        "argument:2.stdio",
-        "argument:2.detached",
-        "argument:2.windowsVerbatimArguments"
-      ],
-      "normalizedNodeSha256": "edb122b90c8bc2c24a65bbbff22f622e540fd96f27407c6480dbc9dd04670b97",
-      "executionClass": "build-test",
-      "classification": "build-test"
-    },
-    {
-      "id": "exec-b60152ed683dcedecfe70761",
-      "occurrence": 1,
-      "sourcePath": "scripts/run-real-model-evaluation.mjs",
-      "line": 120,
-      "column": 54,
+      "line": 27,
+      "column": 24,
       "nodeKind": "PropertyAccessExpression",
       "container": "<top-level>",
       "family": "process-environment",
@@ -6209,125 +6674,6 @@
         "forwarded-value"
       ],
       "normalizedNodeSha256": "022004bf422aed745ea4d48c0336c8cb18a4f13c0e4f65af0ea8a353256043ef",
-      "executionClass": "build-test",
-      "classification": "build-test"
-    },
-    {
-      "id": "exec-453d32d68619a81bc38a8c2b",
-      "occurrence": 1,
-      "sourcePath": "scripts/run-real-model-evaluation.mjs",
-      "line": 121,
-      "column": 48,
-      "nodeKind": "CallExpression",
-      "container": "run",
-      "family": "child-process",
-      "api": "spawnSync",
-      "operands": [
-        "argument:0",
-        "argument:1.env",
-        "argument:1.cwd",
-        "argument:1.shell",
-        "argument:1.stdio",
-        "argument:1.detached",
-        "argument:1.windowsVerbatimArguments"
-      ],
-      "normalizedNodeSha256": "9aa16fc10a0b0e628fde9570648d623a1407fc0c0a921e305f1d53433dcdf3e4",
-      "executionClass": "build-test",
-      "classification": "build-test"
-    },
-    {
-      "id": "exec-7eb7a023d993339f961513ec",
-      "occurrence": 1,
-      "sourcePath": "scripts/run-real-model-evaluation.mjs",
-      "line": 122,
-      "column": 34,
-      "nodeKind": "CallExpression",
-      "container": "gitOut",
-      "family": "child-process",
-      "api": "spawnSync",
-      "operands": [
-        "argument:0",
-        "argument:1",
-        "argument:2.env",
-        "argument:2.cwd",
-        "argument:2.shell",
-        "argument:2.stdio",
-        "argument:2.detached",
-        "argument:2.windowsVerbatimArguments"
-      ],
-      "normalizedNodeSha256": "5481749b82308f5a3b087ff14774be80577575138934683a41569b9cd40b6fee",
-      "executionClass": "build-test",
-      "classification": "build-test"
-    },
-    {
-      "id": "exec-8f3b1b45cfc50d53f8786e8a",
-      "occurrence": 1,
-      "sourcePath": "scripts/run-real-model-evaluation.mjs",
-      "line": 175,
-      "column": 3,
-      "nodeKind": "CallExpression",
-      "container": "project",
-      "family": "child-process",
-      "api": "execFileSync",
-      "operands": [
-        "argument:0",
-        "argument:1",
-        "argument:2.env",
-        "argument:2.cwd",
-        "argument:2.shell",
-        "argument:2.stdio",
-        "argument:2.detached",
-        "argument:2.windowsVerbatimArguments"
-      ],
-      "normalizedNodeSha256": "9e3f13c56ec2895ad0421053a48b252e1258b168c3d8e4fbb0c7ffd840e720c5",
-      "executionClass": "build-test",
-      "classification": "build-test"
-    },
-    {
-      "id": "exec-718f861bce2e273f5c558252",
-      "occurrence": 1,
-      "sourcePath": "scripts/run-real-model-evaluation.mjs",
-      "line": 176,
-      "column": 3,
-      "nodeKind": "CallExpression",
-      "container": "project",
-      "family": "child-process",
-      "api": "execFileSync",
-      "operands": [
-        "argument:0",
-        "argument:1",
-        "argument:2.env",
-        "argument:2.cwd",
-        "argument:2.shell",
-        "argument:2.stdio",
-        "argument:2.detached",
-        "argument:2.windowsVerbatimArguments"
-      ],
-      "normalizedNodeSha256": "c8809f413dab2a51adf67c17aa224db3199ccc8016fe8d8e1fd06e7d99781f76",
-      "executionClass": "build-test",
-      "classification": "build-test"
-    },
-    {
-      "id": "exec-723b7e5af472c4953e9e77ea",
-      "occurrence": 1,
-      "sourcePath": "scripts/run-real-model-evaluation.mjs",
-      "line": 177,
-      "column": 3,
-      "nodeKind": "CallExpression",
-      "container": "project",
-      "family": "child-process",
-      "api": "execFileSync",
-      "operands": [
-        "argument:0",
-        "argument:1",
-        "argument:2.env",
-        "argument:2.cwd",
-        "argument:2.shell",
-        "argument:2.stdio",
-        "argument:2.detached",
-        "argument:2.windowsVerbatimArguments"
-      ],
-      "normalizedNodeSha256": "560b9c6cabaec7c0fe682094fec6379041c4149f12200c206bfa92182437c10c",
       "executionClass": "build-test",
       "classification": "build-test"
     },
@@ -6335,7 +6681,7 @@
       "id": "exec-98101e52cb39db4443c987a2",
       "occurrence": 1,
       "sourcePath": "scripts/run-real-model-evaluation.mjs",
-      "line": 363,
+      "line": 247,
       "column": 18,
       "nodeKind": "CallExpression",
       "container": "<top-level>",
@@ -6353,7 +6699,7 @@
       "id": "exec-86514ccb5d35297565389f3b",
       "occurrence": 1,
       "sourcePath": "scripts/run-real-model-evaluation.mjs",
-      "line": 399,
+      "line": 283,
       "column": 16,
       "nodeKind": "CallExpression",
       "container": "canvasSite",
@@ -6368,13 +6714,13 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-7f7d64a725511578d74fbd43",
+      "id": "exec-95bff1560a733717a467a173",
       "occurrence": 1,
       "sourcePath": "scripts/run-real-model-evaluation.mjs",
-      "line": 498,
-      "column": 3,
+      "line": 372,
+      "column": 5,
       "nodeKind": "CallExpression",
-      "container": "<top-level>",
+      "container": "prepareJobs",
       "family": "child-process",
       "api": "execFileSync",
       "operands": [
@@ -6387,7 +6733,7 @@
         "argument:2.detached",
         "argument:2.windowsVerbatimArguments"
       ],
-      "normalizedNodeSha256": "dff4edda1b2c0f523608247122e7dc979259900be136b09cee85d505997fc287",
+      "normalizedNodeSha256": "dc917d529a992fbae5c8b5c2a2dc72b90733159c2c38bb9562be085be7f20ed7",
       "executionClass": "build-test",
       "classification": "build-test"
     },
@@ -8759,6 +9105,54 @@
       "classification": "build-test"
     },
     {
+      "id": "exec-10693c336d7bfadecfbe7857",
+      "occurrence": 1,
+      "sourcePath": "tests/fixtures/coding-eval/inspect-environment.mjs",
+      "line": 17,
+      "column": 10,
+      "nodeKind": "CallExpression",
+      "container": "<top-level>",
+      "family": "child-process",
+      "api": "spawnSync",
+      "operands": [
+        "argument:0",
+        "argument:1",
+        "argument:2.env",
+        "argument:2.cwd",
+        "argument:2.shell",
+        "argument:2.stdio",
+        "argument:2.detached",
+        "argument:2.windowsVerbatimArguments"
+      ],
+      "normalizedNodeSha256": "24897dc99aead12f421b8525de743ff13edd203e2480e974fd45401684515acb",
+      "executionClass": "build-test",
+      "classification": "build-test"
+    },
+    {
+      "id": "exec-9232862ece0a80bd523faa6d",
+      "occurrence": 1,
+      "sourcePath": "tests/fixtures/coding-eval/inspect-environment.mjs",
+      "line": 35,
+      "column": 49,
+      "nodeKind": "CallExpression",
+      "container": "<top-level>",
+      "family": "child-process",
+      "api": "spawn",
+      "operands": [
+        "argument:0",
+        "argument:1",
+        "argument:2.env",
+        "argument:2.cwd",
+        "argument:2.shell",
+        "argument:2.stdio",
+        "argument:2.detached",
+        "argument:2.windowsVerbatimArguments"
+      ],
+      "normalizedNodeSha256": "67c4ddb5e5800eba095ce57c3ddff0f982834a47a169c7558e2460ca4651edfd",
+      "executionClass": "build-test",
+      "classification": "build-test"
+    },
+    {
       "id": "exec-2b5c843c6fc037b231441f72",
       "occurrence": 1,
       "sourcePath": "tests/fixtures/evt01-persistence-child.mjs",
@@ -9232,6 +9626,163 @@
         "argument:2.windowsVerbatimArguments"
       ],
       "normalizedNodeSha256": "28f57481925e7eaf63be71c2612d170c875232ba69c5f97e9ac75ac939e11265",
+      "executionClass": "build-test",
+      "classification": "build-test"
+    },
+    {
+      "id": "exec-f7e46081751c091c93734610",
+      "occurrence": 1,
+      "sourcePath": "tests/integration/coding-eval-selfcheck.test.mjs",
+      "line": 15,
+      "column": 18,
+      "nodeKind": "CallExpression",
+      "container": "<top-level>",
+      "family": "child-process",
+      "api": "spawnSync",
+      "operands": [
+        "argument:0",
+        "argument:1",
+        "argument:2.env",
+        "argument:2.cwd",
+        "argument:2.shell",
+        "argument:2.stdio",
+        "argument:2.detached",
+        "argument:2.windowsVerbatimArguments"
+      ],
+      "normalizedNodeSha256": "048bae6fe83282c152dc9b6c151f029b78e1a5912a2f46fe7e4a1ed10e62e6e3",
+      "executionClass": "build-test",
+      "classification": "build-test"
+    },
+    {
+      "id": "exec-11d70521176889db9c16f688",
+      "occurrence": 1,
+      "sourcePath": "tests/integration/coding-eval-selfcheck.test.mjs",
+      "line": 16,
+      "column": 21,
+      "nodeKind": "PropertyAccessExpression",
+      "container": "<top-level>",
+      "family": "process-environment",
+      "api": "process.env",
+      "operands": [
+        "forwarded-value"
+      ],
+      "normalizedNodeSha256": "022004bf422aed745ea4d48c0336c8cb18a4f13c0e4f65af0ea8a353256043ef",
+      "executionClass": "build-test",
+      "classification": "build-test"
+    },
+    {
+      "id": "exec-dc9e59e178d1dd349c8c3d26",
+      "occurrence": 1,
+      "sourcePath": "tests/integration/coding-eval-selfcheck.test.mjs",
+      "line": 43,
+      "column": 15,
+      "nodeKind": "CallExpression",
+      "container": "<top-level>",
+      "family": "child-process",
+      "api": "spawnSync",
+      "operands": [
+        "argument:0",
+        "argument:1",
+        "argument:2.env",
+        "argument:2.cwd",
+        "argument:2.shell",
+        "argument:2.stdio",
+        "argument:2.detached",
+        "argument:2.windowsVerbatimArguments"
+      ],
+      "normalizedNodeSha256": "c79e5b6280b0bd59653c85bde579f9be3346fc3d16ac00eccf57cbfb92e6e0c6",
+      "executionClass": "build-test",
+      "classification": "build-test"
+    },
+    {
+      "id": "exec-07228523abba703637341635",
+      "occurrence": 1,
+      "sourcePath": "tests/integration/coding-eval-selfcheck.test.mjs",
+      "line": 44,
+      "column": 21,
+      "nodeKind": "PropertyAccessExpression",
+      "container": "<top-level>",
+      "family": "process-environment",
+      "api": "process.env",
+      "operands": [
+        "forwarded-value"
+      ],
+      "normalizedNodeSha256": "022004bf422aed745ea4d48c0336c8cb18a4f13c0e4f65af0ea8a353256043ef",
+      "executionClass": "build-test",
+      "classification": "build-test"
+    },
+    {
+      "id": "exec-7fcfe493a4fa58c5465fb29e",
+      "occurrence": 1,
+      "sourcePath": "tests/integration/coding-eval-selfcheck.test.mjs",
+      "line": 50,
+      "column": 18,
+      "nodeKind": "CallExpression",
+      "container": "<top-level>",
+      "family": "child-process",
+      "api": "spawnSync",
+      "operands": [
+        "argument:0",
+        "argument:1",
+        "argument:2.env",
+        "argument:2.cwd",
+        "argument:2.shell",
+        "argument:2.stdio",
+        "argument:2.detached",
+        "argument:2.windowsVerbatimArguments"
+      ],
+      "normalizedNodeSha256": "28327c4c93b16cdc16a3c9adcaf04be26c7b8c26f0e8982689b8ade1e86924b1",
+      "executionClass": "build-test",
+      "classification": "build-test"
+    },
+    {
+      "id": "exec-d6ec9e8b41e9da796985ab3b",
+      "occurrence": 2,
+      "sourcePath": "tests/integration/coding-eval-selfcheck.test.mjs",
+      "line": 51,
+      "column": 21,
+      "nodeKind": "PropertyAccessExpression",
+      "container": "<top-level>",
+      "family": "process-environment",
+      "api": "process.env",
+      "operands": [
+        "forwarded-value"
+      ],
+      "normalizedNodeSha256": "022004bf422aed745ea4d48c0336c8cb18a4f13c0e4f65af0ea8a353256043ef",
+      "executionClass": "build-test",
+      "classification": "build-test"
+    },
+    {
+      "id": "exec-e74182d8c6e0f844ecae5e8c",
+      "occurrence": 1,
+      "sourcePath": "tests/integration/coding-eval-selfcheck.test.mjs",
+      "line": 58,
+      "column": 39,
+      "nodeKind": "CallExpression",
+      "container": "referenceProject",
+      "family": "unknown-execution-sink",
+      "api": "computed-import",
+      "operands": [
+        "argument:0"
+      ],
+      "normalizedNodeSha256": "beea4e4f22077515c746a8b455cbdad09201584ec546b8ec63da732a9b4fba54",
+      "executionClass": "build-test",
+      "classification": "build-test"
+    },
+    {
+      "id": "exec-3787f3dad37e89d438b89b90",
+      "occurrence": 1,
+      "sourcePath": "tests/integration/coding-eval-selfcheck.test.mjs",
+      "line": 176,
+      "column": 37,
+      "nodeKind": "PropertyAccessExpression",
+      "container": "<top-level>",
+      "family": "process-environment",
+      "api": "process.env",
+      "operands": [
+        "forwarded-value"
+      ],
+      "normalizedNodeSha256": "022004bf422aed745ea4d48c0336c8cb18a4f13c0e4f65af0ea8a353256043ef",
       "executionClass": "build-test",
       "classification": "build-test"
     },
@@ -13846,7 +14397,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-cf7f732db39fe2da326a37c4",
+      "id": "exec-7326d3f62485e788b0f5b7c5",
       "occurrence": 1,
       "sourcePath": "tests/product/conversation.test.mjs",
       "line": 12,
@@ -14752,6 +15303,40 @@
       "classification": "build-test"
     },
     {
+      "id": "exec-d178f3e41db2abc79a811381",
+      "occurrence": 1,
+      "sourcePath": "tests/unit/coding-eval-judge.test.mjs",
+      "line": 149,
+      "column": 41,
+      "nodeKind": "CallExpression",
+      "container": "<top-level>",
+      "family": "unknown-execution-sink",
+      "api": "computed-import",
+      "operands": [
+        "argument:0"
+      ],
+      "normalizedNodeSha256": "beea4e4f22077515c746a8b455cbdad09201584ec546b8ec63da732a9b4fba54",
+      "executionClass": "build-test",
+      "classification": "build-test"
+    },
+    {
+      "id": "exec-8fe052dabb03c388e73b6668",
+      "occurrence": 1,
+      "sourcePath": "tests/unit/coding-eval-judge.test.mjs",
+      "line": 317,
+      "column": 41,
+      "nodeKind": "CallExpression",
+      "container": "gradedScenario",
+      "family": "unknown-execution-sink",
+      "api": "computed-import",
+      "operands": [
+        "argument:0"
+      ],
+      "normalizedNodeSha256": "beea4e4f22077515c746a8b455cbdad09201584ec546b8ec63da732a9b4fba54",
+      "executionClass": "build-test",
+      "classification": "build-test"
+    },
+    {
       "id": "exec-3aeb6c2e61b6ec39297adf1e",
       "occurrence": 1,
       "sourcePath": "tests/unit/cron.test.mjs",
@@ -15020,5 +15605,5 @@
   ],
   "violations": [],
   "migrated": true,
-  "canonicalPayloadSha256": "32468a5f51fee7ae55f0ba3d3aa1ad82d2973d42a45e142d4fd67968bd2a420d"
+  "canonicalPayloadSha256": "e3bc07e6f9a817b21baeba6272533c86309579a5ec743b6734d270496d950b60"
 }

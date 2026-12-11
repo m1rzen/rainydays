@@ -7206,7 +7206,7 @@
     },
     {
       "exactCasePath": "package.json",
-      "sha256": "b378b2b124162d179025c819f4857588d4ce0715f573cdfaa139489adc93cc7b"
+      "sha256": "f335bf6cd7aeeda9e2bf6c49a8182654c91f145ae4901e6b157edff9af4d5464"
     },
     {
       "exactCasePath": "package-lock.json",
@@ -7214,5 +7214,5 @@
     }
   ],
   "exclusions": [],
-  "canonicalPayloadSha256": "6534354cd91389363109e94a2825de2e8c1a9a98e11eb4eb69dbea93f20eac83"
+  "canonicalPayloadSha256": "d0555553a4af7e7c23108c232c4a1ac8a9b83593c8a8995acc600c0e7382e1fb"
 }

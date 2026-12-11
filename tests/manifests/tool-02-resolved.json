@@ -8,7 +8,7 @@
   "runtimeEntries": [
     {
       "exactCasePath": "package.json",
-      "sha256": "b378b2b124162d179025c819f4857588d4ce0715f573cdfaa139489adc93cc7b",
+      "sha256": "f335bf6cd7aeeda9e2bf6c49a8182654c91f145ae4901e6b157edff9af4d5464",
       "owner": "TOOL-02"
     },
     {
@@ -158,7 +158,7 @@
     },
     {
       "exactCasePath": "tests/manifests/sec-02-current.json",
-      "sha256": "1a028d5e60bbd2b64f872516b03d33a5b1ae9f40d4d87faa7947b1ce1974f2d5",
+      "sha256": "c59c892892bb923c4f88eb92de6e89b550f5ec7a832372e41fe4d1e1582ea721",
       "owner": "TOOL-02"
     },
     {
@@ -173,12 +173,12 @@
     },
     {
       "exactCasePath": "tests/manifests/sec-03-resolved.json",
-      "sha256": "71e44d2b7f743b08a6d3dd780bb89a8b92dfbf19389f81974c84c71fb45df158",
+      "sha256": "a2979d1e5c5142c5d2a7770e62db4bda14f80d31aee3492673fff6ee0fc0b16d",
       "owner": "TOOL-02"
     },
     {
       "exactCasePath": "tests/sec03-execution-inventory.json",
-      "sha256": "59da0053ad88003bd3dafd527efef21f190477616936e3ef0f8fbbf0ce3349d6",
+      "sha256": "1f10b554a9d5abb0325e8bccf43811cdc07932f910607f8936e444a03cf04479",
       "owner": "TOOL-02"
     },
     {
@@ -245,5 +245,5 @@
       "owner": "TOOL-02"
     }
   ],
-  "canonicalPayloadSha256": "11b14848fc75f54cd94a3a5aaf5b42ed164960242e9ad27d7e8560595f51585e"
+  "canonicalPayloadSha256": "9703435ac74e9fa278e1b6e80e134174fdabf3fde405e4984fe677229aa957d4"
 }

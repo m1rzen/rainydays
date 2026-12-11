@@ -28,7 +28,7 @@
     },
     {
       "exactCasePath": "package.json",
-      "sha256": "b378b2b124162d179025c819f4857588d4ce0715f573cdfaa139489adc93cc7b",
+      "sha256": "f335bf6cd7aeeda9e2bf6c49a8182654c91f145ae4901e6b157edff9af4d5464",
       "owner": "RT-10"
     },
     {
@@ -130,5 +130,5 @@
       "owner": "RT-10"
     }
   ],
-  "canonicalPayloadSha256": "565b9486fb36f3cc086374c80988c8199faec93d9cc14b9ccee2def6aaa4b7a9"
+  "canonicalPayloadSha256": "ab58073423859ee396e2e7ed045051f7f31f605795f5aa54c8e119477e915681"
 }

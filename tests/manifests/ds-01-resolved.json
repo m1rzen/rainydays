@@ -18,7 +18,7 @@
     },
     {
       "exactCasePath": "package.json",
-      "sha256": "b378b2b124162d179025c819f4857588d4ce0715f573cdfaa139489adc93cc7b",
+      "sha256": "f335bf6cd7aeeda9e2bf6c49a8182654c91f145ae4901e6b157edff9af4d5464",
       "owner": "DS-01"
     },
     {
@@ -89,5 +89,5 @@
       "owner": "DS-01"
     }
   ],
-  "canonicalPayloadSha256": "1b2f52c60f8f883b0158c1462e01a5e16fb09fd3605459abd911f6f905238d5b"
+  "canonicalPayloadSha256": "efd8429acdea7a589862a88978eb0971533b07289d36fb8caeeb646c830b4d24"
 }

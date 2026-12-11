@@ -506,7 +506,7 @@
     },
     {
       "exactCasePath": "tests/sec03-execution-inventory.json",
-      "sha256": "59da0053ad88003bd3dafd527efef21f190477616936e3ef0f8fbbf0ce3349d6",
+      "sha256": "1f10b554a9d5abb0325e8bccf43811cdc07932f910607f8936e444a03cf04479",
       "kind": "governance",
       "layer": null,
       "owner": "SEC-03",
@@ -749,7 +749,7 @@
     },
     {
       "exactCasePath": "package.json",
-      "sha256": "b378b2b124162d179025c819f4857588d4ce0715f573cdfaa139489adc93cc7b",
+      "sha256": "f335bf6cd7aeeda9e2bf6c49a8182654c91f145ae4901e6b157edff9af4d5464",
       "kind": "governance",
       "layer": null,
       "owner": "SEC-03",
@@ -2511,7 +2511,7 @@
     },
     {
       "exactCasePath": "tests/sec03-execution-inventory.json",
-      "sha256": "59da0053ad88003bd3dafd527efef21f190477616936e3ef0f8fbbf0ce3349d6",
+      "sha256": "1f10b554a9d5abb0325e8bccf43811cdc07932f910607f8936e444a03cf04479",
       "kind": "governance",
       "layer": null,
       "owner": "SEC-03",
@@ -2754,7 +2754,7 @@
     },
     {
       "exactCasePath": "package.json",
-      "sha256": "b378b2b124162d179025c819f4857588d4ce0715f573cdfaa139489adc93cc7b",
+      "sha256": "f335bf6cd7aeeda9e2bf6c49a8182654c91f145ae4901e6b157edff9af4d5464",
       "kind": "governance",
       "layer": null,
       "owner": "SEC-03",
@@ -3841,5 +3841,5 @@
       "evidenceOwners": []
     }
   ],
-  "canonicalPayloadSha256": "39cfd6f954b1391b0dad8740919b55d9a1a14d181cd3defea592199bc52df2f1"
+  "canonicalPayloadSha256": "0a66b9e3b6cf60a915bc125b63e5fc63df95ea53957c71a219c4237e46b945f2"
 }

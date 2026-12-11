@@ -28,7 +28,7 @@
     },
     {
       "exactCasePath": "package.json",
-      "sha256": "b378b2b124162d179025c819f4857588d4ce0715f573cdfaa139489adc93cc7b",
+      "sha256": "f335bf6cd7aeeda9e2bf6c49a8182654c91f145ae4901e6b157edff9af4d5464",
       "owner": "REL-03"
     },
     {
@@ -99,5 +99,5 @@
       "owner": "REL-03"
     }
   ],
-  "canonicalPayloadSha256": "b3ef2885e6e58b4abd2fc3c13a7ba61f918ebdc7ddc12ad8221b8a4a7ba3061f"
+  "canonicalPayloadSha256": "03f1fd1906fcb63b3b129b3510c21917726eea8e47461bd2d284cd1bb36d1912"
 }

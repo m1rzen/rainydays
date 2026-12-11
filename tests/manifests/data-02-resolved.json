@@ -43,7 +43,7 @@
     },
     {
       "exactCasePath": "package.json",
-      "sha256": "b378b2b124162d179025c819f4857588d4ce0715f573cdfaa139489adc93cc7b",
+      "sha256": "f335bf6cd7aeeda9e2bf6c49a8182654c91f145ae4901e6b157edff9af4d5464",
       "owner": "DATA-02"
     },
     {
@@ -169,5 +169,5 @@
       "owner": "DATA-02"
     }
   ],
-  "canonicalPayloadSha256": "513632709bcf914d42045f580747ab4dced72d52cb5c248c4f7a83eb2f05d8e4"
+  "canonicalPayloadSha256": "595df169c47a4287a25777a06eaa29b229f2ff6d0443e888f18d1d0ac011955b"
 }

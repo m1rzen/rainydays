@@ -53,7 +53,7 @@
     },
     {
       "exactCasePath": "package.json",
-      "sha256": "b378b2b124162d179025c819f4857588d4ce0715f573cdfaa139489adc93cc7b",
+      "sha256": "f335bf6cd7aeeda9e2bf6c49a8182654c91f145ae4901e6b157edff9af4d5464",
       "owner": "DS-05"
     },
     {
@@ -220,5 +220,5 @@
       "owner": "DS-05"
     }
   ],
-  "canonicalPayloadSha256": "3b9f52d19ec501947418979f3f2b77c40e976962f92d2ccabaa485183a2bc4db"
+  "canonicalPayloadSha256": "4397b47e5b7ec0d21207f36b2245caf4c7501944999756117f2a2138211fd132"
 }
