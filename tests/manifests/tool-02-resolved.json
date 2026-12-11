@@ -63,12 +63,12 @@
     },
     {
       "exactCasePath": "src/tools/filesystem-lux.ts",
-      "sha256": "60cdd8795e31e46d2dd8160e7e67e5462f1162809c41d68795525f529f801ca0",
+      "sha256": "6fed6a01fe3437c2ef945afbb05656c8176fd17d76cc4e7fa9aee78387f0431e",
       "owner": "TOOL-02"
     },
     {
       "exactCasePath": "src/tools/filesystem-grep.ts",
-      "sha256": "c0ba3d262f5756cb21b6c859e39ce4c5f7970a229f74b2d1f3065ad91613d196",
+      "sha256": "82a1d9a3cd721a21f7a978b780a3ab0eb68cd441b4b567997b8262b2444fbc31",
       "owner": "TOOL-02"
     },
     {
@@ -158,12 +158,12 @@
     },
     {
       "exactCasePath": "tests/manifests/sec-02-current.json",
-      "sha256": "961f973f93c055ed9b97683a1ce685fad4ccb2903656da99b5371fb9bae5f251",
+      "sha256": "1a028d5e60bbd2b64f872516b03d33a5b1ae9f40d4d87faa7947b1ce1974f2d5",
       "owner": "TOOL-02"
     },
     {
       "exactCasePath": "tests/sec02-sink-inventory.json",
-      "sha256": "2c9eea6e8c9bad0f0402999e0bd1a0ea3db1942a8b10dee37c8c19a7efcae8b3",
+      "sha256": "ccec837b73abcd40f448a1ada37f5101c9623df13240017c176c67e953e9474d",
       "owner": "TOOL-02"
     },
     {
@@ -173,12 +173,12 @@
     },
     {
       "exactCasePath": "tests/manifests/sec-03-resolved.json",
-      "sha256": "5f0bdd9448a006fa1c8b3d06c9a50fd9c362909df88fb189f352a71bedc5b1e5",
+      "sha256": "71e44d2b7f743b08a6d3dd780bb89a8b92dfbf19389f81974c84c71fb45df158",
       "owner": "TOOL-02"
     },
     {
       "exactCasePath": "tests/sec03-execution-inventory.json",
-      "sha256": "5041aed4a6b5ea4ef58c08c74df7ba1a88856d559fe687f37f1f91a749a35747",
+      "sha256": "59da0053ad88003bd3dafd527efef21f190477616936e3ef0f8fbbf0ce3349d6",
       "owner": "TOOL-02"
     },
     {
@@ -197,7 +197,7 @@
     },
     {
       "exactCasePath": "tests/contract/tool02-filesystem-contract.test.mjs",
-      "sha256": "0d5bc2723f2538f921e93b8fe66a5ac6b3dc01bdcfa947be0c94b5af6d8c31da",
+      "sha256": "efb0ee118d8938c9cd48ae2b37924223133af16fe2ec2e7451683c607bae84a9",
       "kind": "test",
       "layer": "contract",
       "owner": "TOOL-02"
@@ -245,5 +245,5 @@
       "owner": "TOOL-02"
     }
   ],
-  "canonicalPayloadSha256": "def28c5ee0b1de8656f89d16436d7cb8b48f99d7d1d5434fe90749d6289182cc"
+  "canonicalPayloadSha256": "11b14848fc75f54cd94a3a5aaf5b42ed164960242e9ad27d7e8560595f51585e"
 }

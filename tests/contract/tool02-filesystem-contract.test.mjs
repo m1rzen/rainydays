@@ -274,10 +274,14 @@ test("TOOL-02 grep and glob say what they did not search instead of a bare no-ma
       listed.push(input);
       if (input === "") return [{ name: ".git", type: "directory" }, { name: "node_modules", type: "directory" }, { name: "src", type: "directory" }];
       if (input === "src") return files;
-      if (input === "node_modules") return [{ name: "dep.json", type: "file" }];
+      const slashed = input.replaceAll("\\", "/");
+      if (slashed === "node_modules") return [{ name: "dep.json", type: "file" }, { name: "pkg", type: "directory" }];
+      if (slashed === "node_modules/pkg") return [{ name: "node_modules", type: "directory" }, { name: "p.json", type: "file" }];
+      if (slashed === "{node_modules,src}") return [{ name: "node_modules", type: "directory" }];
+      if (slashed === "node_modules/pkg/node_modules") return [{ name: "inner.json", type: "file" }];
       return [];
     },
-    searchFile: async input => ({ bytes: Buffer.from(input.endsWith("f5000.txt") || input.endsWith("dep.json") ? "needle" : "hay"), rootId: "workspace", identity: {}, snapshot: {} }),
+    searchFile: async input => ({ bytes: Buffer.from(/f5000\.txt$|dep\.json$|inner\.json$/u.test(input) ? "needle" : "hay"), rootId: "workspace", identity: {}, snapshot: {} }),
   });
   const capped = await grepModule.grepExec({ pattern: "needle" }, {}, invocation(pathGateway));
   const [first, second, third] = capped.split("\n");
@@ -287,6 +291,9 @@ test("TOOL-02 grep and glob say what they did not search instead of a bare no-ma
   assert.equal(listed.includes("node_modules") || listed.includes(".git"), false, "dependency and VCS folders are not walked by default");
   const byPath = await grepModule.grepExec({ pattern: "needle", path: "node_modules" }, {}, invocation(pathGateway));
   assert.match(byPath, /node_modules[\\/]dep\.json/u);
+  assert.match(byPath, /node_modules[\\/]pkg[\\/]node_modules[\\/]inner\.json/u, "a search path inside node_modules also searches nested node_modules");
+  const globByPath = await lux.globExec({ pattern: "*.json", path: "node_modules" }, {}, invocation(pathGateway));
+  assert.match(globByPath, /inner\.json/u);
   const byGlob = await grepModule.grepExec({ pattern: "needle", glob: "node_modules/**/*.json" }, {}, invocation(pathGateway));
   assert.match(byGlob, /node_modules[\\/]dep\.json/u);
   const globbed = await lux.globExec({ pattern: "**/*.md" }, {}, invocation(pathGateway));
@@ -294,4 +301,28 @@ test("TOOL-02 grep and glob say what they did not search instead of a bare no-ma
   assert.match(globbed, /No files found/u);
   const named = await lux.globExec({ pattern: "node_modules/**/*.json" }, {}, invocation(pathGateway));
   assert.match(named, /node_modules[\\/]dep\.json/u);
+  listed.length = 0;
+  const lookalike = await lux.globExec({ pattern: "**/.gitignore" }, {}, invocation(pathGateway));
+  assert.match(lookalike.split("\n")[0], /skipped \.git, node_modules/u, "a name that only contains .git does not un-skip .git");
+  assert.equal(listed.includes(".git"), false);
+  const braced = await lux.globExec({ pattern: "**/{.git,.npm}ignore" }, {}, invocation(pathGateway));
+  assert.match(braced.split("\n")[0], /skipped \.git, node_modules/u, "brace alternatives are expanded before comparing whole segments");
+  const bracedGrep = await grepModule.grepExec({ pattern: "needle", glob: "**/{.git,.npm}ignore" }, {}, invocation(pathGateway));
+  assert.match(bracedGrep, /skipped \.git, node_modules/u);
+  assert.equal(listed.includes(".git"), false);
+  const namedByBrace = await lux.globExec({ pattern: "{node_modules,src}/*.json" }, {}, invocation(pathGateway));
+  assert.match(namedByBrace, /node_modules[\\/]dep\.json/u, "a brace alternative that is exactly node_modules asks to search it");
+  const slashInOption = await lux.globExec({ pattern: "{node_modules/pkg,src}/*.json" }, {}, invocation(pathGateway));
+  assert.match(slashInOption, /node_modules[\\/]pkg[\\/]p\.json/u, "an option may hold a slash, as compileGlob reads it");
+  const slashInOptionGrep = await grepModule.grepExec({ pattern: "hay", glob: "{node_modules/pkg,src}/*.json" }, {}, invocation(pathGateway));
+  assert.match(slashInOptionGrep, /node_modules[\\/]pkg[\\/]p\.json/u);
+  listed.length = 0;
+  const literalPath = await lux.globExec({ pattern: "*.json", path: "{node_modules,src}" }, {}, invocation(pathGateway));
+  assert.match(literalPath.split("\n")[0], /skipped node_modules/u, "a search path is read literally, not as a pattern");
+  assert.equal(listed.some(input => input.replaceAll("\\", "/") === "{node_modules,src}/node_modules"), false);
+  const limited = await lux.globExec({ pattern: "*.txt", head_limit: 3 }, {}, invocation(pathGateway));
+  const limitedLines = limited.split("\n");
+  assert.match(limitedLines.slice(0, 2).join("\n"), /result limit reached \(3\)/u, "the limit note comes before the file list");
+  assert.equal(limitedLines.filter(line => /f\d{4}\.txt$/u.test(line)).length, 3);
+  assert.doesNotMatch(limitedLines.at(-1), /result limit/u);
 });

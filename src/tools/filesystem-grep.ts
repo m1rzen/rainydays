@@ -283,7 +283,7 @@ export const grepExec: ToolExecutor = async (args, _env, invocationValue) => {
     defaultRootId,
     globMatcher,
     extensions,
-    skipNames: skippedDirectoriesFor(args.glob ?? legacyFilePattern),
+    skipNames: skippedDirectoriesFor([args.glob ?? legacyFilePattern], [args.path]),
     deadline,
   });
 

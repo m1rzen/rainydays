@@ -300,7 +300,7 @@ export const globDef: ToolDefinition = {
   type: "function",
   function: {
     name: "glob",
-    description: "按文件名 glob 查找文件。支持 *、**、? 和 {a,b}；basename-only pattern 会递归匹配。最多返回 500 项。默认跳过 .git 和 node_modules（pattern 或 path 写明时照常搜索）；结果开头会注明未搜索到的范围。",
+    description: "按文件名 glob 查找文件。支持 *、**、? 和 {a,b}；basename-only pattern 会递归匹配。默认返回前 500 项（可用 head_limit 调整）。默认跳过 .git 和 node_modules（pattern 或 path 写明时照常搜索）；结果开头会注明未搜索到的范围。",
     parameters: { type: "object", properties: {
       pattern: { type: "string", description: "例如 *.ts、**/*.ts、src/*.{js,ts}。" },
       path: { type: "string", description: "搜索根目录；默认 DATA_ROOT。" },
@@ -315,10 +315,53 @@ export const globDef: ToolDefinition = {
 /** Dependency and VCS folders crowd out project files under search caps; a search path inside one still searches it. */
 export const SEARCH_SKIPPED_DIRECTORIES: ReadonlySet<string> = new Set([".git", "node_modules"]);
 
-/** Folders to skip for this search: a pattern that names one of them asks to search it. */
-export function skippedDirectoriesFor(...patterns: readonly unknown[]): ReadonlySet<string> {
-  const text = patterns.filter((value): value is string => typeof value === "string").join("\n").toLowerCase();
-  return new Set([...SEARCH_SKIPPED_DIRECTORIES].filter(name => !text.includes(name)));
+const MAX_BRACE_SPELLINGS = 4096;
+
+/**
+ * Every spelling of a glob once its {a,b} groups are expanded, the way compileGlob reads them
+ * ("{.git,.npm}ignore" gives ".gitignore", ".npmignore"; "{node_modules/pkg,src}/*" keeps the slash inside an option).
+ * Returns null when there are too many spellings to list.
+ */
+function expandBraces(pattern: string, budget = { left: MAX_BRACE_SPELLINGS }): string[] | null {
+  const open = pattern.indexOf("{");
+  if (open < 0) return --budget.left < 0 ? null : [pattern];
+  let depth = 0, close = -1;
+  const commas: number[] = [];
+  for (let index = open; index < pattern.length && close < 0; index++) {
+    const character = pattern[index];
+    if (character === "{") depth++;
+    else if (character === "}" && --depth === 0) close = index;
+    else if (character === "," && depth === 1) commas.push(index);
+  }
+  if (close < 0) return --budget.left < 0 ? null : [pattern];
+  const bounds = [open, ...commas, close];
+  const results: string[] = [];
+  for (let part = 0; part + 1 < bounds.length; part++) {
+    const spelled = pattern.slice(0, open) + pattern.slice(bounds[part] + 1, bounds[part + 1]) + pattern.slice(close + 1);
+    const expanded = expandBraces(spelled, budget);
+    if (expanded === null) return null;
+    results.push(...expanded);
+  }
+  return results;
+}
+
+/**
+ * Folders to skip for this search. A glob pattern, once its {a,b} options are expanded, or a search path
+ * (read literally) that names one of them as a whole path segment asks to search it.
+ * ".gitignore", "{.git,.npm}ignore" or "node_modules_backup" do not name ".git" or "node_modules".
+ */
+export function skippedDirectoriesFor(patterns: readonly unknown[], searchPaths: readonly unknown[] = []): ReadonlySet<string> {
+  const strings = (values: readonly unknown[]) => values.filter((value): value is string => typeof value === "string");
+  const spellings: string[] = [];
+  for (const pattern of strings(patterns)) {
+    const expanded = expandBraces(pattern.toLowerCase());
+    // Too many options to check: search everything rather than silently miss a folder the pattern names.
+    if (expanded === null) return new Set();
+    spellings.push(...expanded);
+  }
+  spellings.push(...strings(searchPaths).map(value => value.toLowerCase()));
+  const segments = new Set(spellings.flatMap(value => value.split(/[\\/\n]/u)));
+  return new Set([...SEARCH_SKIPPED_DIRECTORIES].filter(name => !segments.has(name)));
 }
 
 /** Coverage notes go first so output truncation can never cut them off. */
@@ -339,7 +382,7 @@ export const globExec: ToolExecutor = async (args, _env, invocationValue) => {
   const maxDepth = typeof args.max_depth === "number" && args.max_depth >= 0 ? Math.floor(args.max_depth) : null;
   const budgetMs = typeof args.timeout === "number" && args.timeout >= 1 ? Math.min(args.timeout, 60_000) : SEARCH_TIME_BUDGET_MS;
   const matches: string[] = [];
-  const skipNames = skippedDirectoriesFor(args.pattern);
+  const skipNames = skippedDirectoriesFor([args.pattern], [args.path]);
   const skipped = new Set<string>();
   const started = Date.now();
   let timedOut = false;
@@ -361,6 +404,7 @@ export const globExec: ToolExecutor = async (args, _env, invocationValue) => {
   const notes: string[] = [];
   if (timedOut) notes.push("... search timed out; folders not yet visited were NOT searched. Narrow path or raise timeout.");
   if (skipped.size > 0) notes.push(`... skipped ${[...skipped].sort().join(", ")}; name it in pattern or path to search it.`);
+  if (matches.length >= headLimit) notes.push(`... result limit reached (${headLimit}); more files may match. Narrow pattern or path, or raise head_limit.`);
   if (matches.length === 0) return withCoverageNotes(notes, `No files found for pattern: ${args.pattern as string}`);
-  return withCoverageNotes(notes, `${matches.join("\n")}${matches.length === headLimit ? `\n... result limit reached (${headLimit})` : ""}`);
+  return withCoverageNotes(notes, matches.join("\n"));
 };

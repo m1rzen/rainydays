@@ -119,7 +119,7 @@ async function converse(server, prompt, { limitMs = timeoutMs, onAsk = () => "æ‹
 const PROJECT_ENV_DENY = new Set(["RAINYDAYS_EVAL_API_KEY", "RAINYDAYS_EVAL_BASE_URL", "LLM_API_KEY", "LLM_BASE_URL", "LLM_MODEL", "DEEPSEEK_API_KEY", "DEEPSEEK_BASE_URL"]);
 const projectEnv = Object.fromEntries(Object.entries(process.env).filter(([key]) => !PROJECT_ENV_DENY.has(key.toUpperCase())));
 const run = (command, cwd) => { const result = spawnSync(command, { cwd, env: projectEnv, shell: true, windowsHide: true, encoding: "utf8", timeout: 60_000 }); return { status: result.status, output: `${result.stdout ?? ""}${result.stderr ?? ""}`.slice(-1200) }; };
-const gitOut = (cwd, ...args) => spawnSync(git, args, { cwd, windowsHide: true, encoding: "utf8" }).stdout ?? "";
+const gitOut = (cwd, ...args) => spawnSync(git, args, { cwd, env: projectEnv, windowsHide: true, encoding: "utf8" }).stdout ?? "";
 
 async function judge(item, record) {
   const js = item.language === "javascript", source = js ? "logic.mjs" : "logic.py", test = js ? "logic.test.mjs" : "test_logic.py";
@@ -172,9 +172,9 @@ async function runCase(model, item) {
 async function project(dir, files) {
   await fs.mkdir(dir, { recursive: true });
   for (const [name, content] of Object.entries(files)) { await fs.mkdir(path.dirname(path.join(dir, name)), { recursive: true }); await fs.writeFile(path.join(dir, name), content); }
-  execFileSync(git, ["init", "-q"], { cwd: dir, windowsHide: true });
-  execFileSync(git, ["-c", "core.autocrlf=false", "add", "--", "."], { cwd: dir, windowsHide: true });
-  execFileSync(git, ["-c", "user.name=eval", "-c", "user.email=eval@example.invalid", "commit", "-q", "-m", "base"], { cwd: dir, windowsHide: true });
+  execFileSync(git, ["init", "-q"], { cwd: dir, env: projectEnv, windowsHide: true });
+  execFileSync(git, ["-c", "core.autocrlf=false", "add", "--", "."], { cwd: dir, env: projectEnv, windowsHide: true });
+  execFileSync(git, ["-c", "user.name=eval", "-c", "user.email=eval@example.invalid", "commit", "-q", "-m", "base"], { cwd: dir, env: projectEnv, windowsHide: true });
 }
 const commandsOf = record => record.tools.map(tool => `${tool.name} ${tool.args}`).join("\n");
 const exists = file => fs.access(file).then(() => true, () => false);
@@ -495,7 +495,7 @@ const queue = [];
 for (const model of models) {
   const fixture = path.join(outRoot, "fixtures", model);
   await fs.mkdir(path.dirname(fixture), { recursive: true });
-  execFileSync(process.execPath, [path.join(root, "scripts/prepare-coding-evaluation.mjs"), "--output", fixture], { stdio: "ignore", windowsHide: true });
+  execFileSync(process.execPath, [path.join(root, "scripts/prepare-coding-evaluation.mjs"), "--output", fixture], { env: projectEnv, stdio: "ignore", windowsHide: true });
   const manifest = JSON.parse(await fs.readFile(path.join(fixture, "manifest.json"), "utf8"));
   for (const item of manifest.cases) if (!selected.length || selected.includes(item.id)) queue.push({ model, item });
 }

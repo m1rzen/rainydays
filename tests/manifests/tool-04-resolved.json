@@ -93,12 +93,12 @@
     },
     {
       "exactCasePath": "tests/manifests/sec-03-resolved.json",
-      "sha256": "5f0bdd9448a006fa1c8b3d06c9a50fd9c362909df88fb189f352a71bedc5b1e5",
+      "sha256": "71e44d2b7f743b08a6d3dd780bb89a8b92dfbf19389f81974c84c71fb45df158",
       "owner": "TOOL-04"
     },
     {
       "exactCasePath": "tests/sec03-execution-inventory.json",
-      "sha256": "5041aed4a6b5ea4ef58c08c74df7ba1a88856d559fe687f37f1f91a749a35747",
+      "sha256": "59da0053ad88003bd3dafd527efef21f190477616936e3ef0f8fbbf0ce3349d6",
       "owner": "TOOL-04"
     },
     {
@@ -165,5 +165,5 @@
       "owner": "TOOL-04"
     }
   ],
-  "canonicalPayloadSha256": "de70de95c0d33f41e1d48e9a645a850041d8cc6b485fbac639a977ed52fb798d"
+  "canonicalPayloadSha256": "c1ad186ba8e6d9af61a4b94a27bbf37ad2b808b2caad36b91270d34079c3bbef"
 }

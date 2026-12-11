@@ -43,7 +43,7 @@
     },
     {
       "exactCasePath": "tests/sec02-sink-inventory.json",
-      "sha256": "2c9eea6e8c9bad0f0402999e0bd1a0ea3db1942a8b10dee37c8c19a7efcae8b3",
+      "sha256": "ccec837b73abcd40f448a1ada37f5101c9623df13240017c176c67e953e9474d",
       "owner": "DS-01"
     },
     {
@@ -89,5 +89,5 @@
       "owner": "DS-01"
     }
   ],
-  "canonicalPayloadSha256": "777d647b3e037116240fe948004a6e93e2d6d7126d2969e88cf577544d522dbf"
+  "canonicalPayloadSha256": "1b2f52c60f8f883b0158c1462e01a5e16fb09fd3605459abd911f6f905238d5b"
 }

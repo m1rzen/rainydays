@@ -10,7 +10,7 @@
   "sourceClosure": {
     "domain": "mini-lux/sec02/restricted-runtime-dialect/v1",
     "executableFileCount": 150,
-    "executableManifestSha256": "fa562623ad7bfd1504fa387cfe3c4375f7ddf5c6285bfd2af98428bbb1f961af",
+    "executableManifestSha256": "e3424b04eb94b87a89af79ec28949575e88be3780bf9be64846fcb3b7c2f3bbb",
     "dialectImportCount": 56,
     "dialectExceptionCount": 2
   },
@@ -836,15 +836,15 @@
     },
     {
       "sourcePath": "src/tools/filesystem-grep.ts",
-      "bytes": 16693,
-      "sha256": "c0ba3d262f5756cb21b6c859e39ce4c5f7970a229f74b2d1f3065ad91613d196",
+      "bytes": 16708,
+      "sha256": "82a1d9a3cd721a21f7a978b780a3ab0eb68cd441b4b567997b8262b2444fbc31",
       "role": "product-runtime",
       "packageExpectation": "compiled-to-asar"
     },
     {
       "sourcePath": "src/tools/filesystem-lux.ts",
-      "bytes": 22544,
-      "sha256": "60cdd8795e31e46d2dd8160e7e67e5462f1162809c41d68795525f529f801ca0",
+      "bytes": 24716,
+      "sha256": "6fed6a01fe3437c2ef945afbb05656c8176fd17d76cc4e7fa9aee78387f0431e",
       "role": "product-runtime",
       "packageExpectation": "compiled-to-asar"
     },
@@ -7580,5 +7580,5 @@
       "testCaseId": "current Windows installer repeats identity, persistence and cleanup smoke"
     }
   },
-  "canonicalPayloadSha256": "ba1990d35a8b1752a2e9378296b6526e4da64139d3001ab33c7cd29ca43ee5ff"
+  "canonicalPayloadSha256": "e37ed75f13f068285ab02dcc44ff507b4b87b28d237b8e02bf196ee4064fbe18"
 }

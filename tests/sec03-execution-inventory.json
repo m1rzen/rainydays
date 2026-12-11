@@ -5,7 +5,7 @@
   "scannerSha256": "d81dfe30bf6f7df1ce3221861923b011c495fb6be0af1efb026f8203f69d8cb1",
   "crosscheckSha256": "a2c62c23669d2924472d4c80761122a5c4446d12e6a27f8595221f55a0290093",
   "policySha256": "efab14406cb2733a21181d88d28feb7906310d90621c07f377790409fc08587b",
-  "sourceSetSha256": "b09c881c4419ca98abfb8a51f07549290a25ed61442db86ce5dd7e011178cb3f",
+  "sourceSetSha256": "44902a80eb766916b3af03dc145e1f4417dd9b2de69169528325d2646c95ccbe",
   "files": [
     {
       "sourcePath": "electron/ipc-contract.cjs",
@@ -741,8 +741,8 @@
     },
     {
       "sourcePath": "scripts/run-real-model-evaluation.mjs",
-      "bytes": 40714,
-      "sha256": "d970e3b3358ba7d2fa283b5831f89bb64cc807dd72fa3c5685018715852c3c5c",
+      "bytes": 40799,
+      "sha256": "8fecf9d159c14fff262fae26728edae1a8203b7fd4b8593f04ee8fd6d01be9e2",
       "executionClass": "build-test"
     },
     {
@@ -1545,14 +1545,14 @@
     },
     {
       "sourcePath": "src/tools/filesystem-grep.ts",
-      "bytes": 16693,
-      "sha256": "c0ba3d262f5756cb21b6c859e39ce4c5f7970a229f74b2d1f3065ad91613d196",
+      "bytes": 16708,
+      "sha256": "82a1d9a3cd721a21f7a978b780a3ab0eb68cd441b4b567997b8262b2444fbc31",
       "executionClass": "product-runtime"
     },
     {
       "sourcePath": "src/tools/filesystem-lux.ts",
-      "bytes": 22544,
-      "sha256": "60cdd8795e31e46d2dd8160e7e67e5462f1162809c41d68795525f529f801ca0",
+      "bytes": 24716,
+      "sha256": "6fed6a01fe3437c2ef945afbb05656c8176fd17d76cc4e7fa9aee78387f0431e",
       "executionClass": "product-runtime"
     },
     {
@@ -2013,8 +2013,8 @@
     },
     {
       "sourcePath": "tests/contract/tool02-filesystem-contract.test.mjs",
-      "bytes": 16303,
-      "sha256": "0d5bc2723f2538f921e93b8fe66a5ac6b3dc01bdcfa947be0c94b5af6d8c31da",
+      "bytes": 19304,
+      "sha256": "efb0ee118d8938c9cd48ae2b37924223133af16fe2ec2e7451683c607bae84a9",
       "executionClass": "build-test"
     },
     {
@@ -6047,7 +6047,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-354642e1c5d74c34c96eeac7",
+      "id": "exec-95e865a49efb3b26b7ef9639",
       "occurrence": 1,
       "sourcePath": "scripts/run-real-model-evaluation.mjs",
       "line": 24,
@@ -6196,7 +6196,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-68d86abf02da1d985d675f16",
+      "id": "exec-b60152ed683dcedecfe70761",
       "occurrence": 1,
       "sourcePath": "scripts/run-real-model-evaluation.mjs",
       "line": 120,
@@ -6236,7 +6236,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-3ea07a94bf43c13fcf091d7c",
+      "id": "exec-7eb7a023d993339f961513ec",
       "occurrence": 1,
       "sourcePath": "scripts/run-real-model-evaluation.mjs",
       "line": 122,
@@ -6255,12 +6255,12 @@
         "argument:2.detached",
         "argument:2.windowsVerbatimArguments"
       ],
-      "normalizedNodeSha256": "5728dee2cb2b32b4bd4f07ac5928a0590b16bd0fffa8c0e1b6ee92204faa602a",
+      "normalizedNodeSha256": "5481749b82308f5a3b087ff14774be80577575138934683a41569b9cd40b6fee",
       "executionClass": "build-test",
       "classification": "build-test"
     },
     {
-      "id": "exec-4b1a0034afed0966e3127adf",
+      "id": "exec-8f3b1b45cfc50d53f8786e8a",
       "occurrence": 1,
       "sourcePath": "scripts/run-real-model-evaluation.mjs",
       "line": 175,
@@ -6279,12 +6279,12 @@
         "argument:2.detached",
         "argument:2.windowsVerbatimArguments"
       ],
-      "normalizedNodeSha256": "702de2f444ab93e08277af0f37e31a69203061879760ced1470b038d23b0c1ce",
+      "normalizedNodeSha256": "9e3f13c56ec2895ad0421053a48b252e1258b168c3d8e4fbb0c7ffd840e720c5",
       "executionClass": "build-test",
       "classification": "build-test"
     },
     {
-      "id": "exec-6863c4417def2f86f9fd32bd",
+      "id": "exec-718f861bce2e273f5c558252",
       "occurrence": 1,
       "sourcePath": "scripts/run-real-model-evaluation.mjs",
       "line": 176,
@@ -6303,12 +6303,12 @@
         "argument:2.detached",
         "argument:2.windowsVerbatimArguments"
       ],
-      "normalizedNodeSha256": "5e1578001d00d17f47d8e71b94f1074bb52e440ef14a489d3065a8e3f62eb8c6",
+      "normalizedNodeSha256": "c8809f413dab2a51adf67c17aa224db3199ccc8016fe8d8e1fd06e7d99781f76",
       "executionClass": "build-test",
       "classification": "build-test"
     },
     {
-      "id": "exec-c8cd3dcae39d84901be34bdf",
+      "id": "exec-723b7e5af472c4953e9e77ea",
       "occurrence": 1,
       "sourcePath": "scripts/run-real-model-evaluation.mjs",
       "line": 177,
@@ -6327,7 +6327,7 @@
         "argument:2.detached",
         "argument:2.windowsVerbatimArguments"
       ],
-      "normalizedNodeSha256": "f112b0fc003abd92b34753d385f721c4cc95398051205361ac63d9c9ebe0d195",
+      "normalizedNodeSha256": "560b9c6cabaec7c0fe682094fec6379041c4149f12200c206bfa92182437c10c",
       "executionClass": "build-test",
       "classification": "build-test"
     },
@@ -6368,7 +6368,7 @@
       "classification": "build-test"
     },
     {
-      "id": "exec-c2d9239e93a96a4522a190aa",
+      "id": "exec-7f7d64a725511578d74fbd43",
       "occurrence": 1,
       "sourcePath": "scripts/run-real-model-evaluation.mjs",
       "line": 498,
@@ -6387,7 +6387,7 @@
         "argument:2.detached",
         "argument:2.windowsVerbatimArguments"
       ],
-      "normalizedNodeSha256": "4ea8c49b1c44f9e719e6cc260713298e2990c7538fda3689a83e7f6331f23002",
+      "normalizedNodeSha256": "dff4edda1b2c0f523608247122e7dc979259900be136b09cee85d505997fc287",
       "executionClass": "build-test",
       "classification": "build-test"
     },
@@ -15020,5 +15020,5 @@
   ],
   "violations": [],
   "migrated": true,
-  "canonicalPayloadSha256": "e2b886f3b6fa9db739d14bc6b09d30f526490c6c378fbe57973d738162efaadb"
+  "canonicalPayloadSha256": "32468a5f51fee7ae55f0ba3d3aa1ad82d2973d42a45e142d4fd67968bd2a420d"
 }
